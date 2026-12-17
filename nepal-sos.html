@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nepal SOS: a prototype by Om Prasad Poudel where one emergency alert reaches the nearest police, ambulance or fire unit.">
+<meta name="theme-color" content="#070d1a">
+<title>Nepal SOS case study | Om Prasad Poudel</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#0b1220;--muted:#56637b;--line:#e3e8f0;--accent:#0f9f8c;--accent2:#0b7c6e;--glow:#5eead4;--red:#f43f5e;--amber:#f59e0b;--indigo:#6366f1;--dark:#070d1a;--dark2:#0d1730;--max:1160px;--r:20px;--shadow:0 1px 2px rgba(11,18,32,.06),0 10px 30px rgba(11,18,32,.08)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header.top{position:fixed;inset:0 0 auto 0;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.top.solid{background:rgba(7,13,26,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-color:rgba(255,255,255,.08)}
+header.top nav{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+.brand i{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:.82rem;background:linear-gradient(135deg,var(--glow),var(--indigo));color:#06121f;box-shadow:0 6px 20px rgba(94,234,212,.35)}
+.menu{display:flex;align-items:center;gap:4px}
+.menu a{padding:8px 14px;border-radius:999px;font-size:.93rem;color:#cbd6e8;transition:.2s}
+.menu a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.menu a.on{color:#fff;background:rgba(255,255,255,.12)}
+.menu a.cta{background:#fff;color:var(--dark);font-weight:700;margin-left:6px}
+.menu a.cta:hover{background:var(--glow)}
+@media(max-width:620px){.brand span{display:none}.menu a{padding:7px 10px;font-size:.86rem}.menu a.cta{margin-left:2px}}
+.hero{position:relative;overflow:hidden;background:var(--dark);color:#fff;padding:116px 0 84px;isolation:isolate}
+.hero.small{padding:108px 0 60px}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-2;animation:drift 18s ease-in-out infinite alternate}
+.orb.a{width:520px;height:520px;background:#0f9f8c;top:-160px;right:-120px}
+.orb.b{width:420px;height:420px;background:#4f46e5;bottom:-200px;left:-120px;animation-delay:-6s}
+.orb.c{width:260px;height:260px;background:#f43f5e;top:40%;left:45%;opacity:.28;animation-delay:-12s}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.12)}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.16em;font-size:.74rem;font-weight:750;color:var(--accent)}
+.hero .eyebrow{color:var(--glow)}
+.eyebrow.dot:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px rgba(94,234,212,.18)}
+h1{font-size:clamp(2.7rem,7.4vw,5.6rem);line-height:.98;letter-spacing:-.045em;margin:16px 0 20px;font-weight:850}
+.hero.small h1{font-size:clamp(2.3rem,5.6vw,4rem)}
+.grad{background:linear-gradient(100deg,#fff 10%,var(--glow) 45%,#a5b4fc 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:-.035em;line-height:1.06;margin:10px 0 14px;font-weight:820}
+h3{margin:0 0 6px;font-size:1.12rem;letter-spacing:-.01em}
+.lead{font-size:clamp(1.05rem,1.6vw,1.22rem);color:#b8c5da;max-width:640px;margin:0}
+.lead.dark{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,18,32,.12)}
+.btn svg{width:18px;height:18px}
+.btn.glow{background:linear-gradient(135deg,var(--glow),#38bdf8);border:0;color:#04121c;box-shadow:0 10px 30px rgba(94,234,212,.35)}
+.btn.glow:hover{box-shadow:0 14px 38px rgba(94,234,212,.5)}
+.btn.ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.red{background:linear-gradient(135deg,#f43f5e,#fb923c);border:0;color:#fff;box-shadow:0 10px 30px rgba(244,63,94,.3)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+section{padding:96px 0;position:relative}
+section.white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+section.darks{background:var(--dark);color:#fff}
+section.darks p{color:#b8c5da}
+.section-head{max-width:720px;margin-bottom:40px}
+.section-head p{color:var(--muted);margin:0;font-size:1.05rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s}
+.card p{color:var(--muted);margin:0}
+a.card:hover,.card.lift:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(11,18,32,.14);border-color:#c9d6e6}
+.meta{font-size:.76rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span,.chips a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--muted);background:#fff;transition:.2s}
+.chips a:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+.hero .chips span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#cbd6e8}
+.ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#e6faf6,#eef0ff);color:var(--accent2)}
+.ic svg{width:22px;height:22px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.cta-band{position:relative;overflow:hidden;border-radius:30px;padding:56px;background:linear-gradient(135deg,#0b1730,#102b45 55%,#0d3b3a);color:#fff;isolation:isolate}
+.cta-band:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#0f9f8c;filter:blur(90px);opacity:.45;right:-120px;top:-160px;z-index:-1}
+.cta-band p{color:#c2cfe2;max-width:560px}
+footer{background:var(--dark);color:#94a3b8;padding:40px 0;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:18px}
+footer a:hover{color:#fff}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}section{padding:70px 0}.cta-band{padding:36px 26px}.hero{padding:96px 0 64px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+
+
+.shero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1 span{color:#fb7185}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.86rem;color:var(--muted);background:#fff}
+.phone{max-width:300px;margin:auto;filter:drop-shadow(0 24px 40px rgba(15,23,42,.18))}
+.figure{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.figure figcaption{color:var(--muted);font-size:.9rem;margin-top:12px}
+.flowsvg{width:100%;height:auto}
+.try{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:var(--navy);color:#fff;border-radius:26px;padding:34px;box-shadow:var(--shadow)}
+.try h2{color:#fff}.try p{color:#c7d3e6;margin:0 0 6px}
+.try ol{margin:14px 0 0;padding-left:20px;color:#dbe5f3}.try li{margin:6px 0}
+.try .eyebrow{color:#7fe0cc}
+.try .btn.primary{background:#7fe0cc;border-color:#7fe0cc;color:#062a26}
+.try .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+ol.steps{list-style:none;counter-reset:s;padding:0;display:grid;gap:12px;max-width:820px;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:15px 18px 15px 64px;background:#fff;border:1px solid var(--line);border-radius:16px;color:var(--muted)}
+ol.steps li::before{content:counter(s);position:absolute;left:18px;top:15px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;text-align:center;line-height:30px}
+ol.steps b{color:var(--ink)}
+ul.plain{max-width:820px;padding-left:20px;color:var(--muted)}ul.plain li{margin:8px 0}ul.plain b{color:var(--ink)}
+.card h3{color:var(--ink)}
+.icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px;background:var(--soft);color:var(--accent)}
+.icon svg{width:22px;height:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.builder{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.builder img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:var(--shadow)}
+.builder p{margin:0}
+.notice{border-left:4px solid var(--red);background:#fff5f7;border-radius:12px;padding:14px 18px;color:#5b2330;max-width:820px}
+.note{color:var(--muted);max-width:820px}
+@media(max-width:860px){.shero,.two,.try{grid-template-columns:1fr}.builder{grid-template-columns:1fr}}
+.hero .tags span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#cbd6e8}.hero .lead{color:#b8c5da}.soft{--soft:#e6faf6}:root{--soft:#e6faf6}
+</style>
+</head>
+<body>
+<header class="top"><nav class="wrap"><a class="brand" href="index.html"><i>OP</i><span>Om Poudel</span></a><div class="menu"><a href="index.html">Home</a><a href="projects.html" class=on>Projects</a><a href="about.html">About</a><a class="cta" href="contact.html">Contact</a></div></nav></header>
+<main>
+
+<div class="hero"><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span><div class="wrap shero">
+<div>
+<div class="eyebrow dot">Project · Prototype · December 2026</div>
+<h1>Nepal <span>SOS</span>: one alert, the nearest help.</h1>
+<p class="lead">A working prototype I built where one emergency SOS goes straight to the nearest police station, ambulance base or fire station in Nepal, so nobody is told "that's not our area, call another number".</p>
+<div class="actions">
+<a class="btn glow" href="nepal-sos-demo.html">Try the live prototype ↗</a>
+<a class="btn ghost" href="#how">How it works</a>
+</div>
+<div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SVG map</span><span>Real-time data</span><span>English + नेपाली</span></div>
+</div>
+<div class="reveal" data-d="200"><svg class="phone" viewBox="0 0 300 600" role="img" aria-label="Illustration of the Nepal SOS screen on a phone">
+<defs><linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2547"/><stop offset="1" stop-color="#091a33"/></linearGradient></defs>
+<rect x="6" y="6" width="288" height="588" rx="46" fill="#0b1220"/><rect x="16" y="16" width="268" height="568" rx="37" fill="url(#scr)"/>
+<rect x="112" y="28" width="76" height="22" rx="11" fill="#0b1220"/>
+<text x="44" y="44" font-size="14" font-weight="600" fill="#fff">9:41</text>
+<text x="150" y="98" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">Nepal SOS</text>
+<text x="150" y="120" text-anchor="middle" font-size="13" fill="#9fb3d1">One SOS for every emergency</text>
+<circle cx="150" cy="235" r="92" fill="#d63a55" opacity=".12"><animate attributeName="r" values="80;100;80" dur="2.4s" repeatCount="indefinite"/></circle>
+<circle cx="150" cy="235" r="76" fill="#d63a55" opacity=".22"/>
+<circle cx="150" cy="235" r="60" fill="#e0455f"/>
+<text x="150" y="248" text-anchor="middle" font-size="36" font-weight="900" fill="#fff" letter-spacing="2">SOS</text>
+<g font-size="14" font-weight="700" text-anchor="middle">
+<rect x="34" y="352" width="72" height="72" rx="16" fill="#1b3a6e"/><circle cx="70" cy="380" r="11" fill="none" stroke="#8fb4ff" stroke-width="3"/><path d="M70 372v8l5 4" stroke="#8fb4ff" stroke-width="3" fill="none" stroke-linecap="round"/><text x="70" y="413" fill="#fff">Police</text>
+<rect x="114" y="352" width="72" height="72" rx="16" fill="#5a1f2e"/><path d="M150 369v20M140 379h20" stroke="#ff8aa0" stroke-width="5" stroke-linecap="round"/><text x="150" y="413" fill="#fff">Ambulance</text>
+<rect x="194" y="352" width="72" height="72" rx="16" fill="#5a3412"/><path d="M230 370c6 7 9 11 9 16a9 9 0 0 1-18 0c0-4 2-6 4-8 0 4 2 5 3 5 0-5-1-9 2-13z" fill="#ffb36b"/><text x="230" y="413" fill="#fff">Fire</text>
+</g>
+<rect x="34" y="446" width="232" height="46" rx="14" fill="#13294b"/>
+<path d="M56 460c-4 0-7 3-7 7 0 5 7 12 7 12s7-7 7-12c0-4-3-7-7-7z" fill="#7fe0cc"/>
+<text x="72" y="466" font-size="12" fill="#9fb3d1">Help needed at</text><text x="72" y="483" font-size="14" font-weight="700" fill="#fff">Bharatpur, Chitwan</text>
+<text x="150" y="530" text-anchor="middle" font-size="12" fill="#9fb3d1">Sent to the nearest police station</text>
+<text x="150" y="552" text-anchor="middle" font-size="11" fill="#6f84a6">Prototype · real emergencies call 100</text>
+</svg></div>
+</div></div>
+
+<section id="problem"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">The problem</div><h2>In an emergency, the wrong district is a lost minute.</h2></div>
+<div class="grid3">
+<div class="card lift reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/></svg></div><h3>Too many numbers</h3><p>Police is 100, fire is 101, ambulance is 102. In a panic, people have to remember which is which.</p></div>
+<div class="card lift reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>"Not our area"</h3><p>A call reaches the local control room. If the emergency is in another district, the caller can be told to call that district instead.</p></div>
+<div class="card lift reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div><h3>No handover</h3><p>There is no system to pass an alert to the right station, so an alert can be dropped with nobody responsible for it.</p></div>
+</div>
+</div></section>
+
+<section id="flow"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">The idea</div><h2>From one tap to the right station.</h2><p>Every alert is routed by where the emergency is, and it always has an owner.</p></div>
+<figure class="figure" style="margin:0"><style>.fl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}.fstep{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}.fstep b{display:block;margin:10px 0 2px}.fstep small{color:var(--muted);font-size:.9rem;line-height:1.45;display:block}.fstep .ic2{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--accent)}.fstep .ic2 svg{width:21px;height:21px}.fstep.sos .ic2{background:#fde6eb;color:var(--red)}.fstep:not(:last-child):after{content:"";position:absolute;right:-12px;top:36px;width:10px;height:10px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:rotate(45deg);z-index:1}.backup{margin-top:14px;border:1.5px dashed #94a3b8;border-radius:14px;padding:12px 16px;color:var(--muted);font-size:.93rem;display:flex;gap:10px;align-items:center}.backup b{color:var(--ink)}@media(max-width:760px){.fl{grid-template-columns:1fr}.fstep:not(:last-child):after{right:auto;left:30px;top:auto;bottom:-12px;transform:rotate(135deg)}}</style><div class="fl"><div class="fstep sos"><span class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 0 1 10 0v6M5 21h14M12 3v2M4.2 7.2l1.4 1.4M19.8 7.2l-1.4 1.4"/></svg></span><b>Caller</b><small>Presses SOS, or calls 100 and the call-taker logs it</small></div><div class="fstep "><span class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg></span><b>Routing</b><small>Finds the nearest unit of that service by distance</small></div><div class="fstep "><span class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><b>Station dashboard</b><small>The alert appears live: Acknowledge, then Dispatch</small></div><div class="fstep "><span class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><b>Help on the way</b><small>Resolved, with every step in the audit log</small></div></div><div class="backup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg><span><b>No answer in 60 seconds?</b> The next nearest station of the same service sees it and can take over.</span></div><figcaption>How an alert moves through the system. If nobody acknowledges within 60 seconds, the next nearest station of the same service sees it too.</figcaption></figure>
+</div></section>
+
+<section id="built" class="white"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">What I built</div><h2>Three parts that share one live database.</h2></div>
+<div class="grid3">
+<div class="card lift reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Caller SOS</h3><p>One button. Choose police, ambulance or fire, pick the place on a map of Nepal, and report for yourself or someone somewhere else.</p></div>
+<div class="card lift reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Locked phone mock-up</h3><p>One tap on Police, Ambulance or Fire sends an alert with the phone's location. No unlocking and no typing.</p></div>
+<div class="card lift reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><h3>Service dashboards</h3><p>Separate dashboards for police, ambulance and fire, plus a national control room, with live alerts, a map and handover controls.</p></div>
+</div>
+<div class="two" style="margin-top:22px">
+<figure class="figure" style="margin:0"><svg class="nepalmap" viewBox="-10 -10 760 450" role="img" aria-label="Map of Nepal with sample police stations, ambulance bases and fire stations"><polygon points="14.1,176.0 52.8,100.0 79.2,40.0 114.4,60.0 149.6,18.0 202.4,50.0 272.8,120.0 325.6,140.0 378.4,180.0 448.8,200.0 484.0,230.0 536.8,265.0 598.4,250.0 642.4,275.0 721.6,270.0 730.4,320.0 712.8,400.0 651.2,420.0 589.6,405.0 519.2,400.0 466.4,375.0 413.6,325.0 369.6,310.0 299.2,325.0 246.4,310.0 176.0,275.0 123.2,245.0 61.6,200.0" fill="#e8f3f1" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/><g><circle cx="471.3" cy="289.5" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="472.0" cy="292.4" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="481.8" cy="293.0" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="394.5" cy="292.0" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="354.0" cy="239.5" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="307.4" cy="290.5" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="433.4" cy="359.2" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="644.9" cy="415.0" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="145.7" cy="255.5" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="56.4" cy="191.0" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="482.1" cy="290.0" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="481.8" cy="293.2" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="490.8" cy="292.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="403.2" cy="291.2" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="364.9" cy="238.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="317.8" cy="289.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="442.4" cy="358.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="535.6" cy="387.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="654.0" cy="414.0" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="156.4" cy="254.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="65.7" cy="190.0" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="157.2" cy="199.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="475.9" cy="289.6" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="478.9" cy="291.1" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="477.8" cy="286.2" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="476.4" cy="292.7" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="486.5" cy="292.8" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="398.8" cy="291.7" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="404.6" cy="301.8" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="359.5" cy="239.0" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="312.2" cy="290.0" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="438.0" cy="358.8" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="530.3" cy="387.2" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="649.4" cy="414.5" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="649.8" cy="378.8" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="151.1" cy="255.0" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="152.6" cy="199.9" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="61.0" cy="190.6" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/></g><path d="M410.1 274.6 L398.8 291.7" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/><circle cx="410.1" cy="274.6" r="9" fill="#e0455f" opacity=".25"><animate attributeName="r" values="7;16;7" dur="2s" repeatCount="indefinite"/></circle><circle cx="410.1" cy="274.6" r="5.5" fill="#e0455f" stroke="#fff" stroke-width="2"/><g font-size="12" font-weight="600" fill="#334155"><text x="482.9" y="283.6">Kathmandu</text><text x="405.8" y="285.7">Chitwan</text><text x="366.5" y="233.0">Pokhara</text><text x="319.2" y="284.0">Butwal</text><text x="445.0" y="352.8">Birgunj</text><text x="537.3" y="381.2">Janakpur</text><text x="656.4" y="408.5">Biratnagar</text><text x="158.1" y="249.0">Nepalgunj</text><text x="159.6" y="193.9">Birendranagar</text><text x="68.0" y="184.6">Dhangadhi</text></g><g font-size="13" fill="#334155"><circle cx="470" cy="20" r="5" fill="#2f6fdb"/><text x="482" y="25">Police station</text><circle cx="470" cy="44" r="5" fill="#e0455f"/><text x="482" y="49">Ambulance base</text><circle cx="470" cy="68" r="5" fill="#f08a24"/><text x="482" y="73">Fire station</text><path d="M462 92h18" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="5 4"/><text x="486" y="97">SOS routed to nearest unit</text></g></svg><figcaption>The prototype's sample network: 16 police stations, 12 ambulance bases and 10 fire stations. Locations are sample data.</figcaption></figure>
+<figure class="figure" style="margin:0"><svg viewBox="0 0 520 400" role="img" aria-label="Illustration of a station dashboard with three alerts" style="width:100%;height:auto">
+<rect x="1" y="1" width="518" height="398" rx="16" fill="#fff" stroke="#e2e8f0"/>
+<path d="M1 17a16 16 0 0 1 16-16h486a16 16 0 0 1 16 16v27H1z" fill="#f1f5f9"/>
+<circle cx="22" cy="22" r="5" fill="#f87171"/><circle cx="38" cy="22" r="5" fill="#fbbf24"/><circle cx="54" cy="22" r="5" fill="#34d399"/>
+<text x="76" y="27" font-size="13" fill="#64748b">Police dashboard · Chitwan, Bharatpur</text>
+<g font-size="13" font-weight="700"><rect x="18" y="58" width="78" height="28" rx="14" fill="#0f766e"/><text x="57" y="77" text-anchor="middle" fill="#fff">Police</text>
+<rect x="102" y="58" width="96" height="28" rx="14" fill="#f1f5f9"/><text x="150" y="77" text-anchor="middle" fill="#475569">Ambulance</text>
+<rect x="204" y="58" width="60" height="28" rx="14" fill="#f1f5f9"/><text x="234" y="77" text-anchor="middle" fill="#475569">Fire</text></g>
+<text x="502" y="77" text-anchor="end" font-size="13" fill="#64748b">3 open alerts</text>
+<g>
+<rect x="18" y="102" width="484" height="86" rx="12" fill="#fff5f7" stroke="#f5b5c2"/><rect x="18" y="102" width="6" height="86" rx="3" fill="#d63a55"/>
+<text x="38" y="126" font-size="12" font-weight="800" fill="#d63a55">NEW · 0:12</text>
+<text x="38" y="149" font-size="16" font-weight="700" fill="#0f172a">Road accident</text>
+<text x="38" y="171" font-size="13" fill="#64748b">Mugling (highway) · 23 km away</text>
+<rect x="372" y="128" width="114" height="34" rx="17" fill="#0f766e"/><text x="429" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Acknowledge</text>
+</g>
+<g>
+<rect x="18" y="200" width="484" height="86" rx="12" fill="#fffbeb" stroke="#f6d98a"/><rect x="18" y="200" width="6" height="86" rx="3" fill="#d97706"/>
+<text x="38" y="224" font-size="12" font-weight="800" fill="#b45309">ACKNOWLEDGED · 2 min</text>
+<text x="38" y="247" font-size="16" font-weight="700" fill="#0f172a">Theft</text>
+<text x="38" y="269" font-size="13" fill="#64748b">Bharatpur, Chitwan · 1 km away</text>
+<rect x="390" y="226" width="96" height="34" rx="17" fill="#0b1f3a"/><text x="438" y="248" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Dispatch</text>
+</g>
+<g>
+<rect x="18" y="298" width="484" height="86" rx="12" fill="#f0fdf9" stroke="#a7e3d4"/><rect x="18" y="298" width="6" height="86" rx="3" fill="#0f766e"/>
+<text x="38" y="322" font-size="12" font-weight="800" fill="#0f766e">DISPATCHED · 6 min</text>
+<text x="38" y="345" font-size="16" font-weight="700" fill="#0f172a">Domestic violence</text>
+<text x="38" y="367" font-size="13" fill="#64748b">Sauraha, Chitwan · handed over from Ratnanagar</text>
+</g>
+</svg><figcaption>A station dashboard: each alert shows its owner, its status and what to do next.</figcaption></figure>
+</div>
+</div></section>
+
+<section id="try"><div class="wrap">
+<div class="try">
+<div>
+<div class="eyebrow">Try it yourself</div>
+<h2>Open the live prototype.</h2>
+<p>It runs in your browser with sample data. Nothing is sent to any real emergency service.</p>
+<div class="actions"><a class="btn primary" href="nepal-sos-demo.html">Open the prototype ↗</a></div>
+</div>
+<div>
+<p><b style="color:#fff">How to use it</b></p>
+<ol>
+<li>On the <b>SOS</b> tab, choose Police, Ambulance or Fire, pick a place, and press <b>SOS</b>.</li>
+<li>Switch to the <b>Dashboards</b> tab and pick the service. The alert is waiting at the nearest station.</li>
+<li>Press <b>Acknowledge</b>, then <b>Dispatch</b>, or request a handover to another station.</li>
+<li>Try the <b>locked phone</b> panel for the one-tap version.</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section id="how" class="white"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">How it works</div><h2>No alert is dropped.</h2></div>
+<ol class="steps">
+<li><b>Routing.</b> The system measures the distance from the emergency to every unit of the service asked for and sends the alert to the nearest one. It routes by where the emergency is, not where the caller is.</li>
+<li><b>Ownership.</b> The receiving unit owns the alert. Staff press Acknowledge, then Dispatch, then Resolved.</li>
+<li><b>Backup after 60 seconds.</b> If nobody acknowledges in time, the next nearest unit of the same service also sees it and can take it over.</li>
+<li><b>Handover.</b> If a station's vehicle is busy, it can request a handover. The alert stays with the first station until the other one accepts.</li>
+<li><b>Audit log.</b> Every step is recorded with its time, so it's clear who saw the alert and when.</li>
+</ol>
+</div></section>
+
+<section id="real"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">From prototype to real system</div><h2>What it would take in Nepal.</h2></div>
+<ul class="plain">
+<li><b>Locked phones:</b> every phone can dial an emergency number from the lock screen. The call-taker would enter the alert into the dashboard, and the system routes it. The lock screen in the prototype is a mock-up of a future phone-level feature.</li>
+<li><b>Automatic location:</b> Advanced Mobile Location (AML) sends a phone's GPS location only when an emergency number is dialled. It needs Nepal's telecom authority and mobile operators to switch it on with Google and Apple. I haven't confirmed whether Nepal supports it today.</li>
+<li><b>One number:</b> a single emergency number for every service, like 000 in Australia or 112 in Europe.</li>
+<li><b>Text message backup:</b> an SMS with coordinates for areas with weak mobile data.</li>
+<li><b>Privacy:</b> location is shared only when an SOS is sent, only with the emergency service, and deleted after the case is closed.</li>
+</ul>
+</div></section>
+
+<section id="next" class="white"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">What's next</div><h2>A small pilot in Chitwan.</h2><p>I'm considering a short proposal to Nepal Police for a small pilot in Chitwan.</p></div>
+<p class="notice"><b>This is a prototype.</b> Station names and locations are sample data, and it doesn't contact any real emergency service. In a real emergency in Nepal, call 100 (police), 101 (fire) or 102 (ambulance).</p>
+</div></section>
+
+<section id="builder"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">About the builder</div></div>
+<div class="card builder">
+<img src="profile-photo.jpeg" alt="Om Prasad Poudel">
+<div>
+<h2 style="margin-top:0">Om Prasad Poudel</h2>
+<p class="note">From Bharatpur, Chitwan, Nepal. Master of Information Technology student at Kaplan Business School, Perth.</p>
+<div class="actions"><a class="btn" href="index.html">See my portfolio</a><a class="btn" href="contact.html">Get in touch</a></div>
+</div>
+</div>
+</div></section>
+
+</main>
+<footer><div class="wrap"><span>© <span class="yr">2026</span> Om Prasad Poudel. All rights reserved.</span><nav><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/omprasadpoudel?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener">LinkedIn</a><a href="https://ompoudel.name.np">ompoudel.name.np</a></nav></div></footer>
+<script>
+document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
+const hd=document.querySelector('header.top');const solid=()=>hd.classList.toggle('solid',scrollY>20);solid();addEventListener('scroll',solid,{passive:true});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'}):null;
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(el.dataset.d||0)+'ms';io?io.observe(el):el.classList.add('in')});
+
+</script>
+<style>
+#ai-fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;border-radius:999px;padding:12px 18px 12px 14px;font:inherit;font-weight:700;color:#06121f;background:linear-gradient(135deg,#5eead4,#818cf8);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#ai-fab svg{width:20px;height:20px}
+#ai-box{box-sizing:border-box;padding:0;margin:0;position:fixed;right:22px;bottom:84px;z-index:61;width:min(460px,calc(100vw - 32px));height:min(680px,calc(100vh - 120px));display:none;flex-direction:column;background:#0b1426;color:#e6edf7;border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden}
+#ai-box.open{display:flex}
+#ai-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08)}
+#ai-head b{display:block}#ai-head small{color:#9fb0c9;font-size:.78rem}
+#ai-x{background:none;border:0;color:#cbd6e8;font-size:1.4rem;cursor:pointer;line-height:1}
+#ai-log{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ai-m{max-width:86%;padding:10px 14px;border-radius:14px;font-size:.98rem;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.ai-m.bot{background:rgba(255,255,255,.07);align-self:flex-start;border-bottom-left-radius:4px}
+.ai-m.me{background:linear-gradient(135deg,#5eead4,#818cf8);color:#06121f;align-self:flex-end;border-bottom-right-radius:4px}
+.ai-m.wait{opacity:.7}
+#ai-sug{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+#ai-sug button{font:inherit;font-size:.8rem;color:#cbd6e8;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 10px;cursor:pointer}
+#ai-f{flex:none;display:flex;gap:8px;padding:10px;border-top:1px solid rgba(255,255,255,.08)}
+#ai-in{flex:1;min-width:0;font:inherit;font-size:1rem;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px}
+#ai-f button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:0 14px;cursor:pointer;color:#06121f;background:#5eead4}
+#ai-note{flex:none;font-size:.72rem;color:#8193ad;padding:0 12px 10px;margin:0}
+@media(max-width:600px){#ai-fab span{display:none}#ai-fab{padding:13px}#ai-box{inset:8px 8px 76px 8px;width:auto;height:auto;border-radius:18px}}
+</style>
+<button id="ai-fab" type="button" aria-haspopup="dialog" aria-controls="ai-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span>Ask AI</span></button>
+<div id="ai-box" role="dialog" aria-label="Ask AI about Om">
+<div id="ai-head"><div><b>Ask AI</b><small>Quick answers about Om, or anything general</small></div><button id="ai-x" type="button" aria-label="Close chat">×</button></div>
+<div id="ai-log" aria-live="polite"></div>
+<div id="ai-sug"><button type="button">Who is Om?</button><button type="button">What is Nepal SOS?</button><button type="button">How do I play Nepal Nitro?</button></div>
+<form id="ai-f"><input id="ai-in" maxlength="500" autocomplete="off" placeholder="Type a question…" aria-label="Your question"><button type="submit">Send</button></form>
+<p id="ai-note">AI answers can be wrong. Please don't type personal details. Powered by Google Gemini.</p>
+</div>
+<script>
+(()=>{const box=document.getElementById('ai-box'),log=document.getElementById('ai-log'),f=document.getElementById('ai-f'),inp=document.getElementById('ai-in'),sug=document.getElementById('ai-sug');const hist=[];let busy=false;
+const add=(t,c)=>{const d=document.createElement('div');d.className='ai-m '+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+const open=()=>{box.classList.add('open');if(!log.children.length)add("Hi! I'm Om's website assistant. Ask me about Om, his projects, or anything general.",'bot');inp.focus()};
+document.getElementById('ai-fab').addEventListener('click',()=>box.classList.contains('open')?box.classList.remove('open'):open());
+document.getElementById('ai-x').addEventListener('click',()=>box.classList.remove('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape')box.classList.remove('open')});
+sug.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{inp.value=b.textContent;f.requestSubmit()}));
+f.addEventListener('submit',async e=>{e.preventDefault();const q=inp.value.trim();if(!q||busy)return;busy=true;inp.value='';sug.style.display='none';add(q,'me');hist.push({role:'user',text:q});const w=add('Thinking…','bot wait');
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist.slice(-8)})});let d={};try{d=await r.json()}catch(_){}
+if(r.ok&&d.reply){w.textContent=d.reply;hist.push({role:'model',text:d.reply})}else{w.textContent=d.error||"The assistant isn't available here yet. You can email Om at contact@ompoudel.name.np.";hist.pop()}}
+catch(_){w.textContent="The assistant isn't available here yet. You can email Om at contact@ompoudel.name.np.";hist.pop()}
+w.classList.remove('wait');busy=false;inp.focus()});})();
+</script>
+
+</body>
+</html>

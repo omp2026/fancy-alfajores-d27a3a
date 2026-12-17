@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nepal Nitro: a 3D street racing game set in Nepal, by game developer Om Prasad Poudel.">
+<meta name="theme-color" content="#070d1a">
+<title>Nepal Nitro | Om Prasad Poudel</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#0b1220;--muted:#56637b;--line:#e3e8f0;--accent:#0f9f8c;--accent2:#0b7c6e;--glow:#5eead4;--red:#f43f5e;--amber:#f59e0b;--indigo:#6366f1;--dark:#070d1a;--dark2:#0d1730;--max:1160px;--r:20px;--shadow:0 1px 2px rgba(11,18,32,.06),0 10px 30px rgba(11,18,32,.08)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header.top{position:fixed;inset:0 0 auto 0;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.top.solid{background:rgba(7,13,26,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-color:rgba(255,255,255,.08)}
+header.top nav{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+.brand i{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:.82rem;background:linear-gradient(135deg,var(--glow),var(--indigo));color:#06121f;box-shadow:0 6px 20px rgba(94,234,212,.35)}
+.menu{display:flex;align-items:center;gap:4px}
+.menu a{padding:8px 14px;border-radius:999px;font-size:.93rem;color:#cbd6e8;transition:.2s}
+.menu a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.menu a.on{color:#fff;background:rgba(255,255,255,.12)}
+.menu a.cta{background:#fff;color:var(--dark);font-weight:700;margin-left:6px}
+.menu a.cta:hover{background:var(--glow)}
+@media(max-width:620px){.brand span{display:none}.menu a{padding:7px 10px;font-size:.86rem}.menu a.cta{margin-left:2px}}
+.hero{position:relative;overflow:hidden;background:var(--dark);color:#fff;padding:116px 0 84px;isolation:isolate}
+.hero.small{padding:108px 0 60px}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-2;animation:drift 18s ease-in-out infinite alternate}
+.orb.a{width:520px;height:520px;background:#0f9f8c;top:-160px;right:-120px}
+.orb.b{width:420px;height:420px;background:#4f46e5;bottom:-200px;left:-120px;animation-delay:-6s}
+.orb.c{width:260px;height:260px;background:#f43f5e;top:40%;left:45%;opacity:.28;animation-delay:-12s}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.12)}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.16em;font-size:.74rem;font-weight:750;color:var(--accent)}
+.hero .eyebrow{color:var(--glow)}
+.eyebrow.dot:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px rgba(94,234,212,.18)}
+h1{font-size:clamp(2.7rem,7.4vw,5.6rem);line-height:.98;letter-spacing:-.045em;margin:16px 0 20px;font-weight:850}
+.hero.small h1{font-size:clamp(2.3rem,5.6vw,4rem)}
+.grad{background:linear-gradient(100deg,#fff 10%,var(--glow) 45%,#a5b4fc 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:-.035em;line-height:1.06;margin:10px 0 14px;font-weight:820}
+h3{margin:0 0 6px;font-size:1.12rem;letter-spacing:-.01em}
+.lead{font-size:clamp(1.05rem,1.6vw,1.22rem);color:#b8c5da;max-width:640px;margin:0}
+.lead.dark{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,18,32,.12)}
+.btn svg{width:18px;height:18px}
+.btn.glow{background:linear-gradient(135deg,var(--glow),#38bdf8);border:0;color:#04121c;box-shadow:0 10px 30px rgba(94,234,212,.35)}
+.btn.glow:hover{box-shadow:0 14px 38px rgba(94,234,212,.5)}
+.btn.ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.red{background:linear-gradient(135deg,#f43f5e,#fb923c);border:0;color:#fff;box-shadow:0 10px 30px rgba(244,63,94,.3)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+section{padding:96px 0;position:relative}
+section.white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+section.darks{background:var(--dark);color:#fff}
+section.darks p{color:#b8c5da}
+.section-head{max-width:720px;margin-bottom:40px}
+.section-head p{color:var(--muted);margin:0;font-size:1.05rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s}
+.card p{color:var(--muted);margin:0}
+a.card:hover,.card.lift:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(11,18,32,.14);border-color:#c9d6e6}
+.meta{font-size:.76rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span,.chips a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--muted);background:#fff;transition:.2s}
+.chips a:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+.hero .chips span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#cbd6e8}
+.ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#e6faf6,#eef0ff);color:var(--accent2)}
+.ic svg{width:22px;height:22px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.cta-band{position:relative;overflow:hidden;border-radius:30px;padding:56px;background:linear-gradient(135deg,#0b1730,#102b45 55%,#0d3b3a);color:#fff;isolation:isolate}
+.cta-band:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#0f9f8c;filter:blur(90px);opacity:.45;right:-120px;top:-160px;z-index:-1}
+.cta-band p{color:#c2cfe2;max-width:560px}
+footer{background:var(--dark);color:#94a3b8;padding:40px 0;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:18px}
+footer a:hover{color:#fff}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}section{padding:70px 0}.cta-band{padding:36px 26px}.hero{padding:96px 0 64px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+
+.nhero{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center}
+.carart{width:100%;height:auto;border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.route svg{width:100%;height:110px;margin-bottom:12px;background:linear-gradient(150deg,#0b1030,#2b1846);border-radius:14px;padding:10px}
+.routes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);font-size:.96rem}
+th{background:#f8fafc;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;padding:1px 7px;font:600 .85rem ui-monospace,monospace;background:#f8fafc}
+.credit{display:flex;gap:22px;align-items:center}
+.credit img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.2)}
+@media(max-width:980px){.routes{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.nhero{grid-template-columns:1fr}}
+@media(max-width:560px){.routes{grid-template-columns:1fr}th,td{padding:12px}}
+
+</style>
+</head>
+<body>
+<header class="top"><nav class="wrap"><a class="brand" href="index.html"><i>OP</i><span>Om Poudel</span></a><div class="menu"><a href="index.html">Home</a><a href="projects.html" class=on>Projects</a><a href="about.html">About</a><a class="cta" href="contact.html">Contact</a></div></nav></header>
+<main>
+
+<div class="hero"><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span><div class="wrap nhero">
+<div>
+<div class="eyebrow dot reveal">3D browser game · Game developer: Om Prasad Poudel</div>
+<h1 class="reveal" data-d="80">Nepal <span class="grad">Nitro</span></h1>
+<p class="lead reveal" data-d="160">A 3D street racing game set in Nepal. Sports cars, nitro and five routes that follow the real order of places, from Kathmandu's Ring Road to the Mahendra Highway. It runs in the browser on a laptop or phone.</p>
+<div class="actions reveal" data-d="240"><a class="btn red" href="https://omp2026.github.io/nepal-nitro/" target="_blank" rel="noopener">Play the game ↗</a><a class="btn ghost" href="https://github.com/omp2026/nepal-nitro" target="_blank" rel="noopener">View the code on GitHub</a></div>
+<div class="chips reveal" data-d="300" style="margin-top:22px"><span>JavaScript</span><span>Three.js</span><span>1 or 2 players</span><span>Laptop and phone</span></div>
+</div>
+<div class="reveal" data-d="200"><svg class="carart" viewBox="0 0 640 380" role="img" aria-label="Illustration of a sports car racing past the Himalayas with nitro">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset=".55" stop-color="#3b1d5a"/><stop offset="1" stop-color="#f97362"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5d73"/><stop offset="1" stop-color="#c8183c"/></linearGradient>
+<linearGradient id="flame" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#67e8f9"/><stop offset=".7" stop-color="#6366f1"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient>
+<linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2937"/><stop offset="1" stop-color="#0b1220"/></linearGradient>
+<clipPath id="cc"><rect width="640" height="380" rx="26"/></clipPath>
+</defs>
+<g clip-path="url(#cc)">
+<rect width="640" height="380" fill="url(#sky)"/>
+<circle cx="470" cy="190" r="70" fill="#ffb47a" opacity=".9"/>
+<g fill="#fff" opacity=".8"><circle cx="80" cy="50" r="1.4"/><circle cx="160" cy="30" r="1"/><circle cx="260" cy="70" r="1.2"/><circle cx="360" cy="40" r="1"/><circle cx="560" cy="60" r="1.4"/><circle cx="610" cy="25" r="1"/></g>
+<path d="M0 250 L70 170 L120 205 L190 120 L250 190 L300 150 L360 210 L430 135 L500 200 L560 160 L640 215 V300 H0Z" fill="#4c2a6e"/>
+<path d="M190 120 L172 142 L185 140 L196 150 L208 136Z M430 135 L414 154 L426 151 L438 160 L448 148Z M70 170 L58 184 L70 182 L80 188Z" fill="#fff" opacity=".85"/>
+<path d="M0 270 L90 215 L150 245 L230 195 L310 240 L380 205 L470 250 L560 215 L640 245 V310 H0Z" fill="#2b1846"/>
+<g fill="#1a0f2e"><path d="M520 262h60v-14c0-17-13-30-30-30s-30 13-30 30z"/><rect x="545" y="196" width="10" height="24"/><path d="M550 172 l-6 24h12z"/><rect x="514" y="262" width="72" height="8"/></g>
+<rect y="292" width="640" height="88" fill="url(#road)"/>
+<path d="M-40 336 H700" stroke="#facc15" stroke-width="5" stroke-dasharray="40 30"><animate attributeName="stroke-dashoffset" from="0" to="140" dur=".5s" repeatCount="indefinite"/></path>
+<g stroke="#a5f3fc" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M20 250h90"><animate attributeName="opacity" values=".1;.8;.1" dur=".8s" repeatCount="indefinite"/></path><path d="M40 270h120"><animate attributeName="opacity" values=".8;.1;.8" dur=".7s" repeatCount="indefinite"/></path><path d="M10 290h70"><animate attributeName="opacity" values=".3;.9;.3" dur=".6s" repeatCount="indefinite"/></path></g>
+<g class="car">
+<path d="M118 292 q-60 -8 -96 4 q36 16 96 8z" fill="url(#flame)"><animate attributeName="d" values="M118 292 q-60 -8 -96 4 q36 16 96 8z;M118 292 q-80 -10 -120 5 q46 18 120 7z;M118 292 q-60 -8 -96 4 q36 16 96 8z" dur=".25s" repeatCount="indefinite"/></path>
+<path d="M120 300 C120 280 140 268 175 264 L250 228 C275 216 330 214 365 222 L430 252 C470 256 505 262 520 276 C528 284 528 298 520 304 L120 306Z" fill="url(#body)"/>
+<path d="M262 236 C285 226 325 226 350 232 L392 254 L248 256Z" fill="#0f172a" opacity=".85"/>
+<path d="M300 230 L296 256" stroke="#ff5d73" stroke-width="4"/>
+<path d="M130 286 H510" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+<ellipse cx="514" cy="282" rx="10" ry="5" fill="#fef9c3"/>
+<path d="M520 282 L640 262 L640 304Z" fill="#fef9c3" opacity=".18"/>
+<g><circle cx="200" cy="306" r="27" fill="#0b1220"/><circle cx="200" cy="306" r="15" fill="#94a3b8"/><g stroke="#0b1220" stroke-width="3"><path d="M200 292v28M186 306h28"/><animateTransform attributeName="transform" type="rotate" from="0 200 306" to="360 200 306" dur=".4s" repeatCount="indefinite"/></g></g>
+<g><circle cx="440" cy="306" r="27" fill="#0b1220"/><circle cx="440" cy="306" r="15" fill="#94a3b8"/><g stroke="#0b1220" stroke-width="3"><path d="M440 292v28M426 306h28"/><animateTransform attributeName="transform" type="rotate" from="0 440 306" to="360 440 306" dur=".4s" repeatCount="indefinite"/></g></g>
+<text x="335" y="290" font-size="15" font-weight="900" fill="#fff" font-style="italic" letter-spacing="1">NITRO</text>
+</g>
+</g>
+</svg></div>
+</div></div>
+
+<section><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">Routes</div><h2>Five races across Nepal.</h2><p>Routes follow the real order of places. Their shapes are simplified for racing.</p></div>
+<div class="routes"><div class="card lift route"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M80 15 C125 15 145 40 145 55 C145 80 115 90 80 90 C40 90 15 75 15 52 C15 28 40 15 80 15Z" fill="none" stroke="#14b8a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 15 C125 15 145 40 145 55 C145 80 115 90 80 90 C40 90 15 75 15 52 C15 28 40 15 80 15Z" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 6"/></svg><h3>Kathmandu</h3><p>Ring Road, 2 laps</p></div><div class="card lift route"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M30 70 C30 30 70 20 95 30 C130 42 140 70 115 82 C90 92 50 92 30 70Z" fill="none" stroke="#6366f1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 70 C30 30 70 20 95 30 C130 42 140 70 115 82 C90 92 50 92 30 70Z" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 6"/></svg><h3>Pokhara</h3><p>Lakeside loop, 2 laps</p></div><div class="card lift route"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M25 50 C25 22 60 18 80 30 C100 42 120 20 138 34 C152 48 140 82 110 84 C80 86 70 70 50 78 C35 84 25 70 25 50Z" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 50 C25 22 60 18 80 30 C100 42 120 20 138 34 C152 48 140 82 110 84 C80 86 70 70 50 78 C35 84 25 70 25 50Z" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 6"/></svg><h3>Bharatpur</h3><p>Chitwan, 2 laps</p></div><div class="card lift route"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M12 78 C40 78 45 40 70 45 C95 50 95 80 120 70 C140 62 140 30 150 22" fill="none" stroke="#f43f5e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 78 C40 78 45 40 70 45 C95 50 95 80 120 70 C140 62 140 30 150 22" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 6"/></svg><h3>Prithvi Highway</h3><p>Kathmandu to Pokhara</p></div><div class="card lift route"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M8 60 C30 40 50 70 72 52 C94 34 110 66 130 48 C140 40 146 44 152 40" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 60 C30 40 50 70 72 52 C94 34 110 66 130 48 C140 40 146 44 152 40" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 6"/></svg><h3>Mahendra Highway</h3><p>Kakarbhitta to Mahendranagar</p></div></div>
+</div></section>
+
+<section class="white"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">Controls</div><h2>Easy to pick up.</h2><p>Race the computer, or a friend on the same keyboard in split screen. Press <kbd>P</kbd> or <kbd>Esc</kbd> to pause.</p></div>
+<div class="reveal" style="overflow-x:auto"><table>
+<tr><th></th><th>Drive</th><th>Nitro</th></tr>
+<tr><td><b>1 player</b></td><td>Arrow keys or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td><kbd>Shift</kbd> or <kbd>Space</kbd></td></tr>
+<tr><td><b>2 players, player 1</b></td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>Left <kbd>Shift</kbd></td></tr>
+<tr><td><b>2 players, player 2</b></td><td>Arrow keys</td><td>Right <kbd>Shift</kbd> or <kbd>Enter</kbd></td></tr>
+<tr><td><b>Phone</b></td><td>Steering buttons (accelerates by itself)</td><td>Nitro button</td></tr>
+</table></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="cta-band reveal">
+<div class="credit"><img src="profile-avatar.jpg" alt="Om Prasad Poudel"><div><div class="eyebrow" style="color:var(--glow)">Game developer</div><h2 style="margin:6px 0 4px">Om Prasad Poudel</h2><p style="margin:0">Built with JavaScript and the Three.js 3D engine (r128, MIT licence).</p></div></div>
+<div class="actions"><a class="btn red" href="https://omp2026.github.io/nepal-nitro/" target="_blank" rel="noopener">Play now ↗</a><a class="btn ghost" href="projects.html">More projects</a></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© <span class="yr">2026</span> Om Prasad Poudel. All rights reserved.</span><nav><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/omprasadpoudel?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener">LinkedIn</a><a href="https://ompoudel.name.np">ompoudel.name.np</a></nav></div></footer>
+<script>
+document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
+const hd=document.querySelector('header.top');const solid=()=>hd.classList.toggle('solid',scrollY>20);solid();addEventListener('scroll',solid,{passive:true});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'}):null;
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(el.dataset.d||0)+'ms';io?io.observe(el):el.classList.add('in')});
+
+</script>
+<style>
+#ai-fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;border-radius:999px;padding:12px 18px 12px 14px;font:inherit;font-weight:700;color:#06121f;background:linear-gradient(135deg,#5eead4,#818cf8);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#ai-fab svg{width:20px;height:20px}
+#ai-box{box-sizing:border-box;padding:0;margin:0;position:fixed;right:22px;bottom:84px;z-index:61;width:min(460px,calc(100vw - 32px));height:min(680px,calc(100vh - 120px));display:none;flex-direction:column;background:#0b1426;color:#e6edf7;border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden}
+#ai-box.open{display:flex}
+#ai-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08)}
+#ai-head b{display:block}#ai-head small{color:#9fb0c9;font-size:.78rem}
+#ai-x{background:none;border:0;color:#cbd6e8;font-size:1.4rem;cursor:pointer;line-height:1}
+#ai-log{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ai-m{max-width:86%;padding:10px 14px;border-radius:14px;font-size:.98rem;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.ai-m.bot{background:rgba(255,255,255,.07);align-self:flex-start;border-bottom-left-radius:4px}
+.ai-m.me{background:linear-gradient(135deg,#5eead4,#818cf8);color:#06121f;align-self:flex-end;border-bottom-right-radius:4px}
+.ai-m.wait{opacity:.7}
+#ai-sug{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+#ai-sug button{font:inherit;font-size:.8rem;color:#cbd6e8;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 10px;cursor:pointer}
+#ai-f{flex:none;display:flex;gap:8px;padding:10px;border-top:1px solid rgba(255,255,255,.08)}
+#ai-in{flex:1;min-width:0;font:inherit;font-size:1rem;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px}
+#ai-f button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:0 14px;cursor:pointer;color:#06121f;background:#5eead4}
+#ai-note{flex:none;font-size:.72rem;color:#8193ad;padding:0 12px 10px;margin:0}
+@media(max-width:600px){#ai-fab span{display:none}#ai-fab{padding:13px}#ai-box{inset:8px 8px 76px 8px;width:auto;height:auto;border-radius:18px}}
+</style>
+<button id="ai-fab" type="button" aria-haspopup="dialog" aria-controls="ai-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span>Ask AI</span></button>
+<div id="ai-box" role="dialog" aria-label="Ask AI about Om">
+<div id="ai-head"><div><b>Ask AI</b><small>Quick answers about Om, or anything general</small></div><button id="ai-x" type="button" aria-label="Close chat">×</button></div>
+<div id="ai-log" aria-live="polite"></div>
+<div id="ai-sug"><button type="button">Who is Om?</button><button type="button">What is Nepal SOS?</button><button type="button">How do I play Nepal Nitro?</button></div>
+<form id="ai-f"><input id="ai-in" maxlength="500" autocomplete="off" placeholder="Type a question…" aria-label="Your question"><button type="submit">Send</button></form>
+<p id="ai-note">AI answers can be wrong. Please don't type personal details. Powered by Google Gemini.</p>
+</div>
+<script>
+(()=>{const box=document.getElementById('ai-box'),log=document.getElementById('ai-log'),f=document.getElementById('ai-f'),inp=document.getElementById('ai-in'),sug=document.getElementById('ai-sug');const hist=[];let busy=false;
+const add=(t,c)=>{const d=document.createElement('div');d.className='ai-m '+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+const open=()=>{box.classList.add('open');if(!log.children.length)add("Hi! I'm Om's website assistant. Ask me about Om, his projects, or anything general.",'bot');inp.focus()};
+document.getElementById('ai-fab').addEventListener('click',()=>box.classList.contains('open')?box.classList.remove('open'):open());
+document.getElementById('ai-x').addEventListener('click',()=>box.classList.remove('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape')box.classList.remove('open')});
+sug.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{inp.value=b.textContent;f.requestSubmit()}));
+f.addEventListener('submit',async e=>{e.preventDefault();const q=inp.value.trim();if(!q||busy)return;busy=true;inp.value='';sug.style.display='none';add(q,'me');hist.push({role:'user',text:q});const w=add('Thinking…','bot wait');
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist.slice(-8)})});let d={};try{d=await r.json()}catch(_){}
+if(r.ok&&d.reply){w.textContent=d.reply;hist.push({role:'model',text:d.reply})}else{w.textContent=d.error||"The assistant isn't available here yet. You can email Om at contact@ompoudel.name.np.";hist.pop()}}
+catch(_){w.textContent="The assistant isn't available here yet. You can email Om at contact@ompoudel.name.np.";hist.pop()}
+w.classList.remove('wait');busy=false;inp.focus()});})();
+</script>
+
+</body>
+</html>

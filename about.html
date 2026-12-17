@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="About Om Prasad Poudel: education, experience, gallery and interests.">
+<meta name="theme-color" content="#070d1a">
+<title>About | Om Prasad Poudel</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#0b1220;--muted:#56637b;--line:#e3e8f0;--accent:#0f9f8c;--accent2:#0b7c6e;--glow:#5eead4;--red:#f43f5e;--amber:#f59e0b;--indigo:#6366f1;--dark:#070d1a;--dark2:#0d1730;--max:1160px;--r:20px;--shadow:0 1px 2px rgba(11,18,32,.06),0 10px 30px rgba(11,18,32,.08)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header.top{position:fixed;inset:0 0 auto 0;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.top.solid{background:rgba(7,13,26,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-color:rgba(255,255,255,.08)}
+header.top nav{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+.brand i{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:.82rem;background:linear-gradient(135deg,var(--glow),var(--indigo));color:#06121f;box-shadow:0 6px 20px rgba(94,234,212,.35)}
+.menu{display:flex;align-items:center;gap:4px}
+.menu a{padding:8px 14px;border-radius:999px;font-size:.93rem;color:#cbd6e8;transition:.2s}
+.menu a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.menu a.on{color:#fff;background:rgba(255,255,255,.12)}
+.menu a.cta{background:#fff;color:var(--dark);font-weight:700;margin-left:6px}
+.menu a.cta:hover{background:var(--glow)}
+@media(max-width:620px){.brand span{display:none}.menu a{padding:7px 10px;font-size:.86rem}.menu a.cta{margin-left:2px}}
+.hero{position:relative;overflow:hidden;background:var(--dark);color:#fff;padding:116px 0 84px;isolation:isolate}
+.hero.small{padding:108px 0 60px}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-2;animation:drift 18s ease-in-out infinite alternate}
+.orb.a{width:520px;height:520px;background:#0f9f8c;top:-160px;right:-120px}
+.orb.b{width:420px;height:420px;background:#4f46e5;bottom:-200px;left:-120px;animation-delay:-6s}
+.orb.c{width:260px;height:260px;background:#f43f5e;top:40%;left:45%;opacity:.28;animation-delay:-12s}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.12)}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.16em;font-size:.74rem;font-weight:750;color:var(--accent)}
+.hero .eyebrow{color:var(--glow)}
+.eyebrow.dot:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px rgba(94,234,212,.18)}
+h1{font-size:clamp(2.7rem,7.4vw,5.6rem);line-height:.98;letter-spacing:-.045em;margin:16px 0 20px;font-weight:850}
+.hero.small h1{font-size:clamp(2.3rem,5.6vw,4rem)}
+.grad{background:linear-gradient(100deg,#fff 10%,var(--glow) 45%,#a5b4fc 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:-.035em;line-height:1.06;margin:10px 0 14px;font-weight:820}
+h3{margin:0 0 6px;font-size:1.12rem;letter-spacing:-.01em}
+.lead{font-size:clamp(1.05rem,1.6vw,1.22rem);color:#b8c5da;max-width:640px;margin:0}
+.lead.dark{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,18,32,.12)}
+.btn svg{width:18px;height:18px}
+.btn.glow{background:linear-gradient(135deg,var(--glow),#38bdf8);border:0;color:#04121c;box-shadow:0 10px 30px rgba(94,234,212,.35)}
+.btn.glow:hover{box-shadow:0 14px 38px rgba(94,234,212,.5)}
+.btn.ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.red{background:linear-gradient(135deg,#f43f5e,#fb923c);border:0;color:#fff;box-shadow:0 10px 30px rgba(244,63,94,.3)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+section{padding:96px 0;position:relative}
+section.white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+section.darks{background:var(--dark);color:#fff}
+section.darks p{color:#b8c5da}
+.section-head{max-width:720px;margin-bottom:40px}
+.section-head p{color:var(--muted);margin:0;font-size:1.05rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s}
+.card p{color:var(--muted);margin:0}
+a.card:hover,.card.lift:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(11,18,32,.14);border-color:#c9d6e6}
+.meta{font-size:.76rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span,.chips a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--muted);background:#fff;transition:.2s}
+.chips a:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+.hero .chips span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#cbd6e8}
+.ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#e6faf6,#eef0ff);color:var(--accent2)}
+.ic svg{width:22px;height:22px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.cta-band{position:relative;overflow:hidden;border-radius:30px;padding:56px;background:linear-gradient(135deg,#0b1730,#102b45 55%,#0d3b3a);color:#fff;isolation:isolate}
+.cta-band:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#0f9f8c;filter:blur(90px);opacity:.45;right:-120px;top:-160px;z-index:-1}
+.cta-band p{color:#c2cfe2;max-width:560px}
+footer{background:var(--dark);color:#94a3b8;padding:40px 0;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:18px}
+footer a:hover{color:#fff}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}section{padding:70px 0}.cta-band{padding:36px 26px}.hero{padding:96px 0 64px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+
+.agrid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+.agrid p.big{font-size:1.1rem;color:#334155;margin:0}
+.details{display:grid;gap:10px}
+.detail{display:flex;justify-content:space-between;gap:16px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px 18px;transition:.2s}
+.detail small{color:var(--muted)}.detail strong{text-align:right;font-weight:650}
+a.detail:hover{border-color:var(--accent);transform:translateX(4px)}
+.timeline{position:relative;display:grid;gap:20px;padding-left:30px}
+.timeline:before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--glow),var(--indigo))}
+.timeline .card{position:relative}
+.timeline .card:before{content:"";position:absolute;left:-28px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px #dff7f2}
+.row{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+.pill{font-size:.8rem;font-weight:750;color:var(--accent2);background:#dff7f2;border-radius:999px;padding:3px 12px}
+.card .more{margin-top:10px;color:#334155;font-size:.96rem}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shot{border:0;padding:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#e2e8f0;aspect-ratio:3/4;position:relative}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.shot:hover img{transform:scale(1.06)}
+#lb{position:fixed;inset:0;background:rgba(5,10,20,.94);display:none;align-items:center;justify-content:center;z-index:60}
+#lb.open{display:flex}#lb img{max-width:min(92vw,900px);max-height:86vh;border-radius:14px}
+#lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.5rem;cursor:pointer}
+#lbx{top:18px;right:18px}#lbp{left:14px}#lbn{right:14px}
+@media(max-width:900px){.agrid{grid-template-columns:1fr}}
+@media(max-width:560px){.gallery{grid-template-columns:1fr 1fr}.detail{flex-direction:column;gap:2px}.detail strong{text-align:left}}
+
+</style>
+</head>
+<body>
+<header class="top"><nav class="wrap"><a class="brand" href="index.html"><i>OP</i><span>Om Poudel</span></a><div class="menu"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html" class=on>About</a><a class="cta" href="contact.html">Contact</a></div></nav></header>
+<main>
+
+<div class="hero small"><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span><div class="wrap">
+<div class="eyebrow dot reveal">A little about me</div>
+<h1 class="reveal" data-d="80">Curious by nature.<br><span class="grad">Always learning.</span></h1>
+</div></div>
+<section><div class="wrap agrid">
+<p class="big reveal">I am Om Prasad Poudel, originally from Bharatpur-5, Chitwan, Nepal, and currently based in Perth, Western Australia. After completing a Bachelor of Information Technology, I am continuing my studies with a Master of Information Technology specialising in Software Engineering. Alongside my academic journey, I have built hands-on experience in hospitality and aged care. I enjoy learning how technology works, exploring new places and ideas, and looking toward the future.</p>
+<div class="details reveal" data-d="120">
+<a class="detail" href="https://www.google.com/maps/search/?api=1&amp;query=Perth+Western+Australia" target="_blank" rel="noopener"><small>Current location</small><strong>Perth, Western Australia, Australia ↗</strong></a>
+<a class="detail" href="https://www.google.com/maps/search/?api=1&amp;query=Bharatpur+Chitwan+Nepal" target="_blank" rel="noopener"><small>Hometown</small><strong>Bharatpur-5, Chitwan, Nepal ↗</strong></a>
+<a class="detail" href="https://www.google.com/maps/search/?api=1&amp;query=Kushma+Nepal" target="_blank" rel="noopener"><small>Birthplace</small><strong>Kushma, Nepal ↗</strong></a>
+<a class="detail" href="https://www.google.com/maps/search/?api=1&amp;query=Perth+WA" target="_blank" rel="noopener"><small>Based in</small><strong>Perth, WA ↗</strong></a>
+<a class="detail" href="https://www.google.com/maps/search/?api=1&amp;query=Chitwan+Nepal" target="_blank" rel="noopener"><small>From</small><strong>Chitwan, Nepal ↗</strong></a>
+</div>
+</div></section>
+
+<section class="white" id="education"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">Learning &amp; development</div><h2>Education</h2><p>A foundation in information technology, with a continued focus on software engineering.</p></div>
+<div class="grid2">
+<article class="card lift reveal"><div class="meta">Completed</div><h3>Bachelor of Information Technology</h3><p>Completed undergraduate study in Information Technology.</p><p class="more">The foundation for my move into software engineering: how systems, software and data fit together.</p></article>
+<article class="card lift reveal" data-d="100"><div class="meta">Currently studying</div><h3>Master of Information Technology</h3><p>Specialisation: Software Engineering.</p><p class="more">Based in Perth, Western Australia, building on my undergraduate degree with a focus on software engineering.</p></article>
+</div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">Professional journey</div><h2>Experience</h2><p>Experience in two people-focused environments, developing practical skills in fast-paced workplaces and care settings.</p></div>
+<div class="timeline">
+<article class="card reveal"><div class="row"><div class="meta">Hospitality · Sydney, Australia</div><span class="pill">4 years</span></div><h3>Chef, Plaza Premium Lounge</h3><p>Four years of experience in a hospitality and lounge environment, contributing to food preparation and kitchen operations.</p><p class="more">Fast-paced kitchen work: food preparation, teamwork under pressure and consistent service quality.</p></article>
+<article class="card reveal" data-d="100"><div class="row"><div class="meta">Aged care · Botany, Sydney</div><span class="pill">1 year</span></div><h3>Assistant in Nursing (AIN), Arealife Botany</h3><p>One year of experience supporting people in an aged-care setting.</p><p class="more">Hands-on care and support for residents, built on patience, communication and reliability.</p></article>
+</div>
+</div></section>
+
+<section class="white" id="gallery"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">In the kitchen</div><h2>Gallery</h2><p>Moments from my hospitality work. Tap a photo to view it larger.</p></div>
+<div class="gallery">
+<button class="shot reveal" data-i="0" aria-label="Open photo: Stirring beef in a large tilting pan"><img src="images/kitchen-1.jpg" alt="Stirring beef in a large tilting pan" loading="lazy"></button>
+<button class="shot reveal" data-d="60" data-i="1" aria-label="Open photo: Holding a glazed clove-studded ham"><img src="images/kitchen-2.jpg" alt="Holding a glazed clove-studded ham" loading="lazy"></button>
+<button class="shot reveal" data-d="120" data-i="2" aria-label="Open photo: Studding a glazed ham with cloves"><img src="images/kitchen-3.jpg" alt="Studding a glazed ham with cloves" loading="lazy"></button>
+<button class="shot reveal" data-i="3" aria-label="Open photo: Whisking a sauce in a large pot"><img src="images/kitchen-4.jpg" alt="Whisking a sauce in a large pot" loading="lazy"></button>
+<button class="shot reveal" data-d="60" data-i="4" aria-label="Open photo: Slicing carrots in the kitchen"><img src="images/kitchen-5.jpg" alt="Slicing carrots in the kitchen" loading="lazy"></button>
+<button class="shot reveal" data-d="120" data-i="5" aria-label="Open photo: Carving roasted meat in the kitchen"><img src="images/kitchen-6.jpg" alt="Carving roasted meat in the kitchen" loading="lazy"></button>
+</div>
+</div></section>
+
+<section id="interests"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">Beyond work and study</div><h2>Things that inspire me</h2><p>Interests that keep me exploring, asking questions and looking beyond the everyday.</p></div>
+<div class="chips reveal">
+<a href="https://www.google.com/search?q=trading+financial+markets" target="_blank" rel="noopener">Trading &amp; financial markets ↗</a>
+<a href="https://www.google.com/search?q=travel+destinations" target="_blank" rel="noopener">Travelling ↗</a>
+<a href="https://www.google.com/search?q=adventure+travel" target="_blank" rel="noopener">Adventure ↗</a>
+<a href="https://www.google.com/search?q=space+technology+news" target="_blank" rel="noopener">Space technology ↗</a>
+<a href="https://www.google.com/search?q=quantum+physics" target="_blank" rel="noopener">Quantum physics ↗</a>
+</div>
+<div class="actions"><a class="btn dark" href="contact.html">Get in touch →</a><a class="btn" href="om_poudel_cv.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Download CV</a></div>
+</div></section>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button id="lbx" aria-label="Close">✕</button><button id="lbp" aria-label="Previous">‹</button><img alt=""><button id="lbn" aria-label="Next">›</button></div>
+</main>
+<footer><div class="wrap"><span>© <span class="yr">2026</span> Om Prasad Poudel. All rights reserved.</span><nav><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/omprasadpoudel?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener">LinkedIn</a><a href="https://ompoudel.name.np">ompoudel.name.np</a></nav></div></footer>
+<script>
+document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
+const hd=document.querySelector('header.top');const solid=()=>hd.classList.toggle('solid',scrollY>20);solid();addEventListener('scroll',solid,{passive:true});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'}):null;
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(el.dataset.d||0)+'ms';io?io.observe(el):el.classList.add('in')});
+const shots=[...document.querySelectorAll('.shot img')],lb=document.getElementById('lb'),lbi=lb.querySelector('img');let cur=0;
+function show(n){cur=(n+shots.length)%shots.length;lbi.src=shots[cur].src;lbi.alt=shots[cur].alt;lb.classList.add('open')}
+document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.i)));
+document.getElementById('lbx').onclick=()=>lb.classList.remove('open');
+document.getElementById('lbp').onclick=e=>{e.stopPropagation();show(cur-1)};
+document.getElementById('lbn').onclick=e=>{e.stopPropagation();show(cur+1)};
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+</script>
+<style>
+#ai-fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;border-radius:999px;padding:12px 18px 12px 14px;font:inherit;font-weight:700;color:#06121f;background:linear-gradient(135deg,#5eead4,#818cf8);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#ai-fab svg{width:20px;height:20px}
+#ai-box{box-sizing:border-box;padding:0;margin:0;position:fixed;right:22px;bottom:84px;z-index:61;width:min(460px,calc(100vw - 32px));height:min(680px,calc(100vh - 120px));display:none;flex-direction:column;background:#0b1426;color:#e6edf7;border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden}
+#ai-box.open{display:flex}
+#ai-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08)}
+#ai-head b{display:block}#ai-head small{color:#9fb0c9;font-size:.78rem}
+#ai-x{background:none;border:0;color:#cbd6e8;font-size:1.4rem;cursor:pointer;line-height:1}
+#ai-log{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ai-m{max-width:86%;padding:10px 14px;border-radius:14px;font-size:.98rem;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.ai-m.bot{background:rgba(255,255,255,.07);align-self:flex-start;border-bottom-left-radius:4px}
+.ai-m.me{background:linear-gradient(135deg,#5eead4,#818cf8);color:#06121f;align-self:flex-end;border-bottom-right-radius:4px}
+.ai-m.wait{opacity:.7}
+#ai-sug{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+#ai-sug button{font:inherit;font-size:.8rem;color:#cbd6e8;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 10px;cursor:pointer}
+#ai-f{flex:none;display:flex;gap:8px;padding:10px;border-top:1px solid rgba(255,255,255,.08)}
+#ai-in{flex:1;min-width:0;font:inherit;font-size:1rem;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px}
+#ai-f button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:0 14px;cursor:pointer;color:#06121f;background:#5eead4}
+#ai-note{flex:none;font-size:.72rem;color:#8193ad;padding:0 12px 10px;margin:0}
+@media(max-width:600px){#ai-fab span{display:none}#ai-fab{padding:13px}#ai-box{inset:8px 8px 76px 8px;width:auto;height:auto;border-radius:18px}}
+</style>
+<button id="ai-fab" type="button" aria-haspopup="dialog" aria-controls="ai-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span>Ask AI</span></button>
+<div id="ai-box" role="dialog" aria-label="Ask AI about Om">
+<div id="ai-head"><div><b>Ask AI</b><small>Quick answers about Om, or anything general</small></div><button id="ai-x" type="button" aria-label="Close chat">×</button></div>
+<div id="ai-log" aria-live="polite"></div>
+<div id="ai-sug"><button type="button">Who is Om?</button><button type="button">What is Nepal SOS?</button><button type="button">How do I play Nepal Nitro?</button></div>
+<form id="ai-f"><input id="ai-in" maxlength="500" autocomplete="off" placeholder="Type a question…" aria-label="Your question"><button type="submit">Send</button></form>
+<p id="ai-note">AI answers can be wrong. Please don't type personal details. Powered by Google Gemini.</p>
+</div>
+<script>
+(()=>{const box=document.getElementById('ai-box'),log=document.getElementById('ai-log'),f=document.getElementById('ai-f'),inp=document.getElementById('ai-in'),sug=document.getElementById('ai-sug');const hist=[];let busy=false;
+const add=(t,c)=>{const d=document.createElement('div');d.className='ai-m '+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+const open=()=>{box.classList.add('open');if(!log.children.length)add("Hi! I'm Om's website assistant. Ask me about Om, his projects, or anything general.",'bot');inp.focus()};
+document.getElementById('ai-fab').addEventListener('click',()=>box.classList.contains('open')?box.classList.remove('open'):open());
+document.getElementById('ai-x').addEventListener('click',()=>box.classList.remove('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape')box.classList.remove('open')});
+sug.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{inp.value=b.textContent;f.requestSubmit()}));
+f.addEventListener('submit',async e=>{e.preventDefault();const q=inp.value.trim();if(!q||busy)return;busy=true;inp.value='';sug.style.display='none';add(q,'me');hist.push({role:'user',text:q});const w=add('Thinking…','bot wait');
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist.slice(-8)})});let d={};try{d=await r.json()}catch(_){}
+if(r.ok&&d.reply){w.textContent=d.reply;hist.push({role:'model',text:d.reply})}else{w.textContent=d.error||"The assistant isn't available here yet. You can email Om at contact@ompoudel.name.np.";hist.pop()}}
+catch(_){w.textContent="The assistant isn't available here yet. You can email Om at contact@ompoudel.name.np.";hist.pop()}
+w.classList.remove('wait');busy=false;inp.focus()});})();
+</script>
+
+</body>
+</html>

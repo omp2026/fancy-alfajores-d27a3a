@@ -1,0 +1,57 @@
+// Netlify Function: small website chatbot powered by Google Gemini (free tier).
+// The key is read from the GEMINI_API_KEY environment variable set in Netlify. It never reaches the browser.
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+const SYSTEM = `You are the friendly assistant on Om Prasad Poudel's personal website (ompoudel.name.np).
+Answer visitors in 1 to 4 short sentences, in the language they write in (English, Nepali or Hindi).
+You may answer light general questions too, briefly.
+Facts about Om (use only these; if asked something about Om that is not here, say you don't know and suggest emailing him):
+- Originally from Bharatpur-5, Chitwan, Nepal; now based in Perth, Western Australia.
+- Completed a Bachelor of Information Technology; now studying a Master of Information Technology specialising in Software Engineering at Kaplan Business School, Perth.
+- Four years as a chef at Plaza Premium Lounge, Sydney. One year as an Assistant in Nursing (AIN) at Arealife Botany, Sydney.
+- Projects: Nepal SOS, a prototype that routes one emergency SOS to the nearest police, ambulance or fire unit in Nepal (a demo only, not a real emergency service); Nepal Nitro, a 3D street racing game set in Nepal that anyone can play free in the browser at https://omp2026.github.io/nepal-nitro/.
+- Interests: technology, markets, the universe and what comes next.
+- Contact: poudelom9@gmail.com or contact@ompoudel.name.np, or the Contact page.
+Rules: never share or guess Om's phone number, date of birth, address or other private details. Never ask visitors for personal details.
+You are not an emergency service: in an emergency in Nepal call 100 (police), 102 (ambulance) or 101 (fire); in Australia call 000.
+Do not give medical, legal or financial advice beyond general information. Politely decline harmful requests.`;
+
+const json = (status, body) =>
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+
+export default async (req) => {
+  if (req.method !== "POST") return json(405, { error: "Use POST." });
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return json(503, { error: "The chatbot isn't switched on yet." });
+  let data;
+  try { data = await req.json(); } catch { return json(400, { error: "Bad request." }); }
+  const msgs = Array.isArray(data?.messages) ? data.messages.slice(-8) : [];
+  const contents = msgs
+    .filter((m) => m && typeof m.text === "string" && m.text.trim() && (m.role === "user" || m.role === "model"))
+    .map((m) => ({ role: m.role, parts: [{ text: m.text.slice(0, 600) }] }));
+  if (!contents.length || contents[contents.length - 1].role !== "user") return json(400, { error: "Ask a question first." });
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM }] },
+        contents,
+        generationConfig: { maxOutputTokens: 350, temperature: 0.6 },
+      }),
+      signal: ctrl.signal,
+    });
+    if (r.status === 429) return json(429, { error: "Lots of questions right now. Please try again in a minute." });
+    if (!r.ok) return json(502, { error: "The assistant couldn't answer just now. Please try again later." });
+    const out = await r.json();
+    const text = (out?.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
+    return json(200, { reply: text || "Sorry, I don't have an answer for that." });
+  } catch {
+    return json(504, { error: "The assistant took too long. Please try again." });
+  } finally {
+    clearTimeout(timer);
+  }
+};
+
+export const config = { path: "/api/chat" };
