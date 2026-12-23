@@ -3,3 +3,28 @@
 
 [functions]
   directory = "netlify/functions"
+
+# Security headers for every page.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Cross-Origin-Opener-Policy = "same-origin"
+
+# Old notes file and the unused duplicate CV: answer "not found" even if they linger in the repo.
+[[redirects]]
+  from = "/readme.txt"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/Om_Poudel_CV.pdf"
+  to = "/404"
+  status = 404
+  force = true

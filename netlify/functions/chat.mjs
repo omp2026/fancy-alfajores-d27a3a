@@ -16,18 +16,54 @@ You are not an emergency service: in an emergency in Nepal call 100 (police), 10
 Do not give medical, legal or financial advice beyond general information. Politely decline harmful requests.`;
 
 const json = (status, body) =>
-  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json", "cache-control": "no-store", "x-content-type-options": "nosniff" },
+  });
+
+// Only the site itself may call the chatbot from a browser.
+const ALLOWED_HOSTS = new Set(["ompoudel.name.np", "www.ompoudel.name.np"]);
+const isAllowedOrigin = (req) => {
+  const src = req.headers.get("origin") || req.headers.get("referer") || "";
+  try {
+    const h = new URL(src).hostname;
+    return ALLOWED_HOSTS.has(h) || h.endsWith("--fancy-alfajores-d27a3a.netlify.app") || h === "fancy-alfajores-d27a3a.netlify.app";
+  } catch { return false; }
+};
+
+// Backup limit inside each running copy of the function (Netlify's rate limit below is the main one).
+const hits = new Map();
+const tooMany = (ip) => {
+  const now = Date.now(), win = 60_000, max = 8;
+  const list = (hits.get(ip) || []).filter((t) => now - t < win);
+  list.push(now); hits.set(ip, list);
+  if (hits.size > 5000) hits.clear();
+  return list.length > max;
+};
+
+const MAX_BODY = 8_000;      // bytes in a request
+const MAX_TOTAL_CHARS = 2_400; // text sent to Gemini per question
 
 export default async (req) => {
   if (req.method !== "POST") return json(405, { error: "Use POST." });
+  if (!isAllowedOrigin(req)) return json(403, { error: "Please use the chat on ompoudel.name.np." });
+  if (!(req.headers.get("content-type") || "").includes("application/json")) return json(415, { error: "Bad request." });
+  const ip = req.headers.get("x-nf-client-connection-ip") || req.headers.get("x-forwarded-for") || "unknown";
+  if (tooMany(ip)) return json(429, { error: "Lots of questions right now. Please try again in a minute." });
   const key = process.env.GEMINI_API_KEY;
   if (!key) return json(503, { error: "The chatbot isn't switched on yet." });
+  let raw;
+  try { raw = await req.text(); } catch { return json(400, { error: "Bad request." }); }
+  if (raw.length > MAX_BODY) return json(413, { error: "That message is too long." });
   let data;
-  try { data = await req.json(); } catch { return json(400, { error: "Bad request." }); }
+  try { data = JSON.parse(raw); } catch { return json(400, { error: "Bad request." }); }
   const msgs = Array.isArray(data?.messages) ? data.messages.slice(-8) : [];
-  const contents = msgs
+  let contents = msgs
     .filter((m) => m && typeof m.text === "string" && m.text.trim() && (m.role === "user" || m.role === "model"))
     .map((m) => ({ role: m.role, parts: [{ text: m.text.slice(0, 600) }] }));
+  // Keep the newest turns within the total size cap.
+  let total = 0;
+  contents = contents.reverse().filter((c) => (total += c.parts[0].text.length) <= MAX_TOTAL_CHARS).reverse();
   if (!contents.length || contents[contents.length - 1].role !== "user") return json(400, { error: "Ask a question first." });
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 20000);
@@ -54,4 +90,8 @@ export default async (req) => {
   }
 };
 
-export const config = { path: "/api/chat" };
+// Netlify rate limit: at most 10 questions a minute from one visitor.
+export const config = {
+  path: "/api/chat",
+  rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ["ip", "domain"] },
+};
