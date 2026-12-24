@@ -1,7 +1,7 @@
 // Netlify Function: AI replies for the Aangan Desk hotel demo (aangan-desk.html), powered by Google Gemini (free tier).
 // It uses the same GEMINI_API_KEY as Ask AI, but a different model, because Google counts the free allowance per model.
 // So a busy demo doesn't use up Ask AI's replies. The key never reaches the browser.
-import { ROOMS, AHEAD, rules, sampleHeld, isDate, day, nepal } from "../../aangan/hotel.mjs";
+import { guess, ROOMS, AHEAD, rules, sampleHeld, isDate, day, nepal } from "../../aangan/hotel.mjs";
 
 const MODEL = process.env.HOTEL_GEMINI_MODEL || "gemini-3.1-flash-lite";
 
@@ -60,6 +60,11 @@ export default async (req) => {
     if (last && last.role === m.role) last.parts.push({ text: m.text }); else contents.push({ role: m.role, parts: [{ text: m.text }] });
   }
   if (!contents.length || contents[contents.length - 1].role !== "user") return json(400, { error: "Ask a question first." });
+  // Gemini sometimes answers Romanized Nepali in English, so say which one the guest used.
+  const lang = guess(kept[kept.length - 1].text);
+  if (lang !== "en") contents[contents.length - 1].parts.push({ text: lang === "ne"
+    ? "[page] The guest wrote in Nepali. Write the reply and \"quick\" in Nepali in Devanagari, not in English."
+    : "[page] The guest wrote Nepali in Roman letters. Write the reply and \"quick\" in Nepali in Roman letters, not in English and not in Devanagari." });
 
   // What this visitor's own demo bookings and room changes left free, and answers they gave at the demo desk.
   const today = day(nepal().date), left = new Map();

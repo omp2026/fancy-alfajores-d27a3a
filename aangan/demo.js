@@ -1,5 +1,5 @@
 // Aangan Desk demo: the guest chat, the page's own booking rules and the hotel desk. Everything a visitor does stays in this browser.
-import { ROOMS, FACTS, SET, AHEAD, WD, MON, BM, day, iso, nepal, isDate, bs, neNum, enNum, money, nice, sampleHeld } from "./hotel.mjs";
+import { guess, ROOMS, FACTS, SET, AHEAD, WD, MON, BM, day, iso, nepal, isDate, bs, neNum, enNum, money, nice, sampleHeld } from "./hotel.mjs";
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
@@ -19,7 +19,6 @@ const W = {
 };
 const rname = (r, l) => l === "ne" ? r.ne : r.en;
 const TAGS = { std: ["2 single beds", "Fan", "Garden side"], dlx: ["Double bed", "AC", "Balcony"], lake: ["2 double beds", "AC", "Lake view"] };
-const guess = t => /[\u0900-\u097f]/.test(t) ? "ne" : /\b(cha|chha|xa|chaina|kati|hajur|kotha|lai|huncha|hunxa|bholi|parsi|aaja|chaiyo|chahiyo|paincha|painxa|milcha|garna|garnu|ko|ho|jana|raat)\b/i.test(t) ? "rom" : "en";
 
 // ---------- saving, in this browser only ----------
 const COLS = ["bookings", "questions", "held"];

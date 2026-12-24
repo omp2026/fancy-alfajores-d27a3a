@@ -50,6 +50,8 @@ export function sampleHeld(r, s) {
   return Math.min(r.left, (h > 8 ? 2 : h > 4 ? 1 : 0) + wk);
 }
 
+// Which way the guest wrote: "ne" (Devanagari), "rom" (Nepali in Roman letters) or "en".
+export const guess = t => /[\u0900-\u097f]/.test(t) ? "ne" : /\b(cha|chha|xa|chaina|chhaina|xaina|kati|hajur|kotha|lai|huncha|hunchha|hunxa|bholi|parsi|aaja|chaiyo|chahiyo|chahincha|paincha|painchha|painxa|milcha|milchha|milxa|sakincha|sakinchha|garna|garne|garnu|garidinu|bhayeko|nabhayeko|kun|kasto|ko|ho|hola|jana|ota|euta|duita|raat|din ko)\b/i.test(t) ? "rom" : "en";
 export function rules(free, learned) {
   const now = nepal(), t = day(now.date), rows = [];
   for (let i = 0; i <= AHEAD; i++) { const s = iso(t + i), b = bs(s); rows.push(s + " " + WD[new Date((t + i) * 864e5).getUTCDay()] + (b ? " = " + BM[b.m - 1] + " " + b.d + " " + b.y : "") + ": " + ROOMS.map(r => r.id + " " + free(r, s)).join(", ")); }
@@ -96,6 +98,9 @@ Guest: भोलि २ जनालाई कोठा छ?
 Guest: Deluxe please, one night
 Good choice. Please add your name and phone on the card below and press the button.
 @@{"lang":"en","quick":[],"do":"card","type":"night","room":"dlx","rooms":1,"guests":2,"in":"${iso(t + 1)}","out":"${iso(t + 2)}","note":""}
+Guest: Check-in kati baje ho?
+Check-in diuso 1 baje dekhi ho hajur.
+@@{"lang":"rom","quick":["Kotha kati ho?"],"do":"none"}
 Guest: Is there a swimming pool?
 I don't have that information, so I'll ask the hotel's staff. Their answer will come in this chat.
 @@{"lang":"en","quick":[],"do":"ask","q":"The guest asks whether the hotel has a swimming pool."}
