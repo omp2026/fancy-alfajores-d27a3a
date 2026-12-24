@@ -16,6 +16,12 @@
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     Cross-Origin-Opener-Policy = "same-origin"
 
+# The hotel demo shares one module between the page and its function.
+[[headers]]
+  for = "/aangan/*.mjs"
+  [headers.values]
+    Content-Type = "text/javascript; charset=utf-8"
+
 # Old notes file and the unused duplicate CV: answer "not found" even if they linger in the repo.
 [[redirects]]
   from = "/readme.txt"
