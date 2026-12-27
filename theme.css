@@ -228,3 +228,4 @@ html footer .wrap:before{display:none}html footer .wrap.ftop{display:grid;grid-t
 /* keep the bottom menu clear of the floating buttons */
 .fend{padding-bottom:34px}html footer .fend .wrap{padding-right:132px}
 @media(max-width:900px){html footer .fend .wrap{padding-right:84px}.fend{padding-bottom:40px}}
+@media(min-width:901px){.fbig b{font-size:clamp(4rem,12vw,9.1rem)}}
