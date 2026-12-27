@@ -118,13 +118,72 @@ footer a:hover{color:#fff}
 .bring .card{display:flex;flex-direction:column;gap:12px}
 @media(max-width:900px){.hero.home{padding:76px 0 48px}.hgrid{grid-template-columns:1fr;gap:36px}.photo{justify-self:center;max-width:300px;margin-top:0}.float.f1{left:-8px}.float.f2{right:-8px}.stats{grid-template-columns:1fr 1fr}}
 
+/* ===== 3D layer ===== */
+.hero.home{overflow:clip;background:linear-gradient(#070d1a,#0c1a35 55%,#122a4a)}
+.hero.home:before{display:none}
+.gl .orb{display:none}
+#scene{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#scene canvas{position:sticky;top:0;display:block;width:100%;height:100vh;height:100lvh}
+.reveal{opacity:1;transform:none;transition:none}
+.hero h1{filter:drop-shadow(0 1px 0 #2f6f8f) drop-shadow(0 1px 0 #2a6283) drop-shadow(0 2px 0 #1f4b6b) drop-shadow(0 2px 0 #173a57) drop-shadow(0 12px 14px rgba(0,0,0,.5))}
+.hero .lead{color:#dbe5f4;text-shadow:0 1px 10px #070d1a,0 0 24px #070d1a}
+/* keys you can press */
+.btn{--edge:#c3cede;box-shadow:0 6px 0 var(--edge),0 14px 22px rgba(4,10,22,.28);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--edge),0 18px 28px rgba(4,10,22,.34)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--edge),0 4px 8px rgba(4,10,22,.3)}
+.btn.glow{--edge:#12758a;box-shadow:0 6px 0 var(--edge),0 16px 26px rgba(4,10,22,.4)}
+.btn.glow:hover{box-shadow:0 8px 0 var(--edge),0 20px 30px rgba(4,10,22,.45)}
+.btn.glow:active{box-shadow:0 1px 0 var(--edge)}
+.btn.ghost,.btn.ghost:hover{--edge:#0a1428;background:#22375c;border-color:#3d5683}
+.social a{background:#16274a;border-color:#38507c;box-shadow:0 4px 0 #0a1428;color:#e2eaf6}
+.social a:hover{transform:translateY(-2px);box-shadow:0 6px 0 #0a1428}
+.social a:active{transform:translateY(3px);box-shadow:0 1px 0 #0a1428}
+/* tilting solids */
+.tilt{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;will-change:transform}
+a.card.tilt:hover,.card.lift.tilt:hover{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card.tilt{transition:box-shadow .25s;border:0;box-shadow:0 1px 0 #fff inset,0 8px 0 #cdd7e6,0 30px 44px -10px rgba(11,18,32,.3)}
+.photo .frame{position:relative;transform-style:preserve-3d;box-shadow:none}
+.photo .slab{position:absolute;inset:0;border-radius:30px;background:#1d5a78}
+.photo .slab:last-of-type{background:#0a1830;box-shadow:0 40px 70px 10px rgba(0,0,0,.6)}
+.photo .face{position:relative;border-radius:30px;padding:8px;background:linear-gradient(140deg,#5eead4,#6366f1 60%,#f43f5e)}
+.photo .frame{padding:0;background:none}
+.float{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0f1d3a;box-shadow:0 5px 0 #060c1a,0 20px 30px rgba(0,0,0,.45);animation-name:bob3}
+@keyframes bob3{0%,100%{transform:translateZ(60px)}50%{transform:translateZ(80px) translateY(-10px)}}
+.stats{gap:14px;background:none;border:0;overflow:visible;border-radius:0}
+.stats div{background:linear-gradient(#22385f,#182a4c);border-radius:18px;box-shadow:0 1px 0 #4a679a inset,0 8px 0 #0a1428,0 22px 30px rgba(0,0,0,.4)}
+.stats span{color:#c2cfe4}
+.pcard{overflow:visible}
+.pcard .art{border:0;border-radius:20px 20px 0 0}
+.pcard .body{transform-style:preserve-3d}
+.pcard h3{transform:translateZ(38px)}.pcard .meta{transform:translateZ(24px)}.pcard .go{transform:translateZ(48px)}
+.art.desk{background:#0d3b3a}
+.projects .wrap{perspective-origin:50% 50%}
+.projects .grid3{gap:30px}
+.bring{overflow:clip}.bring .card{padding:30px 26px;background:#f7f9fd}
+.cube{width:58px;height:58px;margin:12px 0 18px 12px;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.cube i{position:absolute;inset:0;display:grid;place-items:center;color:#fff;border-radius:7px}
+.cube svg{width:30px;height:30px}
+.cube i:nth-child(1){transform:translateZ(29px);background:#0f9f8c}
+.cube i:nth-child(2){transform:rotateY(90deg) translateZ(29px);background:#5457dd}
+.cube i:nth-child(3){transform:rotateY(180deg) translateZ(29px);background:#0f9f8c}
+.cube i:nth-child(4){transform:rotateY(270deg) translateZ(29px);background:#5457dd}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(29px);background:#7be3d3}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(29px);background:#0a5f55}
+@keyframes spin{from{transform:perspective(500px) translateZ(46px) rotateX(-24deg) rotateY(0)}to{transform:perspective(500px) translateZ(46px) rotateX(-24deg) rotateY(360deg)}}
+.cta-band{overflow:visible;box-shadow:0 10px 0 #06101f,0 40px 60px -10px rgba(11,18,32,.45)}
+.cta-band:after{display:none}
+.cta-band h2,.cta-band .actions{transform:translateZ(40px)}
+@media(max-width:900px){.stats{margin-top:52px}.projects .grid3{gap:38px}}
+@media(prefers-reduced-motion:reduce){.float{transform:translateZ(60px)}.cube{transform:perspective(500px) translateZ(46px) rotateX(-24deg) rotateY(-32deg)}}
+.cube{margin:16px 0 24px 18px}
+@media(min-width:901px){#scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,13,26,.72),rgba(7,13,26,.45) 40%,transparent 62%)}}
 </style>
 </head>
 <body>
 <header class="top"><nav class="wrap"><a class="brand" href="index.html"><i>OP</i><span>Om Poudel</span></a><div class="menu"><a href="index.html" class=on>Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a class="cta" href="contact.html">Contact</a></div></nav></header>
 <main>
 
-<div class="hero home"><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span>
+<div class="hero home"><div id="scene" aria-hidden="true"></div><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span>
 <div class="wrap">
 <div class="hgrid">
 <div>
@@ -140,8 +199,8 @@ footer a:hover{color:#fff}
 <a href="mailto:poudelom9@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Email me</a><a href="mailto:contact@ompoudel.name.np"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> contact@ompoudel.name.np</a><a href="https://wa.me/qr/TPELEUYVWJZ5B1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg> WhatsApp</a><a href="https://www.linkedin.com/in/omprasadpoudel?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> LinkedIn</a><a href="https://www.facebook.com/share/1H559d632B/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg> Facebook</a><a href="https://www.instagram.com/ompoudel_official?psln=dTFuMmYxY25oOW1i&amp;utm_source=qr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg> Instagram</a>
 </div>
 </div>
-<div class="photo reveal" data-d="200">
-<div class="frame"><img src="profile-portrait.jpg" alt="Portrait of Om Prasad Poudel" width="800" height="1000"></div>
+<div class="photo tilt" data-d="200">
+<div class="frame"><span class="slab" style="transform:translateZ(-4px)"></span><span class="slab" style="transform:translateZ(-8px)"></span><span class="slab" style="transform:translateZ(-12px)"></span><span class="slab" style="transform:translateZ(-16px)"></span><span class="slab" style="transform:translateZ(-20px)"></span><span class="slab" style="transform:translateZ(-24px)"></span><span class="slab" style="transform:translateZ(-28px)"></span><span class="slab" style="transform:translateZ(-32px)"></span><div class="face"><img src="profile-portrait.jpg" alt="Portrait of Om Prasad Poudel" width="800" height="1000"></div></div>
 <a class="float f1" href="nepal-sos.html"><span class="dotc" style="background:#f43f5e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 0 1 10 0v6M5 21h14M12 3v2M4.2 7.2l1.4 1.4M19.8 7.2l-1.4 1.4"/></svg></span><span><b>Nepal SOS</b><small>Emergency alert prototype</small></span></a>
 <a class="float f2" href="nepal-nitro.html"><span class="dotc" style="background:#6366f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg></span><span><b>Nepal Nitro</b><small>3D racing game</small></span></a>
 </div>
@@ -155,19 +214,19 @@ footer a:hover{color:#fff}
 </div>
 </div>
 
-<section>
+<section class="projects">
 <div class="wrap">
 <div class="section-head reveal"><div class="eyebrow">What I build</div><h2>Featured projects</h2><p>Things I've designed and built to solve real problems, and one just for fun.</p></div>
 <div class="grid3">
-<a class="card pcard reveal" href="aangan-desk.html"><div class="art desk"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a lakeside hotel in Pokhara with a guest chat in Nepali"><defs><linearGradient id="hsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa3c4"/><stop offset="1" stop-color="#d9f0ee"/></linearGradient><linearGradient id="hwt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c9aa6"/><stop offset="1" stop-color="#0b4a55"/></linearGradient></defs><rect width="640" height="400" fill="#0b4a55"/><g transform="translate(-60 84) scale(1.76)"><path d="M0 0h460v180H0z" fill="url(#hsk)"/>
+<a class="card pcard tilt" href="aangan-desk.html"><div class="art desk"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a lakeside hotel in Pokhara with a guest chat in Nepali"><defs><linearGradient id="hsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa3c4"/><stop offset="1" stop-color="#d9f0ee"/></linearGradient><linearGradient id="hwt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c9aa6"/><stop offset="1" stop-color="#0b4a55"/></linearGradient></defs><rect width="640" height="400" fill="#0b4a55"/><g transform="translate(-60 84) scale(1.76)"><path d="M0 0h460v180H0z" fill="url(#hsk)"/>
 <path d="M0 98 46 66l38 20 44-40 40 36 46-24 60 34 58-42 52 36 46-28 40 28v44H0z" fill="#b5d8e2"/>
 <path d="M140 104 208 34l12-22 8 14 7-8 15 28 66 58z" fill="#fff"/><path d="m220 12 8 14 7-8 15 28 66 58h-72l-9-38-12-20z" fill="#c3dce7"/>
 <path d="M0 102c50-26 90-22 140-6s90 8 150-6 120-14 170 8v36H0z" fill="#2c7a5e"/><path d="M0 118c70-18 120-4 190-2s190-20 270-2v24H0z" fill="#1b5c4b"/>
 <path d="M0 128h460v52H0z" fill="url(#hwt)"/><path d="M186 134h74l-12 3h-50zM204 142h38l-9 2h-21z" fill="#fff" opacity=".3"/>
 <path d="M334 84h70v44h-70z" fill="#f7f1e3"/><path d="M386 84h18v44h-18z" fill="#dccfb4"/><path d="m325 87 13-16h62l13 16z" fill="#a63a22"/><path d="M342 93h10v11h-10zM357 93h10v11h-10zM372 93h10v11h-10zM342 111h10v11h-10zM372 111h10v11h-10z" fill="#1a5960"/><path d="M357 111h10v17h-10z" fill="#7a2b18"/>
 <path d="M58 146c20 9 54 9 78 0l-8 12H68z" fill="#f6b21b"/><path d="M68 158h60l3-5H64z" fill="#c98a07"/><path d="m96 149 17-23" stroke="#5b2a12" stroke-width="2"/><path d="M252 152c16 7 40 7 58 0l-6 9h-46z" fill="#e0455f"/></g><path fill="#3fa3c4" d="M0 0h640v86H0z"/><g font-family="system-ui,sans-serif" font-weight="600" font-size="23"><rect x="330" y="30" width="220" height="54" rx="22" fill="#0f766e"/><text x="440" y="65" text-anchor="middle" fill="#fff">भोलि कोठा छ?</text><rect x="84" y="98" width="300" height="54" rx="22" fill="#fff"/><text x="234" y="133" text-anchor="middle" fill="#0b1220">छ हजुर, २ वटा खाली छ</text></g></svg></div><div class="body"><div class="meta">AI prototype</div><h3>Aangan Desk</h3><p>An AI front desk for hotels in Nepal. It chats with guests in Nepali and English and takes their booking.</p><span class="go">Try the demo →</span></div></a>
-<a class="card pcard reveal" href="nepal-sos.html"><div class="art sos"><svg class="nepalmap" viewBox="-10 -10 760 450" role="img" aria-label="Map of Nepal with sample police stations, ambulance bases and fire stations"><polygon points="14.1,176.0 52.8,100.0 79.2,40.0 114.4,60.0 149.6,18.0 202.4,50.0 272.8,120.0 325.6,140.0 378.4,180.0 448.8,200.0 484.0,230.0 536.8,265.0 598.4,250.0 642.4,275.0 721.6,270.0 730.4,320.0 712.8,400.0 651.2,420.0 589.6,405.0 519.2,400.0 466.4,375.0 413.6,325.0 369.6,310.0 299.2,325.0 246.4,310.0 176.0,275.0 123.2,245.0 61.6,200.0" fill="#e8f3f1" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/><g><circle cx="471.3" cy="289.5" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="472.0" cy="292.4" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="481.8" cy="293.0" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="394.5" cy="292.0" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="354.0" cy="239.5" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="307.4" cy="290.5" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="433.4" cy="359.2" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="644.9" cy="415.0" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="145.7" cy="255.5" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="56.4" cy="191.0" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="482.1" cy="290.0" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="481.8" cy="293.2" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="490.8" cy="292.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="403.2" cy="291.2" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="364.9" cy="238.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="317.8" cy="289.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="442.4" cy="358.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="535.6" cy="387.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="654.0" cy="414.0" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="156.4" cy="254.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="65.7" cy="190.0" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="157.2" cy="199.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="475.9" cy="289.6" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="478.9" cy="291.1" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="477.8" cy="286.2" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="476.4" cy="292.7" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="486.5" cy="292.8" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="398.8" cy="291.7" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="404.6" cy="301.8" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="359.5" cy="239.0" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="312.2" cy="290.0" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="438.0" cy="358.8" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="530.3" cy="387.2" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="649.4" cy="414.5" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="649.8" cy="378.8" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="151.1" cy="255.0" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="152.6" cy="199.9" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="61.0" cy="190.6" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/></g><path d="M410.1 274.6 L398.8 291.7" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/><circle cx="410.1" cy="274.6" r="9" fill="#e0455f" opacity=".25"><animate attributeName="r" values="7;16;7" dur="2s" repeatCount="indefinite"/></circle><circle cx="410.1" cy="274.6" r="5.5" fill="#e0455f" stroke="#fff" stroke-width="2"/><g font-size="12" font-weight="600" fill="#334155"><text x="482.9" y="283.6">Kathmandu</text><text x="405.8" y="285.7">Chitwan</text><text x="366.5" y="233.0">Pokhara</text><text x="319.2" y="284.0">Butwal</text><text x="445.0" y="352.8">Birgunj</text><text x="537.3" y="381.2">Janakpur</text><text x="656.4" y="408.5">Biratnagar</text><text x="158.1" y="249.0">Nepalgunj</text><text x="159.6" y="193.9">Birendranagar</text><text x="68.0" y="184.6">Dhangadhi</text></g><g font-size="13" fill="#334155"><circle cx="470" cy="20" r="5" fill="#2f6fdb"/><text x="482" y="25">Police station</text><circle cx="470" cy="44" r="5" fill="#e0455f"/><text x="482" y="49">Ambulance base</text><circle cx="470" cy="68" r="5" fill="#f08a24"/><text x="482" y="73">Fire station</text><path d="M462 92h18" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="5 4"/><text x="486" y="97">SOS routed to nearest unit</text></g></svg></div><div class="body"><div class="meta">Prototype · December 2026</div><h3>Nepal SOS</h3><p>One emergency SOS that goes straight to the nearest police, ambulance or fire unit in Nepal, with live dashboards, a 60-second backup and handovers that never drop an alert.</p><span class="go">Read the case study →</span></div></a>
-<a class="card pcard reveal" data-d="120" href="nepal-nitro.html"><div class="art nitro"><svg class="carart" viewBox="0 0 640 380" role="img" aria-label="Illustration of a sports car racing past the Himalayas with nitro">
+<a class="card pcard tilt" href="nepal-sos.html"><div class="art sos"><svg class="nepalmap" viewBox="-10 -10 760 450" role="img" aria-label="Map of Nepal with sample police stations, ambulance bases and fire stations"><polygon points="14.1,176.0 52.8,100.0 79.2,40.0 114.4,60.0 149.6,18.0 202.4,50.0 272.8,120.0 325.6,140.0 378.4,180.0 448.8,200.0 484.0,230.0 536.8,265.0 598.4,250.0 642.4,275.0 721.6,270.0 730.4,320.0 712.8,400.0 651.2,420.0 589.6,405.0 519.2,400.0 466.4,375.0 413.6,325.0 369.6,310.0 299.2,325.0 246.4,310.0 176.0,275.0 123.2,245.0 61.6,200.0" fill="#e8f3f1" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/><g><circle cx="471.3" cy="289.5" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="472.0" cy="292.4" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="481.8" cy="293.0" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="394.5" cy="292.0" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="354.0" cy="239.5" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="307.4" cy="290.5" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="433.4" cy="359.2" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="644.9" cy="415.0" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="145.7" cy="255.5" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="56.4" cy="191.0" r="4.2" fill="#f08a24" stroke="#fff" stroke-width="1.4"/><circle cx="482.1" cy="290.0" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="481.8" cy="293.2" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="490.8" cy="292.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="403.2" cy="291.2" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="364.9" cy="238.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="317.8" cy="289.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="442.4" cy="358.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="535.6" cy="387.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="654.0" cy="414.0" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="156.4" cy="254.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="65.7" cy="190.0" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="157.2" cy="199.5" r="4.2" fill="#e0455f" stroke="#fff" stroke-width="1.4"/><circle cx="475.9" cy="289.6" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="478.9" cy="291.1" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="477.8" cy="286.2" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="476.4" cy="292.7" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="486.5" cy="292.8" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="398.8" cy="291.7" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="404.6" cy="301.8" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="359.5" cy="239.0" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="312.2" cy="290.0" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="438.0" cy="358.8" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="530.3" cy="387.2" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="649.4" cy="414.5" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="649.8" cy="378.8" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="151.1" cy="255.0" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="152.6" cy="199.9" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/><circle cx="61.0" cy="190.6" r="4.2" fill="#2f6fdb" stroke="#fff" stroke-width="1.4"/></g><path d="M410.1 274.6 L398.8 291.7" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/><circle cx="410.1" cy="274.6" r="9" fill="#e0455f" opacity=".25"><animate attributeName="r" values="7;16;7" dur="2s" repeatCount="indefinite"/></circle><circle cx="410.1" cy="274.6" r="5.5" fill="#e0455f" stroke="#fff" stroke-width="2"/><g font-size="12" font-weight="600" fill="#334155"><text x="482.9" y="283.6">Kathmandu</text><text x="405.8" y="285.7">Chitwan</text><text x="366.5" y="233.0">Pokhara</text><text x="319.2" y="284.0">Butwal</text><text x="445.0" y="352.8">Birgunj</text><text x="537.3" y="381.2">Janakpur</text><text x="656.4" y="408.5">Biratnagar</text><text x="158.1" y="249.0">Nepalgunj</text><text x="159.6" y="193.9">Birendranagar</text><text x="68.0" y="184.6">Dhangadhi</text></g><g font-size="13" fill="#334155"><circle cx="470" cy="20" r="5" fill="#2f6fdb"/><text x="482" y="25">Police station</text><circle cx="470" cy="44" r="5" fill="#e0455f"/><text x="482" y="49">Ambulance base</text><circle cx="470" cy="68" r="5" fill="#f08a24"/><text x="482" y="73">Fire station</text><path d="M462 92h18" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="5 4"/><text x="486" y="97">SOS routed to nearest unit</text></g></svg></div><div class="body"><div class="meta">Prototype · December 2026</div><h3>Nepal SOS</h3><p>One emergency SOS that goes straight to the nearest police, ambulance or fire unit in Nepal, with live dashboards, a 60-second backup and handovers that never drop an alert.</p><span class="go">Read the case study →</span></div></a>
+<a class="card pcard tilt" data-d="120" href="nepal-nitro.html"><div class="art nitro"><svg class="carart" viewBox="0 0 640 380" role="img" aria-label="Illustration of a sports car racing past the Himalayas with nitro">
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset=".55" stop-color="#3b1d5a"/><stop offset="1" stop-color="#f97362"/></linearGradient>
 <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5d73"/><stop offset="1" stop-color="#c8183c"/></linearGradient>
@@ -208,16 +267,16 @@ footer a:hover{color:#fff}
 <div class="wrap">
 <div class="section-head reveal"><div class="eyebrow">Technology-minded. People-focused.</div><h2>Building knowledge across software, service and real-world experience.</h2></div>
 <div class="grid3">
-<div class="card lift reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><h3>Software engineering</h3><p>Bachelor of Information Technology, now a Master of Information Technology specialising in Software Engineering.</p></div>
-<div class="card lift reveal" data-d="100"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><h3>Hospitality</h3><p>Four years as a chef at Plaza Premium Lounge in Sydney: food preparation, teamwork under pressure and consistent service.</p></div>
-<div class="card lift reveal" data-d="200"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Aged care</h3><p>One year as an Assistant in Nursing at Arealife Botany, built on patience, communication and reliability.</p></div>
+<div class="card lift tilt"><div class="cube" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></i><i></i><i></i></div><h3>Software engineering</h3><p>Bachelor of Information Technology, now a Master of Information Technology specialising in Software Engineering.</p></div>
+<div class="card lift tilt" data-d="100"><div class="cube" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></i><i></i><i></i></div><h3>Hospitality</h3><p>Four years as a chef at Plaza Premium Lounge in Sydney: food preparation, teamwork under pressure and consistent service.</p></div>
+<div class="card lift tilt" data-d="200"><div class="cube" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><i></i><i></i></div><h3>Aged care</h3><p>One year as an Assistant in Nursing at Arealife Botany, built on patience, communication and reliability.</p></div>
 </div>
 </div>
 </section>
 
 <section>
 <div class="wrap">
-<div class="cta-band reveal">
+<div class="cta-band tilt">
 <div class="eyebrow" style="color:var(--glow)">Let's connect</div>
 <h2>Get in touch.</h2>
 <p>For professional enquiries, collaboration or a friendly conversation, feel free to reach out.</p>
@@ -230,8 +289,6 @@ footer a:hover{color:#fff}
 <script>
 document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
 const hd=document.querySelector('header.top');const solid=()=>hd.classList.toggle('solid',scrollY>20);solid();addEventListener('scroll',solid,{passive:true});
-const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'}):null;
-document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(el.dataset.d||0)+'ms';io?io.observe(el):el.classList.add('in')});
 
 </script>
 <style>
@@ -278,5 +335,94 @@ catch(_){w.textContent="The assistant isn't available here yet. You can email Om
 w.classList.remove('wait');busy=false;inp.focus()});})();
 </script>
 
+<script src="vendor/three.min.js"></script>
+<script>
+{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hover=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* Cards and photo: tilt to the cursor, or to the scroll position on a phone */
+const tilts=[...document.querySelectorAll('.tilt')];
+const setTilt=(el,x,y)=>{el.style.setProperty('--rx',x.toFixed(2)+'deg');el.style.setProperty('--ry',y.toFixed(2)+'deg')};
+const rest=()=>tilts.forEach((el,i)=>{
+  const r=el.getBoundingClientRect(),p=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));
+  if(el.matches(':hover')&&hover)return;
+  if(el.classList.contains('photo'))setTilt(el,5-p*6,-16+p*14);
+  else setTilt(el,-p*16,hover?0:p*(i%2?9:-9));
+});
+if(calm)tilts.forEach(el=>el.classList.contains('photo')&&setTilt(el,4,-14));
+else{
+  let due=false;const ask=()=>{if(!due){due=true;requestAnimationFrame(()=>{due=false;rest()})}};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);rest();
+  if(hover)tilts.forEach(el=>{
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();setTilt(el,-((e.clientY-r.top)/r.height-.5)*16,((e.clientX-r.left)/r.width-.5)*20)});
+    el.addEventListener('pointerleave',ask);
+  });
+}
+
+/* Himalayan night scene behind the hero */
+const box=document.getElementById('scene');
+const start=()=>{
+  const T=window.THREE;if(!T)return;
+  let gl;try{gl=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+  box.appendChild(gl.domElement);document.documentElement.classList.add('gl');
+  const scene=new T.Scene();scene.fog=new T.Fog(0x0f2140,26,92);
+  const cam=new T.PerspectiveCamera(50,1,.1,200);
+  scene.add(new T.HemisphereLight(0x7fb4ff,0x0b1a33,.75));
+  const sun=new T.DirectionalLight(0xffb59a,1.25);sun.position.set(30,22,6);scene.add(sun);
+  const rim=new T.DirectionalLight(0x3fe0c8,.4);rim.position.set(-30,10,10);scene.add(rim);
+
+  const rnd=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+  const noise=(x,y)=>{const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,s=u*u*(3-2*u),t=v*v*(3-2*v);
+    return (rnd(a,b)*(1-s)+rnd(a+1,b)*s)*(1-t)+(rnd(a,b+1)*(1-s)+rnd(a+1,b+1)*s)*t};
+  /* x, z, height, radius */
+  const peaks=[[-30,-32,17,17],[-15,-40,22,18],[-1,-34,17,14],[4,-36,18.5,13],[19,-40,24,19],[36,-34,18,18],[-46,-38,19,20],[52,-40,21,20],[-24,-16,7,13],[27,-15,8,14],[9,-20,6,12],[-8,-19,5,11]];
+  const height=(x,z)=>{let h=0;for(const [a,b,H,r] of peaks){const d=Math.hypot(x-a,z-b)/r;if(d<1)h=Math.max(h,H*Math.pow(1-d,1.15))}
+    const n=1-Math.abs(noise(x*.22,z*.22)*2-1),m=noise(x*.6+9,z*.6);return h*(.72+.4*n)+n*1.6+m*1.1-1.6};
+  const land=new T.PlaneGeometry(130,84,120,78);land.rotateX(-Math.PI/2);land.translate(0,0,-13);
+  const p=land.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)+(rnd(i,1)-.5)*.7,z=p.getZ(i)+(rnd(i,2)-.5)*.7;p.setXYZ(i,x,height(x,z),z)}
+  const g=land.toNonIndexed(),q=g.attributes.position,col=new Float32Array(q.count*3),c=new T.Color();
+  const low=new T.Color(0x14294d),mid=new T.Color(0x2c4d80),snow=new T.Color(0xe8f1ff);
+  for(let i=0;i<q.count;i+=3){const y=(q.getY(i)+q.getY(i+1)+q.getY(i+2))/3,line=8+rnd(i,5)*3;
+    if(y>line)c.copy(snow);else c.copy(low).lerp(mid,Math.max(0,Math.min(1,y/8)));
+    for(let k=0;k<3;k++)c.toArray(col,(i+k)*3)}
+  g.setAttribute('color',new T.BufferAttribute(col,3));g.computeVertexNormals();
+  scene.add(new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,flatShading:true})));
+
+  const sp=[];for(let i=0;i<420;i++)sp.push((rnd(i,11)-.5)*170,8+rnd(i,12)*62,-62-rnd(i,13)*20);
+  const sg=new T.BufferGeometry();sg.setAttribute('position',new T.Float32BufferAttribute(sp,3));
+  const stars=new T.Points(sg,new T.PointsMaterial({color:0xdbe8ff,size:.32,fog:false,transparent:true,opacity:.85}));scene.add(stars);
+
+  /* Prayer flags on a sagging line, in their traditional order */
+  const flags=[],hues=[0x2f6fdb,0xf4f7fb,0xe23b4e,0x1fa066,0xf5c02e],N=26,A=new T.Vector3(-17,10.6,2),B=new T.Vector3(17,11.6,-3);
+  const at=t=>{const v=A.clone().lerp(B,t);v.y-=Math.sin(Math.PI*t)*3.1;return v};
+  const line=[];for(let i=0;i<=60;i++)line.push(at(i/60));
+  scene.add(new T.Line(new T.BufferGeometry().setFromPoints(line),new T.LineBasicMaterial({color:0xaebdd6})));
+  for(let i=0;i<N;i++){const f=new T.PlaneGeometry(1,1.15,5,4);f.translate(0,-.58,0);
+    const m=new T.Mesh(f,new T.MeshLambertMaterial({color:hues[i%5],emissive:hues[i%5],emissiveIntensity:.28,side:T.DoubleSide}));
+    m.position.copy(at((i+.5)/N));m.userData=f.attributes.position.array.slice();scene.add(m);flags.push(m)}
+
+  let W=0,H=0,mx=0,my=0,sx=0,sy=0,seen=true;
+  const draw=ms=>{const t=ms/1000;
+    sx+=(mx-sx)*.05;sy+=(my-sy)*.05;const s=Math.min(1,scrollY/Math.max(1,box.offsetHeight));
+    cam.position.set(sx*5+Math.sin(t*.13)*1.6,6.2+s*7-sy*1.6,25-s*9);cam.lookAt(sx*1.5,17-s*8,-20);
+    flags.forEach((m,i)=>{const a=m.geometry.attributes.position,o=m.userData;
+      for(let k=0;k<a.count;k++){const d=-o[k*3+1];a.array[k*3+2]=Math.sin(t*2.6+i*.7+d*2.4+o[k*3]*1.5)*.3*d;a.array[k*3]=o[k*3]+Math.sin(t*1.7+i)*.1*d}
+      a.needsUpdate=true;m.geometry.computeVertexNormals()});
+    stars.rotation.z=Math.sin(t*.02)*.03;gl.render(scene,cam)};
+  const size=()=>{const w=box.clientWidth,h=gl.domElement.clientHeight;if(w===W&&h===H||!h)return;W=w;H=h;
+    gl.setPixelRatio(Math.min(devicePixelRatio||1,w<700?1.75:1.5));gl.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?62:46;cam.updateProjectionMatrix();if(calm)draw(0)};
+  size();const ro=new ResizeObserver(size);ro.observe(box);
+  if(calm)return;
+  let id=0;const loop=ms=>{draw(ms);id=requestAnimationFrame(loop)};
+  const run=()=>{const go=seen&&!document.hidden;if(go&&!id)id=requestAnimationFrame(loop);if(!go&&id){cancelAnimationFrame(id);id=0}};
+  const watch=new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()});watch.observe(box);
+  document.addEventListener('visibilitychange',run);
+  if(hover)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
+  run();
+};
+start();
+}
+</script>
 </body>
 </html>
