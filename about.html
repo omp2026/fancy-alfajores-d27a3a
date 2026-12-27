@@ -109,6 +109,22 @@ a.detail:hover{border-color:var(--accent);transform:translateX(4px)}
 @media(max-width:900px){.agrid{grid-template-columns:1fr}}
 @media(max-width:560px){.gallery{grid-template-columns:1fr 1fr}.detail{flex-direction:column;gap:2px}.detail strong{text-align:left}}
 
+/* 3D photo ring */
+#gallery{background:linear-gradient(#070d1a,#0f2140 60%,#0a1730);color:#fff;border:0;overflow:clip}
+#gallery .eyebrow{color:var(--glow)}#gallery .section-head p{color:#c2cfe4}#gallery .section-head{margin-bottom:10px}
+.stage{--w:clamp(180px,25vw,290px);--r:calc(var(--w)*1.12);height:calc(var(--w)*1.56);perspective:1150px;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.drag{cursor:grabbing}
+.ring{position:relative;width:var(--w);aspect-ratio:3/4;transform-style:preserve-3d;transform:translateZ(calc(var(--r)*-1)) rotateX(-7deg) rotateY(var(--a,0deg))}
+.ring .shot{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:18px;background:#1a2c50;cursor:inherit;transform:rotateY(calc(var(--i)*60deg)) translateZ(var(--r));box-shadow:0 0 0 5px #f4f7fb}
+.ring .shot:after{content:"";position:absolute;inset:0;background:#070d1a;opacity:var(--dim,0)}
+.ring .shot img{pointer-events:none;-webkit-user-drag:none}
+.ring .shot:hover img{transform:none}.ring .shot.front{cursor:zoom-in}
+.ring .shot:focus-visible{outline:4px solid var(--glow);outline-offset:7px}
+.floor{position:absolute;left:50%;top:100%;width:calc(var(--r)*3.3);height:calc(var(--r)*3.3);margin:calc(var(--r)*-1.65 + 26px) 0 0 calc(var(--r)*-1.65);border-radius:50%;transform:rotateX(90deg);background:radial-gradient(#2c6f8f 0,#1b4468 38%,rgba(20,45,80,.5) 58%,transparent 70%);pointer-events:none}
+.gnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:8px;position:relative;z-index:1}
+.gnav p{margin:0;width:min(330px,56vw);min-height:3.3em;display:grid;place-items:center;text-align:center;font-weight:650}
+.gnav button{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid #3d5683;background:#22375c;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 6px 0 #050a15;transition:transform .12s,box-shadow .12s}
+.gnav button:active{transform:translateY(5px);box-shadow:0 1px 0 #050a15}
 </style>
 </head>
 <body>
@@ -146,16 +162,17 @@ a.detail:hover{border-color:var(--accent);transform:translateX(4px)}
 </div>
 </div></section>
 
-<section class="white" id="gallery"><div class="wrap">
-<div class="section-head reveal"><div class="eyebrow">In the kitchen</div><h2>Gallery</h2><p>Moments from my hospitality work. Tap a photo to view it larger.</p></div>
-<div class="gallery">
-<button class="shot reveal" data-i="0" aria-label="Open photo: Stirring beef in a large tilting pan"><img src="images/kitchen-1.jpg" alt="Stirring beef in a large tilting pan" loading="lazy"></button>
-<button class="shot reveal" data-d="60" data-i="1" aria-label="Open photo: Holding a glazed clove-studded ham"><img src="images/kitchen-2.jpg" alt="Holding a glazed clove-studded ham" loading="lazy"></button>
-<button class="shot reveal" data-d="120" data-i="2" aria-label="Open photo: Studding a glazed ham with cloves"><img src="images/kitchen-3.jpg" alt="Studding a glazed ham with cloves" loading="lazy"></button>
-<button class="shot reveal" data-i="3" aria-label="Open photo: Whisking a sauce in a large pot"><img src="images/kitchen-4.jpg" alt="Whisking a sauce in a large pot" loading="lazy"></button>
-<button class="shot reveal" data-d="60" data-i="4" aria-label="Open photo: Slicing carrots in the kitchen"><img src="images/kitchen-5.jpg" alt="Slicing carrots in the kitchen" loading="lazy"></button>
-<button class="shot reveal" data-d="120" data-i="5" aria-label="Open photo: Carving roasted meat in the kitchen"><img src="images/kitchen-6.jpg" alt="Carving roasted meat in the kitchen" loading="lazy"></button>
-</div>
+<section id="gallery"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">In the kitchen</div><h2>Gallery</h2><p>Moments from my hospitality work. Swipe to spin, then tap the front photo to view it larger.</p></div>
+<div class="stage" id="stage"><div class="ring" id="ring"><span class="floor"></span>
+<button class="shot" style="--i:0" data-i="0" aria-label="Open photo: Stirring beef in a large tilting pan"><img src="images/kitchen-1.jpg" alt="Stirring beef in a large tilting pan" loading="lazy"></button>
+<button class="shot" style="--i:1" data-i="1" aria-label="Open photo: Holding a glazed clove-studded ham"><img src="images/kitchen-2.jpg" alt="Holding a glazed clove-studded ham" loading="lazy"></button>
+<button class="shot" style="--i:2" data-i="2" aria-label="Open photo: Studding a glazed ham with cloves"><img src="images/kitchen-3.jpg" alt="Studding a glazed ham with cloves" loading="lazy"></button>
+<button class="shot" style="--i:3" data-i="3" aria-label="Open photo: Whisking a sauce in a large pot"><img src="images/kitchen-4.jpg" alt="Whisking a sauce in a large pot" loading="lazy"></button>
+<button class="shot" style="--i:4" data-i="4" aria-label="Open photo: Slicing carrots in the kitchen"><img src="images/kitchen-5.jpg" alt="Slicing carrots in the kitchen" loading="lazy"></button>
+<button class="shot" style="--i:5" data-i="5" aria-label="Open photo: Carving roasted meat in the kitchen"><img src="images/kitchen-6.jpg" alt="Carving roasted meat in the kitchen" loading="lazy"></button>
+</div></div>
+<div class="gnav"><button id="gprev" type="button" aria-label="Previous photo">‹</button><p id="gcap">Stirring beef in a large tilting pan</p><button id="gnext" type="button" aria-label="Next photo">›</button></div>
 </div></section>
 
 <section id="interests"><div class="wrap">
@@ -179,7 +196,30 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(el.dataset.d||0)+'ms';io?io.observe(el):el.classList.add('in')});
 const shots=[...document.querySelectorAll('.shot img')],lb=document.getElementById('lb'),lbi=lb.querySelector('img');let cur=0;
 function show(n){cur=(n+shots.length)%shots.length;lbi.src=shots[cur].src;lbi.alt=shots[cur].alt;lb.classList.add('open')}
-document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.i)));
+{ /* 3D ring: drag, swipe, arrows or tap. It turns slowly by itself until someone uses it. */
+const stage=document.getElementById('stage'),ring=document.getElementById('ring'),cap=document.getElementById('gcap'),cards=[...ring.querySelectorAll('.shot')];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let a=0,to=0,auto=!calm,over=false,seen=false,down=false,moved=false,x0=0,a0=0,v=0,lx=0,front=-1,id=0,last=0;
+const paint=()=>{ring.style.setProperty('--a',a.toFixed(2)+'deg');
+  cards.forEach((c,i)=>c.style.setProperty('--dim',((1-Math.cos((a+i*60)*Math.PI/180))*.36).toFixed(3)));
+  const f=((Math.round(-a/60)%6)+6)%6;if(f!==front){front=f;cards.forEach((c,i)=>c.classList.toggle('front',i===f));cap.textContent=shots[f].alt}};
+const tick=t=>{id=0;const dt=Math.min(50,t-last||16);last=t;
+  if(!down){if(auto){if(!over&&!lb.classList.contains('open'))a=to=a-dt*.011}else a+=(to-a)*(1-Math.exp(-dt/110))}
+  paint();if(seen&&(auto||down||Math.abs(to-a)>.05))id=requestAnimationFrame(tick)};
+const wake=()=>{if(!id&&seen){last=performance.now();id=requestAnimationFrame(tick)}};
+const go=d=>{auto=false;to=d;if(calm){a=to;paint()}else wake()};
+const step=n=>go((Math.round((auto?a:to)/60)-n)*60);
+const face=i=>{const t=-i*60;go(t+Math.round((a-t)/360)*360)};
+document.getElementById('gprev').onclick=()=>step(-1);document.getElementById('gnext').onclick=()=>step(1);
+stage.addEventListener('pointerdown',e=>{if(e.button)return;down=true;moved=false;x0=lx=e.clientX;a0=a;v=0});
+addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-x0;if(!moved&&Math.abs(d)<7)return;moved=true;auto=false;stage.classList.add('drag');v=v*.6+(e.clientX-lx)*.4;lx=e.clientX;a=to=a0+d*.32;wake()},{passive:true});
+const up=()=>{if(!down)return;down=false;stage.classList.remove('drag');if(moved)go(Math.round((a+v*3)/60)*60)};
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+cards.forEach((c,i)=>{c.addEventListener('click',e=>{if(moved&&e.detail){moved=false;return}if(i===front){auto=false;go(-i*60+Math.round((a+i*60)/360)*360);show(i)}else face(i)});
+  c.addEventListener('focus',()=>{if(c.matches(':focus-visible'))face(i)});c.addEventListener('dragstart',e=>e.preventDefault())});
+stage.addEventListener('pointerenter',e=>{over=e.pointerType==='mouse'});stage.addEventListener('pointerleave',()=>{over=false});
+const eye=new IntersectionObserver(e=>{seen=e[0].isIntersecting;wake()});eye.observe(stage);paint();
+}
 document.getElementById('lbx').onclick=()=>lb.classList.remove('open');
 document.getElementById('lbp').onclick=e=>{e.stopPropagation();show(cur-1)};
 document.getElementById('lbn').onclick=e=>{e.stopPropagation();show(cur+1)};
