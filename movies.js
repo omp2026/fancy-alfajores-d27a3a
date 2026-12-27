@@ -89,7 +89,7 @@ const mod=i=>((i%F.length)+F.length)%F.length;
 let shelf=0,F=shelves[0].f,cur=0,to=0,p=0,flip=0,flipTo=0,auto=!calm,timer=0,redraw=()=>{},reload=()=>{};
 const who=()=>shelves[shelf].who||'director';
 const mine=()=>{auto=false;$('mbody').setAttribute('aria-live','polite')};
-const show=i=>{cur=mod(i);{const N=F.length;let d=mod(i-Math.round(to));if(d>N/2)d-=N;to=Math.round(to)+d}const f=F[cur];$('mtitle').textContent=f.t;$('myear').textContent=f.y;$('mwho').textContent=who()+': ';$('mdir').textContent=f.d;$('mcast').textContent=f.c.join(', ');$('mpos').textContent=(cur+1)+' / '+F.length;
+const show=i=>{cur=mod(i);{const N=F.length;let d=mod(i-Math.round(to));if(d>N/2)d-=N;to=Math.round(to)+d}const f=F[cur];$('mtitle').textContent=f.t;$('myear').textContent=f.y;$('mwho').textContent=who()+': ';$('mdir').textContent=f.d;$('mcast').textContent=f.c.join(', ');{const tv=shelves[shelf].who==='creator',y=tv?'':' y:'+f.y;$('mposter').href='https://www.themoviedb.org/search/'+(tv?'tv':'movie')+'?query='+encodeURIComponent(f.t.replace(/: Part 1.*/,'')+y)}$('mpos').textContent=(cur+1)+' / '+F.length;
   [...list.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===cur));flipTo=0;if(calm){p=to;flip=0}redraw()};
 const go=show;
 const doFlip=()=>{flipTo=flipTo?0:1;if(calm)flip=flipTo;redraw()};
