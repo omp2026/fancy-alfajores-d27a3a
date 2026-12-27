@@ -229,3 +229,6 @@ html footer .wrap:before{display:none}html footer .wrap.ftop{display:grid;grid-t
 .fend{padding-bottom:34px}html footer .fend .wrap{padding-right:132px}
 @media(max-width:900px){html footer .fend .wrap{padding-right:84px}.fend{padding-bottom:40px}}
 @media(min-width:901px){.fbig b{font-size:clamp(4rem,12vw,9.1rem)}}
+/* woollen avatar */
+.fbig{height:clamp(420px,46vw,600px)}html .fbig img,.fbig .om{position:absolute;left:50%;top:auto;bottom:-1px;height:86%;width:auto;aspect-ratio:1000/1080;max-width:none;transform:translateX(-50%)}
+@media(max-width:900px){.fbig{height:clamp(410px,112vw,760px)}html .fbig img,.fbig .om{height:auto;width:min(100vw,660px)}}
