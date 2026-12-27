@@ -241,7 +241,22 @@ a.card.tilt:hover,.card.lift.tilt:hover{transform:perspective(1100px) rotateX(va
 </div>
 </div>
 </section>
-<section class="extra"><div class="wrap two"><div class="stick"><h2>My extra interests</h2><div class="actions"><a class="btn glow" href="interests.html">See them in 3D →</a><a class="btn" href="movies.html">Movies &amp; series</a></div></div><ul class="words" id="words"><li>Driving</li><li>Reading</li><li>Technology</li><li>Football</li><li>Astronomy</li><li>Vedic astrology</li><li>Making games</li><li>Content creation</li><li>Investing</li><li>DJing</li></ul></div></section>
+<section class="extra istage" style="padding-block:96px"><div class="wrap"><h2>My extra interests</h2><p class="lead">Swipe to turn the 3D stage, or choose one below.</p></div>
+<div id="istage" aria-hidden="true"></div>
+<div class="wrap"><div class="now"><button id="iprev" type="button" aria-label="Previous interest">‹</button><div id="ibody"><h2 id="iname">Driving</h2><p id="itext">An open road and somewhere new at the end of it.</p><a id="ilink" hidden href="projects.html">See my projects</a></div><button id="inext" type="button" aria-label="Next interest">›</button></div>
+<div class="picks" role="group" aria-label="Choose an interest">
+<button class="pick" type="button" style="--p:#ff5d73" aria-pressed="true">Driving</button>
+<button class="pick" type="button" style="--p:#f5b942" aria-pressed="false">Reading</button>
+<button class="pick" type="button" style="--p:#38bdf8" aria-pressed="false">Technology</button>
+<button class="pick" type="button" style="--p:#7cc4f5" aria-pressed="false">Football</button>
+<button class="pick" type="button" style="--p:#a78bfa" aria-pressed="false">Astronomy</button>
+<button class="pick" type="button" style="--p:#f6c453" aria-pressed="false">Vedic astrology</button>
+<button class="pick" type="button" style="--p:#34d399" aria-pressed="false">Making games</button>
+<button class="pick" type="button" style="--p:#fb7185" aria-pressed="false">Content creation</button>
+<button class="pick" type="button" style="--p:#4ade80" aria-pressed="false">Investing</button>
+<button class="pick" type="button" style="--p:#c084fc" aria-pressed="false">DJing</button>
+</div>
+<div class="actions"><a class="btn glow" href="interests.html">Open the full page →</a><a class="btn" href="movies.html">Movies &amp; series in 3D</a></div></div></section>
 <section><div class="wrap"><div class="cta-band"><h2>Get in touch</h2><p>For professional enquiries, collaboration or a friendly conversation, feel free to reach out.</p><div class="actions"><a class="btn glow" href="contact.html">Contact me →</a></div><div class="social" style="margin-top:24px">
 <a href="mailto:poudelom9@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Email me</a><a href="mailto:contact@ompoudel.name.np"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> contact@ompoudel.name.np</a><a href="https://wa.me/qr/TPELEUYVWJZ5B1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg> WhatsApp</a><a href="https://www.linkedin.com/in/omprasadpoudel?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> LinkedIn</a><a href="https://www.facebook.com/share/1H559d632B/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg> Facebook</a><a href="https://www.instagram.com/ompoudel_official?psln=dTFuMmYxY25oOW1i&amp;utm_source=qr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg> Instagram</a>
 </div></div></div></section>
@@ -387,13 +402,13 @@ start();
 </script>
 <script>
 { /* hero depth, rising skill bars, interest words */
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches,hero=document.getElementById('top'),bars=document.getElementById('bars'),words=[...document.querySelectorAll('#words li')];
-const spot=()=>{let b=null,m=1e9;words.forEach(w=>{const r=w.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-innerHeight*.5);if(d<m){m=d;b=w}});words.forEach(w=>w.classList.toggle('lit',w===b))};
-let due=false;const on=()=>{if(due)return;due=true;requestAnimationFrame(()=>{due=false;if(!still)hero.style.setProperty('--sy',Math.min(1,scrollY/innerHeight).toFixed(3));spot()})};
-addEventListener('scroll',on,{passive:true});spot();
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,hero=document.getElementById('top'),bars=document.getElementById('bars');
+let due=false;const on=()=>{if(due)return;due=true;requestAnimationFrame(()=>{due=false;if(!still)hero.style.setProperty('--sy',Math.min(1,scrollY/innerHeight).toFixed(3))})};
+addEventListener('scroll',on,{passive:true});
 if(!still){if(matchMedia('(hover:hover)').matches)hero.addEventListener('pointermove',e=>hero.style.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3)));
   if(bars.getBoundingClientRect().top>innerHeight){bars.style.setProperty('--up',.25);const eye=new IntersectionObserver(e=>{if(e[0].isIntersecting){bars.style.setProperty('--up',1);eye.disconnect()}},{threshold:.25});eye.observe(bars)}}
 }
 </script>
+<script src="interests.js"></script>
 </body>
 </html>
