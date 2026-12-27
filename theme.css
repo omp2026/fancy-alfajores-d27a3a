@@ -225,3 +225,6 @@ html footer .wrap:before{display:none}html footer .wrap.ftop{display:grid;grid-t
 @media(max-width:900px){html footer .wrap.ftop{grid-template-columns:1fr;gap:30px}.fme{padding:0}.fbig{height:clamp(330px,92vw,600px)}.fbig b{font-size:19.5vw;top:0}.fbig img{width:min(66vw,420px);top:17vw}.fend{padding-bottom:96px}}
 @media(prefers-reduced-motion:reduce){.soc a{transform:perspective(300px) rotateY(-14deg) rotateX(7deg)}}
 @media(max-width:480px){.soc{flex-wrap:nowrap;gap:9px}.soc a{flex:1 1 0;width:auto;height:auto;max-width:52px;aspect-ratio:1;border-radius:13px}}
+/* keep the bottom menu clear of the floating buttons */
+.fend{padding-bottom:34px}html footer .fend .wrap{padding-right:132px}
+@media(max-width:900px){html footer .fend .wrap{padding-right:84px}.fend{padding-bottom:40px}}
