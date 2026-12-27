@@ -25,7 +25,7 @@ header.top nav{min-height:60px;display:flex;align-items:center;justify-content:s
 .menu a.on{color:#fff;background:rgba(255,255,255,.12)}
 .menu a.cta{background:#fff;color:var(--dark);font-weight:700;margin-left:6px}
 .menu a.cta:hover{background:var(--glow)}
-@media(max-width:620px){.brand span{display:none}.menu a{padding:7px 10px;font-size:.86rem}.menu a.cta{margin-left:2px}}
+@media(max-width:620px){.brand span{display:none}.menu a{padding:7px 10px;font-size:.86rem}.menu a.cta{margin-left:2px}.menu a:first-child{display:none}}
 .hero{position:relative;overflow:hidden;background:var(--dark);color:#fff;padding:116px 0 84px;isolation:isolate}
 .hero.small{padding:108px 0 60px}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)}
@@ -103,7 +103,7 @@ kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;bo
 </style>
 </head>
 <body>
-<header class="top"><nav class="wrap"><a class="brand" href="index.html"><i>OP</i><span>Om Poudel</span></a><div class="menu"><a href="index.html">Home</a><a href="projects.html" class=on>Projects</a><a href="about.html">About</a><a class="cta" href="contact.html">Contact</a></div></nav></header>
+<header class="top"><nav class="wrap"><a class="brand" href="index.html"><i>OP</i><span>Om Poudel</span></a><div class="menu"><a href="index.html">Home</a><a href="projects.html" class=on>Projects</a><a href="about.html">About</a><a href="interests.html">Interests</a><a class="cta" href="contact.html">Contact</a></div></nav></header>
 <main>
 
 <div class="hero"><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span><div class="wrap nhero">
@@ -172,7 +172,7 @@ kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;bo
 </div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© <span class="yr">2026</span> Om Prasad Poudel. All rights reserved.</span><nav><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/omprasadpoudel?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener">LinkedIn</a><a href="https://ompoudel.name.np">ompoudel.name.np</a></nav></div></footer>
+<footer><div class="wrap"><span>© <span class="yr">2026</span> Om Prasad Poudel. All rights reserved.</span><nav><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="interests.html">Interests</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/omprasadpoudel?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener">LinkedIn</a><a href="https://ompoudel.name.np">ompoudel.name.np</a></nav></div></footer>
 <script>
 document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
 const hd=document.querySelector('header.top');const solid=()=>hd.classList.toggle('solid',scrollY>20);solid();addEventListener('scroll',solid,{passive:true});
