@@ -5,7 +5,7 @@ html :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* header and footer */
 html header.top,html header.top.solid{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 html header.top nav{color:var(--ink)}
-html .brand{font-weight:700}html .brand i{background:var(--accent);color:#fff;border-radius:8px;box-shadow:none}
+html .brand{font-weight:700}html .brand .logo{height:36px;width:auto;flex:none}html .brand{gap:12px}
 html .menu a{color:#3a4353;border-radius:8px;font-weight:500}html .menu a:hover{color:var(--ink);background:#eef2f6}
 html .menu a.on{background:none;color:var(--accent);font-weight:650}
 html .menu a.cta,html .menu a.cta:hover{background:var(--ink);color:#fff;font-weight:600}
