@@ -7,7 +7,7 @@ const pic=h=>h.querySelector('img');
 let S=null,c=null,host=null,id=0,mx=0,my=0,x=0,y=0,touch=-1e5,busy=false;const on=new Set();
 const fit=()=>{const p=pic(host);if(p.offsetWidth)S.size(p.offsetWidth,p.offsetHeight,Math.min(devicePixelRatio||1,2))};
 const tick=ms=>{const t=ms/1000,idle=ms-touch>2500,X=idle?Math.sin(t*.7)*.5:mx,Y=idle?Math.sin(t*.45)*.12:my;x+=(X-x)*.07;y+=(Y-y)*.07;
-  S.head.rotation.set(y*.38,x*.62,Math.sin(t*.9)*.025);S.root.rotation.y=x*.16;S.root.position.y=Math.sin(t*1.5)*.018;if(!(host.className==='me3'&&host.parentNode.classList.contains('real')))S.draw();id=on.has(host)?requestAnimationFrame(tick):0};
+  S.head.rotation.set(y*.38,x*.62,Math.sin(t*.9)*.025);S.root.rotation.y=x*.16;S.root.position.y=Math.sin(t*1.5)*.018;S.eyes.forEach(e=>e.rotation.set(y*.3,x*.42,0));{const q=t%4.3,k=q<.16?1-Math.abs(q/.08-1):0;S.blink(k)}if(!(host.className==='me3'&&host.parentNode.classList.contains('real')))S.draw();id=on.has(host)?requestAnimationFrame(tick):0};
 const seat=h=>{if(host===h||!S)return;if(host)pic(host).style.visibility='';host=h;pic(h).after(c);fit();S.draw();pic(h).style.visibility='hidden'};
 const start=async h=>{if(S){seat(h);if(!id)id=requestAnimationFrame(tick);return}if(busy)return;busy=true;
   await load('vendor/three.min.js',()=>window.THREE);await load('avatar.js',()=>window.OmScene);
