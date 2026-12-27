@@ -103,7 +103,7 @@ $('mprev').onclick=()=>{mine();go(cur-1)};$('mnext').onclick=()=>{mine();go(cur+
 const T=window.THREE;let gl;try{gl=T&&new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
 if(!gl){stage.hidden=true;$('mflip').hidden=true}else{
 stage.append(gl.domElement);gl.outputEncoding=T.sRGBEncoding;
-const scene=new T.Scene();scene.fog=new T.Fog(0xe9f2fa,9,20);const cam=new T.PerspectiveCamera(38,1,.1,60);
+const scene=new T.Scene();scene.fog=new T.Fog(0x5c0718,9,20);const cam=new T.PerspectiveCamera(38,1,.1,60);
 scene.add(new T.HemisphereLight(0xffffff,0x1c4a30,.95));const k1=new T.DirectionalLight(0xffffff,.5);k1.position.set(2,5,8);scene.add(k1);
 /* covers: flat shapes on a grid, arranged by the title's own hash */
 const PAL=[['#c3143a','#f7c8c4','#12161f','#ffffff'],['#17439b','#f4b52e','#ffffff','#0d1f49'],['#f2b22c','#12161f','#c3143a','#fff6dd'],['#12161f','#e4572e','#f3eee6','#8b95a5'],['#0e6b64','#f5d7a1','#ffffff','#07302d'],['#e4572e','#fbe3d6','#3b1220','#f7b538'],['#5a2a83','#f3a6c0','#ffffff','#f2b22c'],['#dfe6ee','#12161f','#c3143a','#17439b']];
@@ -121,7 +121,7 @@ const front=f=>{const h=hash(f.t),P=PAL[h%8],r=rng(h),[c,x]=base(P[0]),z=128;
 const back=f=>{const P=PAL[hash(f.t)%8],[c,x]=base('#ffffff');x.fillStyle=P[0];x.fillRect(0,0,W0,26);let y=92;const head=s=>{x.font=font(500,25);x.fillStyle='#4d5666';x.fillText(s,40,y);y+=44},body=(s,z)=>{x.font=font(700,z);x.fillStyle='#12161f';for(const l of wrap(x,s,W0-80)){x.fillText(l,40,y);y+=z*1.18}y+=7};
   body(f.t,34);y+=30;head(f.who==='creator'?'Created by':'Directed by');f.d.split(', ').forEach(d=>body(d,37));y+=30;head('Starring');f.c.forEach(a=>body(a,37));return tex(c)};
 const box=new T.BoxGeometry(1.6,2.3,.2),root=new T.Group();scene.add(root);let cases=[];
-const sc=document.createElement('canvas');sc.width=sc.height=128;{const x=sc.getContext('2d'),g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'rgba(30,45,70,.55)');g.addColorStop(1,'rgba(30,45,70,0)');x.fillStyle=g;x.fillRect(0,0,128,128)}
+const sc=document.createElement('canvas');sc.width=sc.height=128;{const x=sc.getContext('2d'),g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'rgba(0,0,0,.75)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128)}
 const shade=new T.MeshBasicMaterial({map:new T.CanvasTexture(sc),transparent:true,depthWrite:false,fog:false}),sg=new T.PlaneGeometry(2.3,.9);sg.rotateX(-Math.PI/2);
 const mk=i=>{const f=F[i];f.who=who();const c=new T.Color(PAL[hash(f.t)%8][0]).convertSRGBToLinear().multiplyScalar(.72),e=new T.MeshBasicMaterial({color:c}),m=[e,e,e,e,new T.MeshBasicMaterial({map:front(f)}),new T.MeshBasicMaterial({map:back(f)})],o=new T.Mesh(box,m);o.userData.s=new T.Mesh(sg,shade);root.add(o,o.userData.s);return o};
 const kill=o=>{root.remove(o,o.userData.s);o.material[0].dispose();o.material.slice(4).forEach(m=>{m.map.dispose();m.dispose()})};

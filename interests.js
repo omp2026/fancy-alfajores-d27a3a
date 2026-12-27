@@ -33,7 +33,7 @@ try{gl=T&&new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
 if(!gl){stage.hidden=true}else{
 stage.append(gl.domElement);
 gl.outputEncoding=T.sRGBEncoding;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;
-const scene=new T.Scene();scene.fog=new T.Fog(0xe4eff9,11,26);
+const scene=new T.Scene();scene.fog=new T.Fog(0x8a0e27,12,28);
 const cam=new T.PerspectiveCamera(38,1,.1,80);
 scene.add(new T.HemisphereLight(0xffffff,0xb9cbe0,.78));
 const key=new T.DirectionalLight(0xfff6ea,.62);key.position.set(4.5,8,14);key.target.position.set(0,.8,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-5,near:1,far:26});key.shadow.bias=-.0006;key.shadow.normalBias=.03;key.shadow.radius=4;scene.add(key,key.target);
@@ -161,7 +161,7 @@ const R=8.6,ring=new T.Group();scene.add(ring);
 const models=make.map((f,i)=>{const h=new T.Group(),q=i*S;h.position.set(sin(q)*R,0,cos(q)*R);h.rotation.y=q;ring.add(h);
   put(h,cyl(1.85,.34,56,1.75),'#ffffff',0,-.17,0);const rg=put(h,new T.TorusGeometry(1.78,.035,8,72),mat(items[i].c,{e:items[i].c}),0,0,0,PI/2);
   const g=grp(h);return{h,g,run:f(g)}});
-const floor=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.2}));floor.rotation.x=-PI/2;floor.position.y=-.345;floor.receiveShadow=true;scene.add(floor);
+const floor=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.42}));floor.rotation.x=-PI/2;floor.position.y=-.345;floor.receiveShadow=true;scene.add(floor);
 
 let id=0,last=0,seen=true,down=false,moved=false,x0=0,a0=0,lx=0,v=0,W=0,H=0,first=true;
 const draw=t=>{ring.rotation.y=a;ring.updateMatrixWorld();
