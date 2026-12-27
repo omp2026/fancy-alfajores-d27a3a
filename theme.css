@@ -197,3 +197,11 @@ html .extra.istage{background:radial-gradient(70% 46% at 50% 44%,#d5102f,#7c0820
 html .extra .now h2{font-size:clamp(2rem,5vw,3.4rem)}
 html .works{overflow:clip}
 @media(min-width:901px){.stagehero h1{padding:0 4.6vw;font-size:clamp(4rem,11.8vw,13rem)}}
+/* Contact: outlined, filled only on hover */
+html .menu a.cta{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65)}
+html .menu a.cta:hover,html .menu a.cta.on{background:#fff;color:#0b0809;border-color:#fff}
+/* let bands reach the real screen edges on iPad, and keep content inside the safe area */
+html .wrap{width:min(var(--max),calc(100% - 40px - 2*max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))))}
+html header.top{padding-top:env(safe-area-inset-top,0px)}
+html #ai-fab{right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+@media(min-width:901px){.stagehero .l{left:calc(max(3.6vw,20px) + env(safe-area-inset-left,0px))}.stagehero .r{right:calc(max(3.6vw,20px) + env(safe-area-inset-right,0px))}}
