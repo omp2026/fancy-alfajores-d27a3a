@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="The interests of Om Prasad Poudel in animated 3D: driving, reading, technology, football, astronomy, Vedic astrology, making games, content creation, investing and DJing.">
-<meta name="theme-color" content="#070d1a">
+<meta name="theme-color" content="#020805">
 <title>Interests | Om Prasad Poudel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap">
 <style>
@@ -143,9 +143,10 @@ footer{background:#010503;border-top:1px solid #12693a;color:#8fbfa3}
 @media(max-width:900px){.istage{padding:78px 0 56px}.picks{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){#istage{height:min(42vh,350px)}.code{flex-wrap:wrap;padding:16px}.code>div{flex:1 0 100%;order:-1;min-height:196px;font-size:.95rem}.code>button{flex:1}.pick{font-size:.84rem;padding:8px 10px}}
 </style>
+<link rel="stylesheet" href="hacker.css">
 </head>
 <body>
-<header class="top"><nav class="wrap"><a class="brand" href="index.html"><i>OP</i><span>Om Poudel</span></a><div class="menu"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="interests.html" class=on>Interests</a><a class="cta" href="contact.html">Contact</a></div></nav></header>
+<header class="top"><nav class="wrap"><a class="brand" href="index.html"><i>OP</i><span>Om Poudel</span></a><div class="menu"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="interests.html" class=on>Interests</a><a class="wide" href="movies.html">Movies</a><a class="cta" href="contact.html">Contact</a></div></nav></header>
 <main>
 <div class="istage"><div class="wrap">
 <h1>My interests</h1><p class="lead">Ten things I enjoy, in 3D. Swipe the screen to turn it, or run one below.</p>
@@ -166,10 +167,10 @@ footer{background:#010503;border-top:1px solid #12693a;color:#8fbfa3}
 <button class="pick" type="button" style="--p:#4ade80" aria-pressed="false">Investing</button>
 <button class="pick" type="button" style="--p:#c084fc" aria-pressed="false">DJing</button>
 </div>
-<div class="actions"><a class="btn glow" href="about.html">More about me →</a><a class="btn ghost" href="contact.html">Get in touch</a></div>
+<div class="actions"><a class="btn glow" href="movies.html">My movies &amp; series →</a><a class="btn ghost" href="about.html">More about me</a><a class="btn ghost" href="contact.html">Get in touch</a></div>
 </div></div>
 </main>
-<footer><div class="wrap"><span>© <span class="yr">2026</span> Om Prasad Poudel. All rights reserved.</span><nav><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="interests.html">Interests</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/omprasadpoudel?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener">LinkedIn</a><a href="https://ompoudel.name.np">ompoudel.name.np</a></nav></div></footer>
+<footer><div class="wrap"><span>© <span class="yr">2026</span> Om Prasad Poudel. All rights reserved.</span><nav><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="interests.html">Interests</a><a href="movies.html">Movies</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/omprasadpoudel?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener">LinkedIn</a><a href="https://ompoudel.name.np">ompoudel.name.np</a></nav></div></footer>
 <script>
 document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
 const hd=document.querySelector('header.top');const solid=()=>hd.classList.toggle('solid',scrollY>20);solid();addEventListener('scroll',solid,{passive:true});
@@ -224,5 +225,6 @@ w.classList.remove('wait');busy=false;inp.focus()});})();
 
 <script src="vendor/three.min.js"></script>
 <script src="interests.js"></script>
+<script src="hacker.js"></script>
 </body>
 </html>

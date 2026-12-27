@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Projects by Om Prasad Poudel: Aangan Desk, an AI front desk for hotels, Nepal SOS, an emergency alert prototype, and Nepal Nitro, a 3D racing game set in Nepal.">
-<meta name="theme-color" content="#070d1a">
+<meta name="theme-color" content="#020805">
 <title>Projects | Om Prasad Poudel</title>
 <style>
 :root{--bg:#f5f7fb;--card:#fff;--ink:#0b1220;--muted:#56637b;--line:#e3e8f0;--accent:#0f9f8c;--accent2:#0b7c6e;--glow:#5eead4;--red:#f43f5e;--amber:#f59e0b;--indigo:#6366f1;--dark:#070d1a;--dark2:#0d1730;--max:1160px;--r:20px;--shadow:0 1px 2px rgba(11,18,32,.06),0 10px 30px rgba(11,18,32,.08)}
@@ -99,9 +99,10 @@ footer a:hover{color:#fff}
 @media(max-width:900px){.pcard{grid-template-columns:1fr}}
 
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap"><link rel="stylesheet" href="hacker.css">
 </head>
 <body>
-<header class="top"><nav class="wrap"><a class="brand" href="index.html"><i>OP</i><span>Om Poudel</span></a><div class="menu"><a href="index.html">Home</a><a href="projects.html" class=on>Projects</a><a href="about.html">About</a><a href="interests.html">Interests</a><a class="cta" href="contact.html">Contact</a></div></nav></header>
+<header class="top"><nav class="wrap"><a class="brand" href="index.html"><i>OP</i><span>Om Poudel</span></a><div class="menu"><a href="index.html">Home</a><a href="projects.html" class=on>Projects</a><a href="about.html">About</a><a href="interests.html">Interests</a><a class="wide" href="movies.html">Movies</a><a class="cta" href="contact.html">Contact</a></div></nav></header>
 <main>
 
 <div class="hero small"><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span><div class="wrap">
@@ -153,7 +154,7 @@ footer a:hover{color:#fff}
 </svg></div><div class="body"><div class="meta">3D browser game · Game developer</div><h3>Nepal Nitro</h3><p>A 3D street racing game set in Nepal. Race sports cars with nitro through Kathmandu, Pokhara and Bharatpur, or along the Prithvi and Mahendra highways, on a laptop or phone.</p><div class="chips"><span>JavaScript</span><span>Three.js</span><span>3D</span><span>2-player split screen</span></div><div class="actions"><a class="btn red" href="https://omp2026.github.io/nepal-nitro/" target="_blank" rel="noopener">Play the game ↗</a><a class="btn" href="nepal-nitro.html">About the game</a></div></div></article>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© <span class="yr">2026</span> Om Prasad Poudel. All rights reserved.</span><nav><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="interests.html">Interests</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/omprasadpoudel?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener">LinkedIn</a><a href="https://ompoudel.name.np">ompoudel.name.np</a></nav></div></footer>
+<footer><div class="wrap"><span>© <span class="yr">2026</span> Om Prasad Poudel. All rights reserved.</span><nav><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="interests.html">Interests</a><a href="movies.html">Movies</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/omprasadpoudel?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener">LinkedIn</a><a href="https://ompoudel.name.np">ompoudel.name.np</a></nav></div></footer>
 <script>
 document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
 const hd=document.querySelector('header.top');const solid=()=>hd.classList.toggle('solid',scrollY>20);solid();addEventListener('scroll',solid,{passive:true});
@@ -205,5 +206,6 @@ catch(_){w.textContent="The assistant isn't available here yet. You can email Om
 w.classList.remove('wait');busy=false;inp.focus()});})();
 </script>
 
+<script src="hacker.js"></script>
 </body>
 </html>

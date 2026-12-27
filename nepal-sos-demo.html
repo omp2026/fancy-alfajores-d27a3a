@@ -86,6 +86,14 @@ svg.map{width:100%;height:auto;display:block;touch-action:manipulation}
 a{color:var(--blue)}
 @media(prefers-reduced-motion:no-preference){.al-card.urgent{animation:pulse 1.6s infinite}@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(220,20,60,.18)}}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>/* hacker theme */
+html:root,html:root[data-theme]{color-scheme:dark;--bg:#020805;--card:#06170d;--ink:#e2ffee;--mute:#a3cfb5;--redd:#ff6b84;--blue:#39ff88;--line:#1a7a45;--land:#0b2b19;--ok:#39ff88;--warn:#ffb44d;--ring:#4a1020}
+html body,html button,html .map .lbl{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace,Mukta}
+html header{background:#04110a;border-bottom:1px solid #1a7a45}html .proto{background:#22090f;color:#ffd3da;border:1px solid var(--red)}html .proto b{color:#ff8fa3}
+html h1{font-size:clamp(26px,4.4vw,40px);color:#39ff88}html h1 small{color:#c3ead2;font-size:15px}
+html .seg button[aria-pressed=true],html .seg button[aria-pressed=true] *,html .types button[aria-pressed=true]{color:#02150a!important}
+</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -222,6 +230,9 @@ a{color:var(--blue)}
 </main>
 
 <script>
+let dsvc="police";
+try{dsvc=localStorage.getItem("nepal-sos-dsvc")||"police"}catch(e){}
+
 {
 const STATIONS=[
 ["ktm1","Kathmandu – Hanuman Dhoka area","काठमाडौं",27.7045,85.3075],
@@ -285,6 +296,7 @@ async function removeAll(){if(local){lsWrite([]);alerts=[];render();return}
 window.addEventListener("storage",e=>{if(local&&e.key===LS){alerts=lsRead();render()}});
 
 (async()=>{try{
+ await null; /* let the rest of the script finish setting up first */
  if(!window.claude||!claude.use){local=true;$("#mode").textContent="Demo mode: alerts stay in this browser. Send an SOS, then open the Dashboards tab to see it arrive.";alerts=lsRead();render();return}
  const timer=setTimeout(()=>{if(!db)goLocal("shared storage didn't answer.")},12000);
  const d=await claude.use("db");
@@ -383,8 +395,6 @@ function renderResult(){
 }
 
 /* dashboard */
-let dsvc="police";
-try{dsvc=localStorage.getItem("nepal-sos-dsvc")||"police"}catch(e){}
 const DS=[["police","Police","प्रहरी"],["amb","Ambulance","एम्बुलेन्स"],["fire","Fire & rescue","दमकल"],["all","All services","सबै"]];
 $("#dsvc").innerHTML=DS.map(x=>'<button type="button" data-s="'+x[0]+'" aria-pressed="'+(x[0]===dsvc)+'">'+x[1]+' <span class="np" style="color:inherit">'+x[2]+'</span></button>').join("");
 function fillStations(keep){
