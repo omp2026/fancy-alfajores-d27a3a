@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="The personal portfolio of Om Prasad Poudel: IT graduate, Master of Information Technology student in Software Engineering, and hospitality and aged-care professional.">
-<meta name="theme-color" content="#020805">
+<meta name="theme-color" content="#ffffff">
 <title>Om Prasad Poudel | Personal Portfolio</title>
 <style>
 :root{--bg:#f5f7fb;--card:#fff;--ink:#0b1220;--muted:#56637b;--line:#e3e8f0;--accent:#0f9f8c;--accent2:#0b7c6e;--glow:#5eead4;--red:#f43f5e;--amber:#f59e0b;--indigo:#6366f1;--dark:#070d1a;--dark2:#0d1730;--max:1160px;--r:20px;--shadow:0 1px 2px rgba(11,18,32,.06),0 10px 30px rgba(11,18,32,.08)}
@@ -178,7 +178,7 @@ a.card.tilt:hover,.card.lift.tilt:hover{transform:perspective(1100px) rotateX(va
 .cube{margin:16px 0 24px 18px}
 @media(min-width:901px){#scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,13,26,.72),rgba(7,13,26,.45) 40%,transparent 62%)}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap"><link rel="stylesheet" href="hacker.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;650;700&display=swap"><link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <header class="top"><nav class="wrap"><a class="brand" href="index.html"><i>OP</i><span>Om Poudel</span></a><div class="menu"><a href="index.html" class=on>Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="interests.html">Interests</a><a class="wide" href="movies.html">Movies</a><a class="cta" href="contact.html">Contact</a></div></nav></header>
@@ -369,11 +369,11 @@ const start=()=>{
   const T=window.THREE;if(!T)return;
   let gl;try{gl=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
   box.appendChild(gl.domElement);document.documentElement.classList.add('gl');
-  const scene=new T.Scene();scene.fog=new T.Fog(0x020805,26,88);
+  const scene=new T.Scene();scene.fog=new T.Fog(0xd3e5f5,30,104);
   const cam=new T.PerspectiveCamera(50,1,.1,200);
-  scene.add(new T.HemisphereLight(0xbfffd8,0x04180c,.8));
-  const sun=new T.DirectionalLight(0xd8ffe6,.9);sun.position.set(30,22,6);scene.add(sun);
-  const rim=new T.DirectionalLight(0x39ff88,.5);rim.position.set(-30,10,10);scene.add(rim);
+  scene.add(new T.HemisphereLight(0xeaf4ff,0x7d9cc0,.82));
+  const sun=new T.DirectionalLight(0xfff0dc,.62);sun.position.set(30,22,6);scene.add(sun);
+  const rim=new T.DirectionalLight(0xb9d6ff,.12);rim.position.set(-30,10,10);scene.add(rim);
 
   const rnd=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
   const noise=(x,y)=>{const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,s=u*u*(3-2*u),t=v*v*(3-2*v);
@@ -385,17 +385,16 @@ const start=()=>{
   const land=new T.PlaneGeometry(130,84,120,78);land.rotateX(-Math.PI/2);land.translate(0,0,-13);
   const p=land.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)+(rnd(i,1)-.5)*.7,z=p.getZ(i)+(rnd(i,2)-.5)*.7;p.setXYZ(i,x,height(x,z),z)}
   const g=land.toNonIndexed(),q=g.attributes.position,col=new Float32Array(q.count*3),c=new T.Color();
-  const low=new T.Color(0x031009),mid=new T.Color(0x0a3a20),snow=new T.Color(0x1c8f4f);
+  const low=new T.Color(0x6e93bd),mid=new T.Color(0x9dbbdb),snow=new T.Color(0xffffff);
   for(let i=0;i<q.count;i+=3){const y=(q.getY(i)+q.getY(i+1)+q.getY(i+2))/3,line=8+rnd(i,5)*3;
     if(y>line)c.copy(snow);else c.copy(low).lerp(mid,Math.max(0,Math.min(1,y/8)));
     for(let k=0;k<3;k++)c.toArray(col,(i+k)*3)}
   g.setAttribute('color',new T.BufferAttribute(col,3));g.computeVertexNormals();
   scene.add(new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,flatShading:true})));
-  scene.add(new T.LineSegments(new T.WireframeGeometry(land),new T.LineBasicMaterial({color:0x39ff88,transparent:true,opacity:.3})));
 
   const sp=[];for(let i=0;i<420;i++)sp.push((rnd(i,11)-.5)*170,8+rnd(i,12)*62,-62-rnd(i,13)*20);
   const sg=new T.BufferGeometry();sg.setAttribute('position',new T.Float32BufferAttribute(sp,3));
-  const stars=new T.Points(sg,new T.PointsMaterial({color:0x8dffc0,size:.32,fog:false,transparent:true,opacity:.85}));scene.add(stars);
+  const stars=new T.Points(sg,new T.PointsMaterial({color:0x8dffc0,size:.32,fog:false,transparent:true,opacity:.85}));
 
   /* Prayer flags on a sagging line, in their traditional order */
   const flags=[],hues=[0x2f6fdb,0xf4f7fb,0xe23b4e,0x1fa066,0xf5c02e],N=26,A=new T.Vector3(-17,10.6,2),B=new T.Vector3(17,11.6,-3);
@@ -428,6 +427,5 @@ const start=()=>{
 start();
 }
 </script>
-<script src="hacker.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Interests, hacker theme: ten animated neon models on a turning ring, falling code behind, a small code panel below. */
+/* 3D interests stage: ten small animated models on one turning ring, lit like a photo studio. */
 {
 const items=[
  {n:'Driving',t:'An open road and somewhere new at the end of it.',c:'#ff5d73'},
@@ -15,17 +15,15 @@ const $=i=>document.getElementById(i),N=items.length,S=Math.PI*2/N;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const stage=$('istage'),name=$('iname'),text=$('itext'),link=$('ilink'),picks=[...document.querySelectorAll('.pick')];
 let cur=-1,a=0,to=0,auto=!calm,timer=0,paint=()=>{};
-const num=$('inum');let typing=0;
-const type=t=>{clearInterval(typing);text.setAttribute('aria-label',t);if(calm||cur<0){text.textContent=t;return}let k=0;text.textContent='';typing=setInterval(()=>{text.textContent=t.slice(0,k+=2);if(k>=t.length)clearInterval(typing)},28)};
-const label=i=>{if(i===cur)return;cur=i;const d=items[i];name.textContent=d.n;num.textContent=i;type(d.t);
+const label=i=>{if(i===cur)return;cur=i;const d=items[i];name.textContent=d.n;text.textContent=d.t;
   document.querySelector('.istage').style.setProperty('--c',d.c);
-  link.hidden=!d.l;if(d.l){link.textContent='> '+d.l[0];link.href=d.l[1]}
+  link.hidden=!d.l;if(d.l){link.textContent=d.l[0]+' →';link.href=d.l[1]}
   picks.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
 const idx=v=>((Math.round(-v/S)%N)+N)%N;
 const turn=v=>{to=v;label(idx(v));if(calm)a=to;paint()};
 const step=n=>turn((Math.round(to/S)-n)*S);
 const face=i=>{const t=-i*S;turn(t+Math.round((to-t)/(2*Math.PI))*2*Math.PI)};
-const mine=()=>{auto=false;name.closest('.code').children[1].setAttribute('aria-live','polite')};
+const mine=()=>{auto=false;$('ibody').setAttribute('aria-live','polite')};
 picks.forEach((b,i)=>b.addEventListener('click',()=>{mine();face(i);const r=stage.getBoundingClientRect();if(r.top<0||r.bottom<200)stage.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}));
 $('iprev').onclick=()=>{mine();step(-1)};$('inext').onclick=()=>{mine();step(1)};
 label(0);
@@ -34,23 +32,15 @@ const T=window.THREE;let gl;
 try{gl=T&&new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
 if(!gl){stage.hidden=true}else{
 stage.append(gl.domElement);
-gl.outputEncoding=T.sRGBEncoding;
-const scene=new T.Scene();scene.fog=new T.Fog(0x020805,10,25);
+gl.outputEncoding=T.sRGBEncoding;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;
+const scene=new T.Scene();scene.fog=new T.Fog(0xe4eff9,11,26);
 const cam=new T.PerspectiveCamera(38,1,.1,80);
-scene.add(new T.HemisphereLight(0xd8ffe8,0x0a2a18,.85));
-const key=new T.DirectionalLight(0xfff1e0,1.05);key.position.set(4.5,8,14);key.target.position.set(0,.8,8);scene.add(key,key.target);
-const rim=new T.PointLight(0x39ff88,1.1,16);rim.position.set(-5,4,5);scene.add(rim);
+scene.add(new T.HemisphereLight(0xffffff,0xb9cbe0,.78));
+const key=new T.DirectionalLight(0xfff6ea,.62);key.position.set(4.5,8,14);key.target.position.set(0,.8,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-5,near:1,far:26});key.shadow.bias=-.0006;key.shadow.normalBias=.03;key.shadow.radius=4;scene.add(key,key.target);
+const rim=new T.PointLight(0xffffff,.18,16);rim.position.set(-5,4,5);scene.add(rim);
 
-const mat=(c,o={})=>{const m=new T.MeshPhongMaterial({color:new T.Color(c).convertSRGBToLinear().multiplyScalar(o.d||o.e?1:.13),shininess:o.s??45,specular:0x333a48,flatShading:!!o.f,side:o.d?T.DoubleSide:T.FrontSide,emissive:new T.Color(o.e||0).convertSRGBToLinear(),emissiveIntensity:o.i??1});m.userData.c=c;return m};
-/* dark solids with a glowing outline in their own colour; round things get a light wireframe */
-const glow={},neon=(c,o)=>glow[c+o]||(glow[c+o]=new T.LineBasicMaterial({color:new T.Color(c).lerp(new T.Color('#ffffff'),.12),transparent:o<1,opacity:o}));
-const lift=c=>{const k=new T.Color(c),h={};k.getHSL(h);return '#'+k.setHSL(h.h,h.s,Math.max(h.l,.56)).getHexString()};
-const put=(p,g,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const raw=m.isMaterial?null:m,o=new T.Mesh(g,raw?mat(raw):m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);p.add(o);
-  const c=raw||(m.userData.c&&!m.map&&m.side!==T.DoubleSide?m.userData.c:null);
-  if(c&&g.type!=='TubeGeometry'){const ro=g.type==='SphereGeometry',q=ro?g.parameters.radius:0;
-    if(!ro)o.add(new T.LineSegments(new T.EdgesGeometry(g,30),neon(lift(c),1)));
-    else if(q>.12)o.add(new T.LineSegments(new T.WireframeGeometry(new T.SphereGeometry(q*1.004,16,11)),neon(lift(c),.5)))}
-  return o};
+const mat=(c,o={})=>{const m=new T.MeshPhongMaterial({color:new T.Color(c).convertSRGBToLinear(),shininess:o.s??45,specular:0x333a48,flatShading:!!o.f,side:o.d?T.DoubleSide:T.FrontSide,emissive:new T.Color(o.e||0).convertSRGBToLinear(),emissiveIntensity:o.i??1});m.userData.c=c;return m};
+const put=(p,g,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(g,m.isMaterial?m:mat(m));o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=o.receiveShadow=true;p.add(o);return o};
 const rb=(w,h,d,r=.08)=>{const s=new T.Shape(),x=w/2,y=h/2,q=Math.min(r,x*.98,y*.98);
   s.moveTo(-x+q,-y);s.lineTo(x-q,-y);s.quadraticCurveTo(x,-y,x,-y+q);s.lineTo(x,y-q);s.quadraticCurveTo(x,y,x-q,y);s.lineTo(-x+q,y);s.quadraticCurveTo(-x,y,-x,y-q);s.lineTo(-x,-y+q);s.quadraticCurveTo(-x,-y,-x+q,-y);
   const b=Math.min(.035,d*.25),g=new T.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelSize:0,bevelThickness:b,bevelSegments:2,curveSegments:8});g.translate(0,0,-(d-2*b)/2);return g};
@@ -169,25 +159,19 @@ g=>{ /* DJing */
 
 const R=8.6,ring=new T.Group();scene.add(ring);
 const models=make.map((f,i)=>{const h=new T.Group(),q=i*S;h.position.set(sin(q)*R,0,cos(q)*R);h.rotation.y=q;ring.add(h);
-  put(h,cyl(1.85,.34,56,1.75),'#0c5a2d',0,-.17,0);const rg=put(h,new T.TorusGeometry(1.78,.035,8,72),mat(items[i].c,{e:items[i].c}),0,0,0,PI/2);
+  put(h,cyl(1.85,.34,56,1.75),'#ffffff',0,-.17,0);const rg=put(h,new T.TorusGeometry(1.78,.035,8,72),mat(items[i].c,{e:items[i].c}),0,0,0,PI/2);
   const g=grp(h);return{h,g,run:f(g)}});
-const floor=new T.GridHelper(60,60,0x1fae5c,0x12693a);floor.position.y=-.36;floor.material.transparent=true;floor.material.opacity=.6;scene.add(floor);
+const floor=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.2}));floor.rotation.x=-PI/2;floor.position.y=-.345;floor.receiveShadow=true;scene.add(floor);
 
-/* Falling code, with Nepali digits mixed in */
-const rain=$('irain'),rx=rain.getContext('2d'),G='01{}<>/;=()[]$#०१२३४५६७८९'.split('');let drops=[],rt=0;
-const pour=(ms,all)=>{if(!all&&ms-rt<62)return;rt=ms;const w=rain.width,h=rain.height,z=15;rx.fillStyle=all?'#020805':'rgba(2,8,5,.13)';rx.fillRect(0,0,w,h);rx.font='13px "JetBrains Mono",monospace';
-  drops.forEach((y,i)=>{for(let k=all?14:0;k>=0;k--){rx.fillStyle=k?`rgba(31,174,92,${.5-k*.034})`:'#8dffc0';rx.fillText(G[Math.random()*G.length|0],i*z,(y-k)*z)}
-    if(!all){rx.fillStyle='rgba(31,174,92,.75)';rx.fillText(G[Math.random()*G.length|0],i*z,(y-1)*z);drops[i]=y*z>h&&Math.random()>.96?0:y+1}})};
 let id=0,last=0,seen=true,down=false,moved=false,x0=0,a0=0,lx=0,v=0,W=0,H=0,first=true;
 const draw=t=>{ring.rotation.y=a;ring.updateMatrixWorld();
   models.forEach((m,i)=>{let d=(a+i*S)%(2*PI);if(d>PI)d-=2*PI;if(d<-PI)d+=2*PI;const n=Math.abs(d);m.h.visible=n<1.75;
-    if(first||n<S*1.6)m.run(t);const f=Math.max(0,1-n/S);m.g.rotation.y=-.28+sin(t*.55)*.34*f;m.g.scale.setScalar(.8+.2*f)});first=false;floor.position.z=(t*.35)%1;gl.render(scene,cam)};
+    if(first||n<S*1.6)m.run(t);const f=Math.max(0,1-n/S);m.g.rotation.y=-.28+sin(t*.55)*.34*f;m.g.scale.setScalar(.8+.2*f)});first=false;gl.render(scene,cam)};
 const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!h||w===W&&h===H)return;W=w;H=h;gl.setPixelRatio(Math.min(devicePixelRatio||1,1.75));gl.setSize(w,h,false);
-  rain.width=w;rain.height=h;drops=Array.from({length:Math.ceil(w/15)},()=>Math.random()*h/15|0);pour(0,true);
   const s=w/h;cam.aspect=s;const D=Math.max(7.6,8.3/Math.min(1.09,s));cam.position.set(0,2.9+(D-7.6)*.25,R+D);cam.lookAt(0,1.25,R);cam.updateProjectionMatrix();if(calm)draw(1.9)};
 const tick=ms=>{const dt=Math.min(60,ms-last);last=ms;
   if(auto&&!document.hidden){timer+=dt;if(timer>4800){timer=0;step(1)}}
-  if(!down)a+=(to-a)*(1-Math.exp(-dt/190));draw(ms/1000);pour(ms);id=seen?requestAnimationFrame(tick):0};
+  if(!down)a+=(to-a)*(1-Math.exp(-dt/190));draw(ms/1000);id=seen?requestAnimationFrame(tick):0};
 paint=()=>{if(calm)draw(1.9)};
 size();const ro=new ResizeObserver(size);ro.observe(stage);
 if(!calm){const eye=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!id){last=performance.now();id=requestAnimationFrame(tick)}});eye.observe(stage)}

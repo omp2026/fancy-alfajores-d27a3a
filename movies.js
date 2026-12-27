@@ -89,12 +89,12 @@ const mod=i=>((i%F.length)+F.length)%F.length;
 let shelf=0,F=shelves[0].f,cur=0,to=0,p=0,flip=0,flipTo=0,auto=!calm,timer=0,redraw=()=>{},reload=()=>{};
 const who=()=>shelves[shelf].who||'director';
 const mine=()=>{auto=false;$('mbody').setAttribute('aria-live','polite')};
-const show=i=>{cur=mod(i);{const N=F.length;let d=mod(i-Math.round(to));if(d>N/2)d-=N;to=Math.round(to)+d}const f=F[cur];$('mtitle').textContent=f.t;$('myear').textContent=f.y;$('mwho').textContent=who()+': ';$('mdir').textContent=f.d;$('mcast').textContent=f.c.join(', ');{const tv=shelves[shelf].who==='creator',y=tv?'':' y:'+f.y;$('mposter').href='https://www.themoviedb.org/search/'+(tv?'tv':'movie')+'?query='+encodeURIComponent(f.t.replace(/: Part 1.*/,'')+y)}$('mpos').textContent=(cur+1)+' / '+F.length;
+const show=i=>{cur=mod(i);{const N=F.length;let d=mod(i-Math.round(to));if(d>N/2)d-=N;to=Math.round(to)+d}const f=F[cur];$('mtitle').textContent=f.t;$('myear').textContent=f.y;$('mwho').textContent=shelves[shelf].who?'Created by':'Directed by';$('mdir').textContent=f.d;$('mcast').textContent=f.c.join(', ');{const tv=shelves[shelf].who==='creator',y=tv?'':' y:'+f.y;$('mposter').href='https://www.themoviedb.org/search/'+(tv?'tv':'movie')+'?query='+encodeURIComponent(f.t.replace(/: Part 1.*/,'')+y)}
   [...list.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===cur));flipTo=0;if(calm){p=to;flip=0}redraw()};
 const go=show;
 const doFlip=()=>{flipTo=flipTo?0:1;if(calm)flip=flipTo;redraw()};
 const fill=()=>{list.innerHTML=F.map(f=>`<button type="button" class="film" aria-pressed="false"><span>${f.y}</span><b>${esc(f.t)}</b><small>${esc(f.d)}</small></button>`).join('');
-  [...list.children].forEach((b,i)=>b.onclick=()=>{mine();show(i);stage.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})});$('mhead').textContent=`ls ./${shelves[shelf].n.toLowerCase().replace(/[^a-z]+/g,'-')}  # ${F.length} titles`};
+  [...list.children].forEach((b,i)=>b.onclick=()=>{mine();show(i);stage.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})});$('mhead').textContent=`${shelves[shelf].n}: ${F.length} titles`};
 const open=k=>{shelf=k;F=shelves[k].f;cur=to=p=flip=flipTo=timer=0;[...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));fill();reload();show(0)};
 tabs.innerHTML=shelves.map(s=>`<button type="button" class="pick" aria-pressed="false">${esc(s.n)} <small>${s.f.length}</small></button>`).join('');
 [...tabs.children].forEach((b,i)=>b.onclick=()=>{mine();open(i)});
@@ -103,41 +103,42 @@ $('mprev').onclick=()=>{mine();go(cur-1)};$('mnext').onclick=()=>{mine();go(cur+
 const T=window.THREE;let gl;try{gl=T&&new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
 if(!gl){stage.hidden=true;$('mflip').hidden=true}else{
 stage.append(gl.domElement);gl.outputEncoding=T.sRGBEncoding;
-const scene=new T.Scene();scene.fog=new T.Fog(0x020805,8,17);const cam=new T.PerspectiveCamera(38,1,.1,60);
+const scene=new T.Scene();scene.fog=new T.Fog(0xe9f2fa,9,20);const cam=new T.PerspectiveCamera(38,1,.1,60);
 scene.add(new T.HemisphereLight(0xffffff,0x1c4a30,.95));const k1=new T.DirectionalLight(0xffffff,.5);k1.position.set(2,5,8);scene.add(k1);
-const grid=new T.GridHelper(50,50,0x1fae5c,0x12693a);grid.position.y=-1.5;grid.material.transparent=true;grid.material.opacity=.6;scene.add(grid);
-/* covers: a mirrored pixel mark made from the title's own hash */
-const HU=[145,190,48,330,24,275,95,210];
+/* covers: flat shapes on a grid, arranged by the title's own hash */
+const PAL=[['#c3143a','#f7c8c4','#12161f','#ffffff'],['#17439b','#f4b52e','#ffffff','#0d1f49'],['#f2b22c','#12161f','#c3143a','#fff6dd'],['#12161f','#e4572e','#f3eee6','#8b95a5'],['#0e6b64','#f5d7a1','#ffffff','#07302d'],['#e4572e','#fbe3d6','#3b1220','#f7b538'],['#5a2a83','#f3a6c0','#ffffff','#f2b22c'],['#dfe6ee','#12161f','#c3143a','#17439b']];
 const hash=s=>{let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const rng=h=>()=>((h=Math.imul(h^h>>>15,2246822519)^Math.imul(h^h>>>13,3266489917))>>>0)/4294967296;
-const W0=512,H0=736,font=(w,z)=>`${w} ${z}px "JetBrains Mono",ui-monospace,monospace`;
+const W0=512,H0=736,font=(w,z)=>`${w} ${z}px "Instrument Sans",system-ui,sans-serif`,light=c=>{const n=parseInt(c.slice(1),16);return (n>>16)*.3+(n>>8&255)*.59+(n&255)*.11>150};
 const wrap=(x,s,w)=>{const o=[];let l='';for(const q of s.split(' ')){const n=l?l+' '+q:q;if(x.measureText(n).width>w&&l){o.push(l);l=q}else l=n}o.push(l);return o};
-const base=(hue,b)=>{const c=document.createElement('canvas');c.width=W0;c.height=H0;const x=c.getContext('2d');x.fillStyle=`hsl(${hue},45%,${b}%)`;x.fillRect(0,0,W0,H0);x.strokeStyle=`hsl(${hue},95%,62%)`;x.lineWidth=8;x.strokeRect(14,14,W0-28,H0-28);return[c,x]};
-const tex=c=>{const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t};
-const front=f=>{const h=hash(f.t),hue=HU[h%8],r=rng(h),[c,x]=base(hue,8),n=9,z=42,ox=(W0-n*z)/2,oy=56;
-  for(let j=0;j<8;j++)for(let i=0;i<5;i++){const v=r();if(v<.48)continue;x.fillStyle=`hsl(${hue+(v>.86?40:0)},90%,${v>.86?70:34+v*26}%)`;for(const q of new Set([i,n-1-i]))x.fillRect(ox+q*z+2,oy+j*z+2,z-4,z-4)}
-  let s=52,L;do{x.font=font(800,s);L=wrap(x,f.t,W0-84);s-=3}while((L.length*s*1.12>190||L.some(l=>x.measureText(l).width>W0-84))&&s>22);
-  x.fillStyle='#f2fff7';L.forEach((l,i)=>x.fillText(l,42,440+s+i*(s+3)*1.12));
-  x.font=font(700,26);x.fillStyle=`hsl(${hue},95%,70%)`;x.fillText(f.y,42,H0-46);const b=(h%4096).toString(2).padStart(12,'0');x.textAlign='right';x.fillText(b,W0-42,H0-46);return tex(c)};
-const back=f=>{const hue=HU[hash(f.t)%8],[c,x]=base(hue,6);let y=84;const head=s=>{x.font=font(700,24);x.fillStyle=`hsl(${hue},95%,68%)`;x.fillText('> '+s,42,y);y+=46},body=(s,z)=>{x.font=font(800,z);x.fillStyle='#f2fff7';for(const l of wrap(x,s,W0-84)){x.fillText(l,42,y);y+=z*1.22}y+=8};
-  head('title');body(f.t,30);y+=22;head(f.who+(f.d.includes(',')?'s':''));f.d.split(', ').forEach(d=>body(d,34));y+=22;head('cast');f.c.forEach(a=>body(a,34));return tex(c)};
-const box=new T.BoxGeometry(1.6,2.3,.2),eg=new T.EdgesGeometry(box),side=new T.MeshPhongMaterial({color:0x06170d}),root=new T.Group();scene.add(root);let cases=[];
-const mk=i=>{const f=F[i];f.who=who();const hue=HU[hash(f.t)%8],m=[side,side,side,side,new T.MeshBasicMaterial({map:front(f)}),new T.MeshBasicMaterial({map:back(f)})],o=new T.Mesh(box,m);o.add(new T.LineSegments(eg,new T.LineBasicMaterial({color:new T.Color(`hsl(${hue},95%,65%)`)})));root.add(o);return o};
-const kill=o=>{root.remove(o);o.material.slice(4).forEach(m=>{m.map.dispose();m.dispose()});o.children[0].material.dispose()};
+const base=c0=>{const c=document.createElement('canvas');c.width=W0;c.height=H0;const x=c.getContext('2d');x.fillStyle=c0;x.fillRect(0,0,W0,H0);return[c,x]};
+const tex=c=>{const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t};
+const front=f=>{const h=hash(f.t),P=PAL[h%8],r=rng(h),[c,x]=base(P[0]),z=128;
+  for(let j=0;j<3;j++)for(let i=0;i<4;i++){const k=r()*7|0,a=r()*4|0,q=P[1+(r()*3|0)],X=i*z,Y=j*z;if(k>5)continue;x.save();x.beginPath();x.rect(X,Y,z,z);x.clip();x.translate(X+z/2,Y+z/2);x.rotate(a*Math.PI/2);x.fillStyle=q;x.beginPath();
+    if(k<2){x.moveTo(-z/2,-z/2);x.arc(-z/2,-z/2,z,0,Math.PI/2);x.fill()}else if(k===2){x.arc(0,-z/2,z/2,0,Math.PI);x.fill()}else if(k===3)x.fillRect(-z/2,-z/2,z,z/2);else if(k===4){x.moveTo(-z/2,-z/2);x.lineTo(z/2,z/2);x.lineTo(-z/2,z/2);x.fill()}else{x.arc(0,0,z*.3,0,7);x.fill()}x.restore()}
+  const ink=light(P[0])?'#12161f':'#ffffff';let s=62,L;do{x.font=font(700,s);L=wrap(x,f.t,W0-76);s-=3}while((L.length*s*1.08>212||L.some(l=>x.measureText(l).width>W0-76))&&s>24);
+  x.fillStyle=ink;L.forEach((l,i)=>x.fillText(l,38,424+s+i*(s+3)*1.06));x.font=font(500,28);x.fillText(f.y,38,H0-40);return tex(c)};
+const back=f=>{const P=PAL[hash(f.t)%8],[c,x]=base('#ffffff');x.fillStyle=P[0];x.fillRect(0,0,W0,26);let y=92;const head=s=>{x.font=font(500,25);x.fillStyle='#4d5666';x.fillText(s,40,y);y+=44},body=(s,z)=>{x.font=font(700,z);x.fillStyle='#12161f';for(const l of wrap(x,s,W0-80)){x.fillText(l,40,y);y+=z*1.18}y+=7};
+  body(f.t,34);y+=30;head(f.who==='creator'?'Created by':'Directed by');f.d.split(', ').forEach(d=>body(d,37));y+=30;head('Starring');f.c.forEach(a=>body(a,37));return tex(c)};
+const box=new T.BoxGeometry(1.6,2.3,.2),root=new T.Group();scene.add(root);let cases=[];
+const sc=document.createElement('canvas');sc.width=sc.height=128;{const x=sc.getContext('2d'),g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'rgba(30,45,70,.55)');g.addColorStop(1,'rgba(30,45,70,0)');x.fillStyle=g;x.fillRect(0,0,128,128)}
+const shade=new T.MeshBasicMaterial({map:new T.CanvasTexture(sc),transparent:true,depthWrite:false,fog:false}),sg=new T.PlaneGeometry(2.3,.9);sg.rotateX(-Math.PI/2);
+const mk=i=>{const f=F[i];f.who=who();const c=new T.Color(PAL[hash(f.t)%8][0]).convertSRGBToLinear().multiplyScalar(.72),e=new T.MeshBasicMaterial({color:c}),m=[e,e,e,e,new T.MeshBasicMaterial({map:front(f)}),new T.MeshBasicMaterial({map:back(f)})],o=new T.Mesh(box,m);o.userData.s=new T.Mesh(sg,shade);root.add(o,o.userData.s);return o};
+const kill=o=>{root.remove(o,o.userData.s);o.material[0].dispose();o.material.slice(4).forEach(m=>{m.map.dispose();m.dispose()})};
 reload=()=>{cases.forEach(o=>o&&kill(o));cases=[]};
 let w=0,h=0,id=0,last=0,seen=true,down=false,moved=false,x0=0,p0=0,lx=0,v=0;
-const draw=t=>{for(let i=0;i<F.length;i++){let d=mod(i-p);if(d>F.length/2)d-=F.length;const n=Math.abs(d);if(n>4.6){if(cases[i]&&n>7){kill(cases[i]);cases[i]=null}else if(cases[i])cases[i].visible=false;continue}
-    const o=cases[i]||(cases[i]=mk(i)),s=Math.sign(d),e=Math.min(n,1),fr=i===cur?1:0;o.visible=true;
+const draw=t=>{for(let i=0;i<F.length;i++){let d=mod(i-p);if(d>F.length/2)d-=F.length;const n=Math.abs(d);if(n>4.6){if(cases[i]&&n>7){kill(cases[i]);cases[i]=null}else if(cases[i])cases[i].visible=cases[i].userData.s.visible=false;continue}
+    const o=cases[i]||(cases[i]=mk(i)),s=Math.sign(d),e=Math.min(n,1),fr=i===cur?1:0;o.visible=o.userData.s.visible=true;
     o.position.set(s*(e*1.72+(n-e)*.95),fr*(calm?0:Math.sin(t*1.4)*.05),-e*1.5-(n-e)*.45);o.rotation.y=-s*e*.95+(1-e)*(calm?0:Math.sin(t*.8)*.2)+fr*flip*Math.PI;o.rotation.x=(1-e)*(calm?0:Math.sin(t*.6)*.05);
-    const g=1-Math.min(.72,n*.22);o.material[4].color.setScalar(g);o.material[5].color.setScalar(g)}
-  grid.position.z=(t*.3)%1;gl.render(scene,cam)};
+    o.userData.s.position.set(o.position.x,-1.3,o.position.z);o.userData.s.rotation.y=o.rotation.y}
+  gl.render(scene,cam)};
 const size=()=>{const a=stage.clientWidth,b=stage.clientHeight;if(!b||a===w&&b===h)return;w=a;h=b;gl.setPixelRatio(Math.min(devicePixelRatio||1,2));gl.setSize(w,h,false);cam.aspect=w/h;const D=Math.max(4.7,4.1/Math.min(1,w/h));cam.position.set(0,.35,D);cam.lookAt(0,-.05,0);cam.updateProjectionMatrix();if(calm)draw(0)};
 const tick=ms=>{const dt=Math.min(60,ms-last);last=ms;if(auto&&!document.hidden){timer+=dt;if(timer>2600){timer=0;if(flipTo)go(cur+1);else doFlip()}}
   if(!down)p+=(to-p)*(1-Math.exp(-dt/140));flip+=(flipTo-flip)*(1-Math.exp(-dt/150));draw(ms/1000);id=seen?requestAnimationFrame(tick):0};
 redraw=()=>{if(calm)draw(0)};
 size();const ro=new ResizeObserver(size);ro.observe(stage);
 if(!calm){const eye=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!id){last=performance.now();id=requestAnimationFrame(tick)}});eye.observe(stage)}
-document.fonts&&document.fonts.load('800 40px "JetBrains Mono"').then(()=>{reload();redraw()}).catch(()=>{});
+document.fonts&&document.fonts.load('700 40px "Instrument Sans"').then(()=>{reload();redraw()}).catch(()=>{});
 stage.addEventListener('pointerdown',e=>{if(e.button)return;down=true;moved=false;x0=lx=e.clientX;p0=p;v=0});
 addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-x0;if(!moved&&Math.abs(d)<7)return;if(!moved){moved=true;mine();flipTo=0}v=v*.6+(e.clientX-lx)*.4;lx=e.clientX;p=p0-d/(w<600?120:190);const i=mod(Math.round(p));if(i!==cur){show(i);to=Math.round(p)}redraw()},{passive:true});
 const up=e=>{if(!down)return;down=false;if(moved){const n=Math.round(p-v*.06);show(mod(n));to=n}else if(e.type==='pointerup'){mine();const q=(e.clientX-stage.getBoundingClientRect().left-w/2)/Math.min(w,h);if(q<-.36)go(cur-1);else if(q>.36)go(cur+1);else doFlip()}};
