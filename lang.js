@@ -3,6 +3,7 @@
 {
 const T={
 /* menu, footer, shared */
+'Open menu':'मेनु खोल्नुहोस्','Close menu':'मेनु बन्द गर्नुहोस्','Main menu':'मुख्य मेनु','Language':'भाषा','All movies':'सबै चलचित्र','About me':'मेरो परिचय',
 'Cooking':'पकाउने काम','Aged care':'वृद्ध हेरचाह','Home':'गृहपृष्ठ','Projects':'परियोजना','About':'मेरो बारेमा','Journey':'यात्रा','Interests':'रुचि','Movies':'चलचित्र','Contact':'सम्पर्क',
 'Software engineering student and web developer':'सफ्टवेयर इन्जिनियरिङ विद्यार्थी र वेब डेभलपर',
 'I build web apps, AI tools and 3D games from Perth, Australia. Say hello on any of these.':'म अस्ट्रेलियाको पर्थबाट वेब एप, एआई उपकरण र थ्रीडी खेल बनाउँछु। यीमध्ये जहाँबाट पनि नमस्ते भन्नुहोस्।',

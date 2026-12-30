@@ -157,5 +157,8 @@ addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-x0;if(!move
 const up=e=>{if(!down)return;down=false;if(moved){const n=Math.round(p-v*.06);show(mod(n));to=n}else if(e.type==='pointerup'){mine();const q=(e.clientX-stage.getBoundingClientRect().left-w/2)/Math.min(w,h);if(q<-.36)go(cur-1);else if(q>.36)go(cur+1);else doFlip()}};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
 }
-open(0);
+/* movies.html#series and the like open that shelf */
+const want=()=>shelves.findIndex(s=>s.n.toLowerCase().replace(/[^a-z]+/g,'-')===location.hash.slice(1));
+addEventListener('hashchange',()=>{const k=want();if(k>=0){mine();open(k)}});
+if(want()>0)mine();open(Math.max(0,want()));
 }
