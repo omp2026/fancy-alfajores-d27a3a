@@ -7,12 +7,23 @@ const words=all('[data-ne]').map(e=>({e,en:e.innerHTML,ne:e.dataset.ne}));let ne
 const face=()=>{const real=hero.classList.contains('real');swap.textContent=ne?(real?'थ्रीडी रूप हेर्नुहोस्':'वास्तविक तस्बिर हेर्नुहोस्'):(real?'See the 3D me':'See the real me')};
 const say=v=>{ne=v;document.documentElement.lang=ne?'ne':'en';words.forEach(w=>{w.e.innerHTML=ne?w.ne:w.en});lang.textContent=ne?'EN':'ने';lang.lang=ne?'en':'ne';lang.setAttribute('aria-label',ne?'View in English':'नेपालीमा हेर्नुहोस्');face();tock();try{localStorage.omLang=ne?'ne':'en'}catch(e){}};
 /* clocks */
-const clock=(z,l)=>new Intl.DateTimeFormat(l,{timeZone:z,hour:'numeric',minute:'2-digit'}).format(new Date());
-const tock=()=>{const l=ne?'ne-NP':'en-AU';$('tp').textContent=$('c1').textContent=clock('Australia/Perth',l);$('c2').textContent=clock('Asia/Kathmandu',l)};
+/* Nepali is spelled out here because many browsers have no Nepali dates */
+const WD=['आइतबार','सोमबार','मंगलबार','बुधबार','बिहीबार','शुक्रबार','शनिबार'],MO=['जनवरी','फेब्रुअरी','मार्च','अप्रिल','मे','जुन','जुलाई','अगस्ट','सेप्टेम्बर','अक्टोबर','नोभेम्बर','डिसेम्बर'],dg=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+const parts=z=>{const p={};new Intl.DateTimeFormat('en-GB',{timeZone:z,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>{p[x.type]=x.value});return p};
+const clock=z=>{if(!ne)return new Intl.DateTimeFormat('en-AU',{timeZone:z,hour:'numeric',minute:'2-digit'}).format(new Date());const p=parts(z),h=+p.hour;return (h<4?'राति':h<12?'बिहान':h<16?'दिउँसो':h<20?'साँझ':'राति')+' '+dg((h%12||12)+':'+p.minute)};
+const day=(z,long)=>{if(!ne)return new Intl.DateTimeFormat('en-AU',{timeZone:z,weekday:long?'long':'short',day:'numeric',month:long?'long':'short',...(long?{year:'numeric'}:{})}).format(new Date());const p=parts(z),w=new Date(Date.UTC(p.year,p.month-1,p.day)).getUTCDay();return WD[w]+', '+dg(p.day)+' '+MO[p.month-1]+(long?' '+dg(p.year):'')};
+/* Bikram Sambat: days in each month from 1 Baisakh 2083 (14 April 2026) to the end of 2089, where two published calendars agree every day */
+const BS={2083:[31,31,32,31,31,31,30,29,30,29,30,30],2084:[31,31,32,31,31,30,30,30,29,30,30,30],2085:[31,32,31,32,30,31,30,30,29,30,30,30],2086:[30,32,31,32,31,30,30,30,29,30,30,30],2087:[31,31,32,31,31,31,30,30,29,30,30,30],2088:[30,31,32,32,30,31,30,30,29,30,30,30],2089:[30,32,31,32,31,30,30,30,29,30,30,30]};
+const BN=['वैशाख','जेठ','असार','साउन','भदौ','असोज','कात्तिक','मंसिर','पुस','माघ','फागुन','चैत'],BE=['Baisakh','Jestha','Asar','Saun','Bhadau','Asoj','Kattik','Mangsir','Poush','Magh','Falgun','Chait'];
+const sambat=z=>{const p=parts(z);let n=Math.round((Date.UTC(p.year,p.month-1,p.day)-Date.UTC(2026,3,14))/864e5);if(n<0)return null;for(const y in BS)for(let m=0;m<12;m++){if(n<BS[y][m])return{y,m,d:n+1};n-=BS[y][m]}return null};
+const miti=z=>{const s=sambat(z);return s?(ne?dg(s.d)+' '+BN[s.m]+' '+dg(s.y):s.d+' '+BE[s.m]+' '+s.y+' BS'):''};
+const PZ='Australia/Perth',NZ='Asia/Kathmandu',tock=()=>{$('tp').textContent=$('c1').textContent=clock(PZ);$('c2').textContent=clock(NZ);const w=ne&&miti(PZ);$('dp').textContent=w?day(PZ).split(',')[0]+', '+w:day(PZ);$('d1').textContent=day(PZ,1);$('d2').textContent=day(NZ,1);$('b1').textContent=ne&&miti(PZ)?'वि.सं. '+miti(PZ):'';$('b2').textContent=miti(NZ)&&(ne?'वि.सं. ':'')+miti(NZ)};
 lang.addEventListener('click',()=>{const go=()=>say(!ne);document.startViewTransition&&!calm?document.startViewTransition(go):go()});
 addEventListener('load',()=>swap.addEventListener('click',face));
 let first='en';try{first=localStorage.omLang||'en'}catch(e){}
 if(first==='ne')say(true);else tock();setInterval(tock,10000);
+/* a tap skips the welcome */
+const boot=$('boot');boot.addEventListener('pointerdown',()=>boot.classList.add('off'));boot.addEventListener('animationend',e=>{if(e.target===boot)boot.remove()});
 /* copy email */
 const cp=$('cp');cp.addEventListener('click',()=>{const ok=()=>{cp.textContent=ne?'कपी भयो':'Copied';setTimeout(()=>{cp.innerHTML=ne?cp.dataset.ne:'Copy my email'},1800)};navigator.clipboard?navigator.clipboard.writeText('contact@ompoudel.name.np').then(ok,()=>{cp.textContent='contact@ompoudel.name.np'}):cp.textContent='contact@ompoudel.name.np'});
 /* scroll: hero depth, cards sinking under the next one, lit row on touch screens, a nudge for the passes */
