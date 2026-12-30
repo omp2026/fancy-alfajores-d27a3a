@@ -2,7 +2,7 @@
 {
 const items=[
  {n:'Driving',t:'An open road and somewhere new at the end of it.',c:'#ff5d73'},
- {n:'Reading',t:'One more chapter, always.',c:'#f5b942'},
+ {n:'Reading',t:'One more chapter, always.',c:'#f5b942',l:['See my books','movies.html#books']},
  {n:'Technology',t:'How things work, and how to build the next one.',c:'#38bdf8',l:['See my projects','projects.html']},
  {n:'Football',t:'Argentina supporter. Vamos!',c:'#7cc4f5'},
  {n:'Astronomy and space science',s:'Astronomy',t:'Planets, moons, stars and everything still unexplained.',c:'#a78bfa'},

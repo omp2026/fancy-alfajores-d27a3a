@@ -1,4 +1,4 @@
-/* Movies and series: 3D disc cases with original, code-generated covers. Front: cover. Back: director and cast. */
+/* Movies, series and books: 3D cases with original, code-generated covers. Front: cover. Back: director and cast, or writer, publisher and what the book is about. */
 {
 const NOLAN='Christopher Nolan',RUSSO='Anthony Russo, Joe Russo';
 /* title | year | director (or creator) | cast */
@@ -18,7 +18,10 @@ Game of Thrones|2011–2019|David Benioff, D. B. Weiss|Emilia Clarke, Kit Haring
 Breaking Bad|2008–2013|Vince Gilligan|Bryan Cranston, Aaron Paul, Anna Gunn
 Vikings|2013–2020|Michael Hirst|Travis Fimmel, Katheryn Winnick, Alexander Ludwig
 Squid Game|2021–2025|Hwang Dong-hyuk|Lee Jung-jae, Lee Byung-hun, Wi Ha-joon
-Money Heist|2017–2021|Álex Pina|Úrsula Corberó, Álvaro Morte, Itziar Ituño`)},
+Money Heist|2017–2021|Álex Pina|Úrsula Corberó, Álvaro Morte, Itziar Ituño
+Mirzapur: Season 1|2018|Karan Anshuman, Puneet Krishna|Pankaj Tripathi, Ali Fazal, Vikrant Massey
+Mirzapur: Season 2|2020|Karan Anshuman, Puneet Krishna|Pankaj Tripathi, Ali Fazal, Divyenndu
+Mirzapur: Season 3|2024|Karan Anshuman, Puneet Krishna|Pankaj Tripathi, Ali Fazal, Shweta Tripathi`)},
 {n:'Marvel',f:parse(`
 Iron Man|2008|Jon Favreau|Robert Downey Jr., Gwyneth Paltrow, Jeff Bridges
 The Incredible Hulk|2008|Louis Leterrier|Edward Norton, Liv Tyler, Tim Roth
@@ -81,7 +84,14 @@ The Curse of La Llorona|2019|Michael Chaves|Linda Cardellini, Raymond Cruz, Patr
 Annabelle Comes Home|2019|Gary Dauberman|Mckenna Grace, Madison Iseman, Katie Sarife
 The Conjuring: The Devil Made Me Do It|2021|Michael Chaves|Vera Farmiga, Patrick Wilson, Ruairi O'Connor
 The Nun II|2023|Michael Chaves|Taissa Farmiga, Jonas Bloquet, Storm Reid
-The Conjuring: Last Rites|2025|Michael Chaves|Vera Farmiga, Patrick Wilson, Mia Tomlinson`)}];
+The Conjuring: Last Rites|2025|Michael Chaves|Vera Farmiga, Patrick Wilson, Mia Tomlinson`)},
+/* books: title | year first published | writer | publisher | subject | about */
+{n:'Books',who:'writer',f:[
+['Rich Dad Poor Dad','1997','Robert T. Kiyosaki, Sharon L. Lechter','Self-published at first','Personal finance','Two father figures, two ways of thinking about money, and why assets matter more than a big salary.'],
+['A Brief History of Time','1988','Stephen Hawking','Bantam Books','Cosmology','The big bang, black holes and the nature of time, explained for people who are not physicists.'],
+['The End of Everything','2020','Katie Mack','Scribner','Astrophysics','Five ways the universe could end, and what each one says about how it works today.'],
+['QED: The Strange Theory of Light and Matter','1985','Richard Feynman','Princeton University Press','Quantum physics','How light and electrons interact, told in four lectures for the general public.']
+].map(([t,y,d,pub,sub,about])=>({t,y,d,c:[pub],sub,about}))}];
 
 const $=i=>document.getElementById(i),stage=$('mstage'),list=$('mlist'),tabs=$('mtabs'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -89,7 +99,7 @@ const mod=i=>((i%F.length)+F.length)%F.length;
 let shelf=0,F=shelves[0].f,cur=0,to=0,p=0,flip=0,flipTo=0,auto=!calm,timer=0,redraw=()=>{},reload=()=>{};
 const who=()=>shelves[shelf].who||'director';
 const mine=()=>{auto=false;$('mbody').setAttribute('aria-live','polite')};
-const show=i=>{cur=mod(i);{const N=F.length;let d=mod(i-Math.round(to));if(d>N/2)d-=N;to=Math.round(to)+d}const f=F[cur];$('mtitle').textContent=f.t;$('myear').textContent=f.y;$('mwho').textContent=shelves[shelf].who?'Created by':'Directed by';$('mdir').textContent=f.d;$('mcast').textContent=f.c.join(', ');{const tv=shelves[shelf].who==='creator',y=tv?'':' y:'+f.y;$('mposter').href='https://www.themoviedb.org/search/'+(tv?'tv':'movie')+'?query='+encodeURIComponent(f.t.replace(/: Part 1.*/,'')+y)}
+const show=i=>{cur=mod(i);{const N=F.length;let d=mod(i-Math.round(to));if(d>N/2)d-=N;to=Math.round(to)+d}const f=F[cur];$('mtitle').textContent=f.t;$('myear').textContent=f.y;const bk=who()==='writer';$('mwho').textContent=bk?'Written by':who()==='creator'?'Created by':'Directed by';$('mwith').textContent=bk?'Publisher':'With';$('msubj').textContent=bk?f.sub:'';$('mabout').textContent=bk?f.about:'';$('msubj').parentNode.hidden=$('mabout').hidden=!bk;$('mflip').textContent=bk?'Flip the book':'Flip the case';$('mposter').textContent=bk?'Find this book ↗':'See the official poster ↗';$('mdir').textContent=f.d;$('mcast').textContent=f.c.join(', ');if(bk)$('mposter').href='https://openlibrary.org/search?q='+encodeURIComponent(f.t+' '+f.d.split(', ')[0]);else{const tv=shelves[shelf].who==='creator',y=tv?'':' y:'+f.y;$('mposter').href='https://www.themoviedb.org/search/'+(tv?'tv':'movie')+'?query='+encodeURIComponent(f.t.replace(/: (Part 1|Season).*/,'')+y)}
   [...list.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===cur));flipTo=0;if(calm){p=to;flip=0}redraw()};
 const go=show;
 const doFlip=()=>{flipTo=flipTo?0:1;if(calm)flip=flipTo;redraw()};
@@ -119,7 +129,7 @@ const front=f=>{const h=hash(f.t),P=PAL[h%8],r=rng(h),[c,x]=base(P[0]),z=128;
   const ink=light(P[0])?'#12161f':'#ffffff';let s=62,L;do{x.font=font(700,s);L=wrap(x,f.t,W0-76);s-=3}while((L.length*s*1.08>212||L.some(l=>x.measureText(l).width>W0-76))&&s>24);
   x.fillStyle=ink;L.forEach((l,i)=>x.fillText(l,38,424+s+i*(s+3)*1.06));x.font=font(500,28);x.fillText(f.y,38,H0-40);return tex(c)};
 const back=f=>{const P=PAL[hash(f.t)%8],[c,x]=base('#ffffff');x.fillStyle=P[0];x.fillRect(0,0,W0,26);let y=92;const head=s=>{x.font=font(500,25);x.fillStyle='#4d5666';x.fillText(s,40,y);y+=44},body=(s,z)=>{x.font=font(700,z);x.fillStyle='#12161f';for(const l of wrap(x,s,W0-80)){x.fillText(l,40,y);y+=z*1.18}y+=7};
-  body(f.t,34);y+=30;head(f.who==='creator'?'Created by':'Directed by');f.d.split(', ').forEach(d=>body(d,37));y+=30;head('Starring');f.c.forEach(a=>body(a,37));return tex(c)};
+  body(f.t,34);y+=30;const bk=f.who==='writer';head(bk?'Written by':f.who==='creator'?'Created by':'Directed by');f.d.split(', ').forEach(d=>body(d,37));y+=30;head(bk?'Publisher':'Starring');f.c.forEach(a=>body(a,bk?30:37));if(bk){y+=24;head('About');body(f.about,26)}return tex(c)};
 const box=new T.BoxGeometry(1.6,2.3,.2),root=new T.Group();scene.add(root);let cases=[];
 const sc=document.createElement('canvas');sc.width=sc.height=128;{const x=sc.getContext('2d'),g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'rgba(0,0,0,.75)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128)}
 const shade=new T.MeshBasicMaterial({map:new T.CanvasTexture(sc),transparent:true,depthWrite:false,fog:false}),sg=new T.PlaneGeometry(2.3,.9);sg.rotateX(-Math.PI/2);
@@ -144,5 +154,7 @@ addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-x0;if(!move
 const up=e=>{if(!down)return;down=false;if(moved){const n=Math.round(p-v*.06);show(mod(n));to=n}else if(e.type==='pointerup'){mine();const q=(e.clientX-stage.getBoundingClientRect().left-w/2)/Math.min(w,h);if(q<-.36)go(cur-1);else if(q>.36)go(cur+1);else doFlip()}};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
 }
-open(0);
+/* movies.html#books opens the book shelf */
+const jump=()=>{if(location.hash==='#books'){mine();open(shelves.findIndex(s=>s.who==='writer'));return true}};
+addEventListener('hashchange',jump);jump()||open(0);
 }
