@@ -240,3 +240,30 @@ html footer .wrap:before{display:none}html footer .wrap.ftop{display:grid;grid-t
 .stagehero #swap{margin-top:16px;cursor:pointer;font-family:inherit;font-size:1rem}
 @media(max-width:900px){.stagehero .me3{position:relative;display:block;left:0;bottom:0;width:min(104vw,600px);height:auto;margin:-15vw 0 0 50%;transform:translate3d(-50%,0,0)}
 .stagehero .me{position:absolute;left:50%;top:auto;bottom:auto;margin:0;height:min(112vw,640px);transform:translate3d(-50%,-100%,0)}.stagehero .l{margin-top:-20px}}
+
+/* ---- 3D journey ---- */
+.jr{background:#0b0809}.jr.live{height:900vh}
+.jstage{position:relative;padding:110px 20px 60px;background:radial-gradient(70% 60% at 62% 55%,#8a0c28,#3a0713 58%,#0b0809 100%)}
+.jr.live .jstage{position:sticky;top:0;height:100vh;height:100svh;padding:0;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.jr.live .jstage:active{cursor:grabbing}
+.jstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+html .jcap{background:none;padding:0 0 40px;max-width:34rem}html .jcap h1,html .jcap h2{color:#fff;margin:0 0 16px;font-size:clamp(3.4rem,8.6vw,8rem);line-height:.98;text-shadow:0 1px 0 #d9a3ae,0 2px 0 #d9a3ae,0 3px 0 #a35565,0 4px 0 #7c0820,0 5px 0 #5c0618,0 14px 26px rgba(0,0,0,.55)}
+html .jcap.fly h2{white-space:nowrap;font-variant-numeric:tabular-nums}.jcap h2 b{font-weight:inherit}
+.jcap p{margin:0;font-size:1.12rem;color:#fff;text-shadow:0 1px 12px #0b0809,0 0 3px rgba(11,8,9,.7)}.jcap .actions{margin-top:24px}
+@media(min-width:800px){.jr.live .jstage:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,8,9,.82),rgba(11,8,9,.5) 30%,transparent 50%);pointer-events:none}html .jplay{z-index:3}.jr.live .jcaps{z-index:2}}
+.jr.live .jcaps{position:absolute;inset:0;pointer-events:none}
+html .jr.live .jcap{position:absolute;left:calc(max(4.6vw,20px) + env(safe-area-inset-left,0px));bottom:15vh;width:min(27rem,38vw);padding:0;opacity:0}
+.jr.live .jcap.on a{pointer-events:auto}.jr.live .jcap:not(.on) a{visibility:hidden}
+.jr:not(.live) .jbar,.jr:not(.live) .jplay,.jr:not(.live) .jlabs{display:none}
+.jlab{position:absolute;left:0;top:0;font:600 1.25rem/1 var(--disp);text-transform:uppercase;color:#fff;text-shadow:0 0 8px #0b0809,0 1px 3px #0b0809;pointer-events:none;will-change:transform}
+.jbar{position:absolute;z-index:3;top:calc(78px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:min(480px,calc(100% - 28px))}
+.jbar button{font:600 1rem/1 "Instrument Sans",system-ui,sans-serif;color:#fff;background:rgba(11,8,9,.55);border:1px solid rgba(255,255,255,.4);border-radius:999px;min-height:44px;padding:0 17px;cursor:pointer}
+.jbar button:hover{border-color:#fff}.jbar button[aria-current=step]{background:#fff;border-color:#fff;color:#0b0809}
+.jbar span{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}.jbar i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+html .jplay{position:absolute;z-index:3;left:calc(max(4.6vw,20px) + env(safe-area-inset-left,0px));bottom:calc(4.5vh + env(safe-area-inset-bottom,0px));font-family:inherit;font-size:1rem;cursor:pointer}
+@media(max-width:799px){html .jr.live .jcap{left:20px;right:20px;width:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px))}html .jcap h1,html .jcap h2{font-size:clamp(3.2rem,16vw,5rem);margin-bottom:10px}.jcap p{font-size:1.05rem;max-width:32rem}
+.jr.live .jstage:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(11,8,9,.88) 62%);pointer-events:none}.jr.live .jcaps,html .jplay{z-index:2}.jcap .actions{margin-top:16px;gap:10px}html .jcap .btn{padding:11px 18px}}
+html .trip{padding:0;background:#3a0713;overflow:clip}.trip img{width:100%;height:clamp(460px,58vw,820px);object-fit:cover;object-position:70% 50%}
+.trip .wrap{position:absolute;left:50%;bottom:clamp(30px,5vw,70px);transform:translateX(-50%);pointer-events:none}.trip .btn{pointer-events:auto;margin-top:22px}
+.trip h2{font-size:clamp(3rem,9vw,8rem);margin:0 0 10px;text-shadow:0 2px 0 #d9a3ae,0 4px 0 #7c0820,0 16px 26px rgba(0,0,0,.5)}
+@media(max-width:799px){.trip a:first-child:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(11,8,9,.85))}}
+@media(max-width:900px){html .menu a.wide{display:none}}
