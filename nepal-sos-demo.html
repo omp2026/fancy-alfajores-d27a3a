@@ -87,12 +87,13 @@ svg.map{width:100%;height:auto;display:block;touch-action:manipulation}
 .empty{color:var(--mute);padding:20px;text-align:center;border:1px dashed var(--line);border-radius:12px}
 a{color:var(--blue)}
 @media(prefers-reduced-motion:no-preference){.al-card.urgent{animation:pulse 1.6s infinite}@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(220,20,60,.18)}}}
+#lang{font:700 1rem/1 Mukta,sans-serif;min-width:44px;height:36px;margin-left:10px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <header><div class="wrap">
-<p style="margin:0 0 6px;font-size:.88rem"><a href="nepal-sos.html" style="color:inherit;opacity:.85">← Case study</a> · <a href="projects.html" style="color:inherit;opacity:.85">All projects</a></p>
+<p style="margin:0 0 6px;font-size:.88rem"><a href="nepal-sos.html" style="color:inherit;opacity:.85">← Case study</a> · <a href="projects.html" style="color:inherit;opacity:.85">All projects</a> <button id="lang" type="button" lang="ne" aria-label="नेपालीमा हेर्नुहोस्">ने</button></p>
 <h1>Nepal SOS <small>एउटै नम्बर, एउटै SOS · one number, one SOS, straight to the nearest police, ambulance or fire unit</small></h1>
 <div class="proto"><b>Prototype only.</b> Nothing here calls, texts or alerts real police, ambulance or fire services. In a real emergency in Nepal today call <b>Police 100</b>, Fire 101, Ambulance 102.</div>
 <nav>
@@ -226,5 +227,6 @@ a{color:var(--blue)}
 
 <script src="js/nepal-sos-demo.js"></script>
 <script src="top.js"></script>
+<script src="lang.js"></script>
 </body>
 </html>
