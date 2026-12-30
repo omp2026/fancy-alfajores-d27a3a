@@ -1,0 +1,1 @@
+{const h=new Date().getHours(),n=(()=>{try{return localStorage.omLang==="ne"}catch(e){}})(),k=h<5||h>=17?2:h<12?0:1;document.getElementById("wel").textContent=n?["शुभ प्रभात, स्वागत छ","शुभ दिन, स्वागत छ","शुभ सन्ध्या, स्वागत छ"][k]:["Good morning","Good afternoon","Good evening"][k]+", and welcome"}

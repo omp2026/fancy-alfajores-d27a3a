@@ -438,3 +438,20 @@ html[data-theme=light] .hero.shot-a{background:#0e0e0f}html[data-theme=light] .j
 html[data-theme=light] :is(.cta-band,.try) .btn:is(.glow,.red,.primary),html[data-theme=light] .cta-band .btn.glow:hover,html[data-theme=light] .cta-band .btn.red:hover,html[data-theme=light] .try .btn.primary{background:#17110e;border-color:#17110e;color:#fff}
 html[data-theme=light] .figure{background:#fff;border-color:#ddd6cc;color:#12161f}html[data-theme=light] :is(.pcard,.work) .art.sos{background:#fff;border-right:1px solid #ece7e0}
 @media(max-width:900px){html header.top.solid nav{width:calc(100% - 28px)}}
+
+/* ---- character reactions ---- */
+.me3,.chef3,.fbig{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.say{position:absolute;z-index:5;left:4%;top:34%;padding:10px 20px;border-radius:22px 22px 4px 22px;background:#f5f2ee;color:#17110e;font:600 1.25rem/1.25 Mukta,"Instrument Sans",sans-serif;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);opacity:0;transform:translateY(14px) scale(.7);transform-origin:100% 100%;transition:opacity .2s,transform .4s cubic-bezier(.3,1.6,.5,1);pointer-events:none;white-space:nowrap}.say.on{opacity:1;transform:none}.fbig .say{left:24%;top:36%}
+/* Ask AI has his face */
+html #ai-fab{padding:7px 18px 7px 8px}#ai-fab img{width:34px;height:34px;border-radius:50%;background:#3a1510;object-fit:cover;flex:none}#ai-head{gap:12px}#ai-head img{width:44px;height:44px;border-radius:50%;background:#3a1510;flex:none}#ai-head>div{flex:1}@media(max-width:600px){html #ai-fab{padding:7px}#ai-fab img{width:38px;height:38px}}
+/* ---- projects page ---- */
+.shows{display:grid;gap:clamp(70px,9vw,130px)}.show{--t:#ff4b33;display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(24px,4.5vw,70px);align-items:center}.show:nth-child(even) .win{order:2}.show.aangan{--t:#13a08f}.show.sos{--t:#3b6cf0}.show.journey{--t:#c9b8a4}
+.show .win{border-radius:18px;overflow:hidden;border:1px solid #343231;background:#1d1c1c;box-shadow:0 50px 90px -50px color-mix(in srgb,var(--t) 80%,transparent),0 0 0 1px color-mix(in srgb,var(--t) 24%,transparent)}
+.show .bar3{display:flex;align-items:center;gap:7px;padding:12px 16px}.show .bar3 i{width:10px;height:10px;border-radius:50%;background:#454241}.show .bar3 u{text-decoration:none;color:#b0aca8;font-size:.82rem;margin-left:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clip{position:relative;cursor:pointer}.clip video{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:0 0;background:#0e0e0f}.pp{position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(14,14,15,.78);color:#fff;display:grid;place-items:center;cursor:pointer}.pp svg{width:22px;height:22px}.pp .b,.clip.on .pp .a{display:none}.clip.on .pp .b{display:block}.clip.on .pp{opacity:.55;transition:opacity .2s}.clip:hover .pp,.pp:focus-visible{opacity:1!important}
+html .show h2{font-size:clamp(2.4rem,4.6vw,4rem);margin:8px 0 16px}.show .meta{margin:0}html .show .chips{margin-top:22px}
+@media(max-width:900px){.show{grid-template-columns:1fr;gap:22px}.show:nth-child(even) .win{order:0}}
+/* ---- lost page ---- */
+html .nf{min-height:100svh;padding:120px 20px 80px;display:grid;justify-items:center;align-content:center;text-align:center;background:radial-gradient(46% 50% at 50% 60%,rgba(255,75,51,.26),transparent 72%)}.nn{display:flex;align-items:center;justify-content:center;margin:0 0 10px!important}.nn b{font:700 clamp(9rem,29vw,23rem)/.8 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.06em;color:var(--gf5f2ee,#f5f2ee)}
+.nn .me3{position:relative;display:block;width:clamp(170px,30vw,400px);aspect-ratio:1000/1080;margin:0 -3%}.nn .me3 img,.nn .me3 .om{position:absolute;inset:0;width:100%;height:100%;display:block}html .nf h1{font-size:clamp(2.4rem,5.4vw,4.6rem);margin:18px 0 14px}.nf .lead{margin:auto}.nf .actions{justify-content:center}.nn .say{left:-14%;top:20%}@media(max-width:700px){.nn .say{left:-34%;top:2%;font-size:1.05rem;padding:8px 15px}}
+@media(min-width:901px){.show:nth-child(even){grid-template-columns:1fr 1.45fr}}

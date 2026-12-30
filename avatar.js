@@ -88,10 +88,24 @@ add(root,facets([[[0,-1.63,.72],[0,-2.52,.8],[.075,-1.64,.68]],[[.075,-1.64,.68]
 /* lapels */
 const la1=mat('#22315a',.55),la2=mat('#1d2a4e',.55);for(const s of[-1,1]){plate(root,suit,[[.49,-1.4],[.8,-1.6],[.66,-1.86],[.42,-1.68]],.075,la1,s);plate(root,suit,[[.42,-1.7],[.6,-1.84],[.84,-1.86],[.05,-2.47]],.085,la2,s)}
 {const b=add(root,new T.CylinderGeometry(.045,.045,.04,8),mat('#0c1222',.4),0,-2.66,.66);b.rotation.x=PI/2}
-{const t=new T.Group();[...head.children].forEach(c=>t.add(c));t.rotation.x=-.07;head.add(t);head.position.y=.34}
+{const t=new T.Group();[...head.children].forEach(c=>t.add(c));t.rotation.x=-.07;head.add(t);head.position.y=.34;
+/* chef's hat: a band and a soft pleated top, hidden until it is asked for */
+const wm=mat('#f4efe9',.75),hat=new T.Group();hat.position.set(.06,1.16,-.1);hat.rotation.set(-.1,0,-.08);t.add(hat);root.userData.hat=hat;
+add(hat,new T.CylinderGeometry(1.14,1.08,.62,20,1),wm,0,-.02,0);
+for(let i=0;i<9;i++){const a=i/9*2*PI,o=add(hat,new T.IcosahedronGeometry(.52,1),wm,cos(a)*.84,.55+.06*(i%2),sin(a)*.84);o.scale.set(1,.92,1)}add(hat,new T.IcosahedronGeometry(.95,1),wm,0,.74,0).scale.set(1.05,.62,1.05);hat.visible=false}
+/* a hand that comes up to wave */
+{const hd=new T.Group(),sk2=mat(SK,.55),slv=mat('#17233f',.62),cf=mat('#c9c3c0',.7);root.add(hd);root.userData.hand=hd;hd.visible=false;
+const seg=(p,w,h,d,x,y,z,rz,m=sk2)=>{const g=new T.CylinderGeometry(w*.86,w,h,6);const o=add(p,g,m,x,y,z);o.scale.z=d;o.rotation.z=rz;return o};
+{const g=new T.CylinderGeometry(.21,.05,1.75,6),o=add(hd,g,slv,0,-1.3,0);o.scale.z=.85};seg(hd,.215,.13,.9,0,-.38,0,0,cf);seg(hd,.13,.2,.9,0,-.24,0,0);
+const pm=add(hd,new T.CylinderGeometry(.25,.17,.42,7),sk2,0,.05,0);pm.scale.z=.5;
+[[-.18,.42,.4,.16],[-.062,.49,.47,.05],[.06,.48,.45,-.05],[.175,.4,.36,-.17]].forEach(([x,y,l,a])=>{seg(hd,.066,l,.95,x,y,.01,a);const tp=add(hd,new T.IcosahedronGeometry(.058,1),sk2,x-sin(a)*l/2,y+cos(a)*l/2,.01);tp.scale.z=.95});
+seg(hd,.075,.34,.95,.29,.12,.04,-.85);add(hd,new T.IcosahedronGeometry(.066,1),sk2,.415,.232,.04)}
 return{root,head,eyes,blink}};
 window.OmScene=(T,canvas)=>{const gl=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:!!window.KEEP});gl.outputEncoding=T.sRGBEncoding;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;
 const s=new T.Scene(),cam=new T.PerspectiveCamera(24,1,.1,60);cam.position.set(0,-.35,12.7);cam.lookAt(0,-.38,0);
 s.add(new T.HemisphereLight(0xffeadb,0x5a0c14,.46));const k=new T.DirectionalLight(0xfff0dd,1.12);k.position.set(-2.4,4.6,5.6);k.castShadow=true;k.shadow.mapSize.set(1024,1024);Object.assign(k.shadow.camera,{left:-3,right:3,top:3,bottom:-4,near:1,far:16});k.shadow.bias=-.002;k.shadow.normalBias=.03;k.shadow.radius=5;s.add(k);const fl=new T.DirectionalLight(0xffb89a,.2);fl.position.set(1.5,-2.5,7);s.add(fl);
 const r=new T.DirectionalLight(0xff1822,2.3);r.position.set(5,.6,-2.2);s.add(r);const l=new T.DirectionalLight(0xff1822,2.0);l.position.set(-5,.2,-2.6);s.add(l);
-const a=window.OmAvatar(T);s.add(a.root);return{gl,s,cam,...a,size(w,h,p){gl.setPixelRatio(p);gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()},draw(){gl.render(s,cam)}}};
+const a=window.OmAvatar(T);s.add(a.root);const{hat,hand}=a.root.userData;let t0=-9;
+return{gl,s,cam,...a,hat(v){if(hat.visible===v)return;hat.visible=v;cam.position.set(0,v?.02:-.35,v?14.6:12.7);cam.lookAt(0,v?-.02:-.38,0)},wave(){if(performance.now()/1000-t0>2.4)t0=performance.now()/1000},waving(){return performance.now()/1000-t0<2.4},
+/* 0 to 2.4 seconds: up, four waves, down */
+move(){const q=performance.now()/1000-t0,on=q>=0&&q<2.4;hand.visible=on;if(!on)return 0;const k=Math.min(1,q/.4,(2.4-q)/.4),e=k*k*(3-2*k);hand.position.set(-1.78,-3.1+e*2.25,.55);hand.rotation.set(0,0,.12+Math.sin(q*11)*.3*e);return e},size(w,h,p){gl.setPixelRatio(p);gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()},draw(){gl.render(s,cam)}}};
