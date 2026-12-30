@@ -3,7 +3,7 @@
 const NOLAN='Christopher Nolan',RUSSO='Anthony Russo, Joe Russo';
 /* title | year | director (or creator) | cast */
 const parse=s=>s.trim().split('\n').map(l=>{const[t,y,d,c]=l.split('|').map(v=>v.trim());return{t,y,d,c:c.split(', ')}});
-const shelves=[
+const all=[
 {n:'Movies',f:parse(`
 Interstellar|2014|${NOLAN}|Matthew McConaughey, Anne Hathaway, Jessica Chastain
 Inception|2010|${NOLAN}|Leonardo DiCaprio, Joseph Gordon-Levitt, Elliot Page
@@ -92,6 +92,9 @@ The Conjuring: Last Rites|2025|Michael Chaves|Vera Farmiga, Patrick Wilson, Mia 
 ['The End of Everything','2020','Katie Mack','Scribner','Astrophysics','Five ways the universe could end, and what each one says about how it works today.'],
 ['QED: The Strange Theory of Light and Matter','1985','Richard Feynman','Princeton University Press','Quantum physics','How light and electrons interact, told in four lectures for the general public.']
 ].map(([t,y,d,pub,sub,about])=>({t,y,d,c:[pub],sub,about}))}];
+/* books.html shows only the books; movies.html shows everything else */
+const books=document.body.dataset.shelf==='books',shelves=all.filter(s=>(s.who==='writer')===books);
+if(!books&&location.hash==='#books')location.replace('books.html');
 
 const $=i=>document.getElementById(i),stage=$('mstage'),list=$('mlist'),tabs=$('mtabs'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -105,9 +108,9 @@ const go=show;
 const doFlip=()=>{flipTo=flipTo?0:1;if(calm)flip=flipTo;redraw()};
 const fill=()=>{list.innerHTML=F.map(f=>`<button type="button" class="film" aria-pressed="false"><span>${f.y}</span><b>${esc(f.t)}</b><small>${esc(f.d)}</small></button>`).join('');
   [...list.children].forEach((b,i)=>b.onclick=()=>{mine();show(i);stage.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})});$('mhead').textContent=`${shelves[shelf].n}: ${F.length} titles`};
-const open=k=>{shelf=k;F=shelves[k].f;cur=to=p=flip=flipTo=timer=0;[...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));fill();reload();show(0)};
-tabs.innerHTML=shelves.map(s=>`<button type="button" class="pick" aria-pressed="false">${esc(s.n)} <small>${s.f.length}</small></button>`).join('');
-[...tabs.children].forEach((b,i)=>b.onclick=()=>{mine();open(i)});
+const open=k=>{shelf=k;F=shelves[k].f;cur=to=p=flip=flipTo=timer=0;if(tabs)[...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));fill();reload();show(0)};
+if(tabs)tabs.innerHTML=shelves.map(s=>`<button type="button" class="pick" aria-pressed="false">${esc(s.n)} <small>${s.f.length}</small></button>`).join('');
+if(tabs)[...tabs.children].forEach((b,i)=>b.onclick=()=>{mine();open(i)});
 $('mprev').onclick=()=>{mine();go(cur-1)};$('mnext').onclick=()=>{mine();go(cur+1)};$('mflip').onclick=()=>{mine();doFlip()};
 
 const T=window.THREE;let gl;try{gl=T&&new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
@@ -154,7 +157,5 @@ addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-x0;if(!move
 const up=e=>{if(!down)return;down=false;if(moved){const n=Math.round(p-v*.06);show(mod(n));to=n}else if(e.type==='pointerup'){mine();const q=(e.clientX-stage.getBoundingClientRect().left-w/2)/Math.min(w,h);if(q<-.36)go(cur-1);else if(q>.36)go(cur+1);else doFlip()}};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
 }
-/* movies.html#books opens the book shelf */
-const jump=()=>{if(location.hash==='#books'){mine();open(shelves.findIndex(s=>s.who==='writer'));return true}};
-addEventListener('hashchange',jump);jump()||open(0);
+open(0);
 }

@@ -462,3 +462,5 @@ html .nf{min-height:100svh;padding:120px 20px 80px;display:grid;justify-items:ce
 html[lang=ne] body{font-family:"Instrument Sans",Mukta,sans-serif}
 html[lang=ne] main:not(.hm) :is(h1,h2) em{font-family:Mukta,sans-serif;font-style:normal;font-weight:700}
 html[lang=ne] main:not(.hm) :is(h1,h2,h3){line-height:1.25;letter-spacing:-.01em}
+/* eight menu links on small tablets */
+@media(min-width:621px) and (max-width:790px){html .menu a{padding:9px 6px;font-size:.82rem;white-space:nowrap}html .menu a.cta{padding:9px 11px}}
