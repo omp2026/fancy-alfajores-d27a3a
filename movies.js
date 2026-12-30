@@ -103,7 +103,7 @@ $('mprev').onclick=()=>{mine();go(cur-1)};$('mnext').onclick=()=>{mine();go(cur+
 const T=window.THREE;let gl;try{gl=T&&new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
 if(!gl){stage.hidden=true;$('mflip').hidden=true}else{
 stage.append(gl.domElement);gl.outputEncoding=T.sRGBEncoding;
-const scene=new T.Scene();scene.fog=new T.Fog(0x5c0718,9,20);const cam=new T.PerspectiveCamera(38,1,.1,60);
+const scene=new T.Scene();scene.fog=new T.Fog(0x050505,9,20);const cam=new T.PerspectiveCamera(38,1,.1,60);
 scene.add(new T.HemisphereLight(0xffffff,0x1c4a30,.95));const k1=new T.DirectionalLight(0xffffff,.5);k1.position.set(2,5,8);scene.add(k1);
 /* covers: flat shapes on a grid, arranged by the title's own hash */
 const PAL=[['#c3143a','#f7c8c4','#12161f','#ffffff'],['#17439b','#f4b52e','#ffffff','#0d1f49'],['#f2b22c','#12161f','#c3143a','#fff6dd'],['#12161f','#e4572e','#f3eee6','#8b95a5'],['#0e6b64','#f5d7a1','#ffffff','#07302d'],['#e4572e','#fbe3d6','#3b1220','#f7b538'],['#5a2a83','#f3a6c0','#ffffff','#f2b22c'],['#dfe6ee','#12161f','#c3143a','#17439b']];

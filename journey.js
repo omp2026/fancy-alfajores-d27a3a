@@ -8,7 +8,7 @@ let gl;try{gl=T&&new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
 if(gl){
 box.classList.add('live');stage.prepend(gl.domElement);
 gl.outputEncoding=T.sRGBEncoding;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;
-const scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.1,160),R=10;scene.fog=new T.Fog(new T.Color('#6b0a20').convertSRGBToLinear(),10,30);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.1,160),R=10;scene.fog=new T.Fog(new T.Color('#0b0b0c').convertSRGBToLinear(),10,30);
 
 /* ---- helpers ---- */
 const V=(x,y,z)=>new T.Vector3(x,y,z),lin=c=>new T.Color(c).convertSRGBToLinear();
@@ -25,24 +25,24 @@ const slerp=(a,b,t)=>{const w=a.angleTo(b);return w<1e-5?a.clone():a.clone().mul
 
 /* ---- the globe: a crimson sea with raised land ---- */
 const globe=new T.Group();scene.add(globe);
-put(globe,new T.SphereGeometry(R,128,80),mat('#7d0a24',{s:14,sp:0x2a0c12})).castShadow=false;
+put(globe,new T.SphereGeometry(R,128,80),mat('#19191b',{s:18,sp:0x26262a})).castShadow=false;
 const map=new T.TextureLoader().load('images/journey-map.webp',()=>{dirty=true});map.encoding=T.sRGBEncoding;map.anisotropy=Math.min(8,gl.capabilities.getMaxAnisotropy());
-for(let i=0;i<6;i++){const o=put(globe,new T.SphereGeometry(R+.02+i*.015,128,80),new T.MeshPhongMaterial({map,alphaTest:.5,color:lin(i<5?'#a98088':'#ffffff'),shininess:8,specular:0x111111}));o.castShadow=false}
+for(let i=0;i<6;i++){const o=put(globe,new T.SphereGeometry(R+.02+i*.015,128,80),new T.MeshPhongMaterial({map,alphaTest:.5,color:lin(i<5?'#86868a':'#ffffff'),shininess:8,specular:0x111111}));o.castShadow=false}
 const LAND=R+.092;
 const glow=new T.Mesh(new T.SphereGeometry(R*1.16,64,48),new T.ShaderMaterial({transparent:true,side:T.BackSide,depthWrite:false,blending:T.AdditiveBlending,
   vertexShader:'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(p.xyz);gl_Position=projectionMatrix*p;}',
-  fragmentShader:'varying vec3 n,v;void main(){float f=pow(clamp(dot(n,v),0.,1.),3.2);gl_FragColor=vec4(vec3(1.,.2,.32)*f*1.5,f);}'}));scene.add(glow);
+  fragmentShader:'varying vec3 n,v;void main(){float f=pow(clamp(dot(n,v),0.,1.),3.2);gl_FragColor=vec4(vec3(.62,.63,.66)*f*1.1,f);}'}));scene.add(glow);
 {const g=new T.BufferGeometry(),a=[];for(let i=0;i<900;i++){const v=V(rnd()-.5,rnd()-.5,rnd()-.5).normalize().multiplyScalar(60+rnd()*20);a.push(v.x,v.y,v.z)}
- g.setAttribute('position',new T.Float32BufferAttribute(a,3));scene.add(new T.Points(g,new T.PointsMaterial({color:0xffd9e0,size:.16,fog:false,transparent:true,opacity:.8})))}
+ g.setAttribute('position',new T.Float32BufferAttribute(a,3));scene.add(new T.Points(g,new T.PointsMaterial({color:0xffffff,size:.16,fog:false,transparent:true,opacity:.8})))}
 const clouds=new T.Group();scene.add(clouds);
-{const m=new T.MeshPhongMaterial({color:0xffffff,emissive:0x6a4a50,transparent:true,opacity:.92}),g=ball(1,10);
+{const m=new T.MeshPhongMaterial({color:0xffffff,emissive:0x4a4a4e,transparent:true,opacity:.92}),g=ball(1,10);
  [[14,96],[4,122],[-8,104],[-14,136],[20,118],[-27,170],[-2,150],[34,110],[-40,128],[8,76],[-24,96],[-20,122]].forEach(([la,lo],k)=>{const c=grp(clouds),n=at(la,lo);c.position.copy(n).multiplyScalar(R+.8+rnd()*.3);const f=frame(n);c.matrixAutoUpdate=true;c.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(f.e,f.n,f.s));
   for(let i=0;i<5;i++){const o=new T.Mesh(g,m);o.position.set((i-2)*.17,rnd()*.05,(rnd()-.5)*.14);o.scale.set(.16+rnd()*.07,.075+rnd()*.05,.13+rnd()*.05);o.castShadow=true;c.add(o)}c.scale.setScalar(.8+rnd()*.7)})}
 
 /* ---- places ---- */
 const place=(la,lo)=>{const n=at(la,lo),f=frame(n),g=new T.Group();g.position.copy(n).multiplyScalar(LAND-.01);g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(f.e,f.n,f.s));scene.add(g);return g};
 const NEP=at(27.68,84.43),SYD=at(-33.87,151.21),PER=at(-31.95,115.86);
-const island=(g,top,r=1.5)=>{put(g,cyl(r*.9,.16,56,r),'#5a2a22',0,.02,0);put(g,cyl(r,.07,56),top,0,.13,0);return .165};
+const island=(g,top,r=1.5)=>{put(g,cyl(r*.9,.16,56,r),'#262424',0,.02,0);put(g,cyl(r,.07,56),top,0,.13,0);return .165};
 const tree=(g,x,y,z,s=1,c='#2f7d46')=>{const t=grp(g,x,y,z);t.scale.setScalar(s);put(t,cyl(.022,.2,6),'#6b4630',0,.1,0);put(t,new T.IcosahedronGeometry(.13,0),mat(c,{f:1}),0,.27,0);put(t,new T.IcosahedronGeometry(.095,0),mat(c,{f:1}),.05,.38,.02);return t};
 const palm=(g,x,y,z,s=1)=>{const t=grp(g,x,y,z);t.scale.setScalar(s);put(t,cyl(.018,.4,6,.012),'#8a6a4a',0,.2,0);for(let i=0;i<7;i++){const l=put(t,new T.ConeGeometry(.03,.24,4),mat('#3f8f4c',{f:1}),cos(i*.9)*.1,.39,sin(i*.9)*.1);l.rotation.set(sin(i*.9)*1.9,0,-cos(i*.9)*1.9)}};
 
@@ -119,16 +119,16 @@ const buildPerth=g=>{const y=island(g,mat('#2388a8',{s:110,sp:0x8899aa}));
   [[-.72,-.24,.8],[-.5,-.2,.65],[.62,-.24,.8],[.92,-.42,.9],[-1.1,-.36,.85]].forEach(([x,z,s])=>tree(g,x,Y,z,s,'#4d8b4f'));palm(g,-.18,Y,-.17,.9);palm(g,.08,Y,-.12,.75);palm(g,.8,Y,-.2,.85);
   return t=>{S.forEach((w,i)=>{const a=t*.16+[1.3,2.75,.25][i];w.position.set(-.05+cos(a)*(.62-i*.05),y+sin(t*1.6+i)*.006,.62+sin(a)*(.3-i*.02));w.rotation.y=Math.atan2(-cos(a)*.3,-sin(a)*.62)});c.position.x=sin(t*.3)*.88;c.position.z=-.4;c.rotation.y=cos(t*.3)>0?0:PI}};
 const spots=[[27.68,84.43,buildNepal],[-33.87,151.21,buildSydney],[-31.95,115.86,buildPerth]].map(([a,b,f])=>{const g=place(a,b);return{g,run:f(g),n:at(a,b)}});
-const pins=spots.map(s=>{const g=new T.Group();g.position.copy(s.g.position);g.quaternion.copy(s.g.quaternion);scene.add(g);put(g,cyl(.02,.7,8),'#ffffff',0,.35,0);put(g,ball(.17),mat('#ff2b4f',{e:'#8f0a25'}),0,.78,0);return g});
+const pins=spots.map(s=>{const g=new T.Group();g.position.copy(s.g.position);g.quaternion.copy(s.g.quaternion);scene.add(g);put(g,cyl(.02,.7,8),'#ffffff',0,.35,0);put(g,ball(.17),mat('#ffffff',{e:'#777777'}),0,.78,0);return g});
 
 /* ---- flights ---- */
 const legs=[{a:NEP,b:SYD,h:1.35},{a:SYD,b:PER,h:.85}];
 const rise=t=>sin(PI*clamp(t));
 const fly=(l,t)=>slerp(l.a,l.b,t).multiplyScalar(LAND+.3+l.h*rise(t));
 legs.forEach(l=>{const c=new T.CatmullRomCurve3(Array.from({length:61},(_,i)=>fly(l,i/60)));l.tube=new T.Mesh(new T.TubeGeometry(c,240,.03,8),new T.MeshBasicMaterial({color:0xffffff,transparent:true}));scene.add(l.tube);l.n=l.tube.geometry.index.count;
-  l.ghost=new T.Group();scene.add(l.ghost);const g=ball(.028,6),m=new T.MeshBasicMaterial({color:0xffb3c0});for(let i=1;i<48;i++){const o=new T.Mesh(g,m);o.position.copy(fly(l,i/48));o.userData.t=i/48;l.ghost.add(o)}});
+  l.ghost=new T.Group();scene.add(l.ghost);const g=ball(.028,6),m=new T.MeshBasicMaterial({color:0xb8b8bc});for(let i=1;i<48;i++){const o=new T.Mesh(g,m);o.position.copy(fly(l,i/48));o.userData.t=i/48;l.ghost.add(o)}});
 const plane=new T.Group(),props=[];scene.add(plane);
-{const w='#ffffff',r='#e0193c',b=new T.Group();plane.add(b);/* nose along +z */
+{const w='#ffffff',r='#1c1c1f',b=new T.Group();plane.add(b);/* nose along +z */
  put(b,cyl(.1,.74,24),w,0,0,0,PI/2);let o=put(b,ball(.1),w,0,0,.37);o.scale.z=1.7;o=put(b,cyl(.1,.36,24,.03),w,0,.02,-.54,-PI/2);
  put(b,cyl(.103,.05,24),r,0,0,-.2,PI/2);put(b,box3(.09,.035,.05),'#1a2230',0,.062,.46,.5);
  const wing=(L,c,t)=>{const s=new T.Shape();s.moveTo(0,0);s.lineTo(L,-c*.75);s.lineTo(L,-c*.75-t);s.lineTo(0,-c);s.closePath();return new T.ExtrudeGeometry(s,{depth:.022,bevelEnabled:false})};
@@ -138,7 +138,7 @@ const plane=new T.Group(),props=[];scene.add(plane);
  b.rotation.order='YXZ';plane.body=b}
 
 /* ---- light follows the view ---- */
-scene.add(new T.HemisphereLight(0xfff4f4,0x7a4450,.62));
+scene.add(new T.HemisphereLight(0xfff4f4,0x4c4c52,.62));
 const key=new T.DirectionalLight(0xfff3e6,.86);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:1,far:22});key.shadow.bias=-.0008;key.shadow.normalBias=.02;key.shadow.radius=3;scene.add(key,key.target);
 
 /* ---- timeline: scroll 0..1 ---- */
@@ -153,7 +153,7 @@ const pose=p=>{
 const cap=[...document.querySelectorAll('.jcap')].map(e=>({e,a:+e.dataset.a,b:+e.dataset.b})),lab=[...document.querySelectorAll('.jlab')],tabs=[...document.querySelectorAll('.jbar button')],fill=[...document.querySelectorAll('.jbar i')];
 const up=V(),tmp=V();
 const render=(time)=>{
-  const o=pose(p),F=frame(o.f),mob=W<800,tall=clamp(H/W-.9,0,1.3);
+  const o=pose(p),F=frame(o.f),mob=W<900,tall=clamp(H/W-.9,0,1.3);
   const yaw=sway+drag,dir=F.s.clone().multiplyScalar(cos(yaw)).addScaledVector(F.e,sin(yaw));
   const zoom=1+tall*mix(.62,.72,o.near),D=o.d*zoom,P=o.f.clone().multiplyScalar(R+o.h);
   cam.position.copy(P).addScaledVector(o.f,sin(o.el)*D).addScaledVector(dir,cos(o.el)*D);
