@@ -33,7 +33,7 @@ try{gl=T&&new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
 if(!gl){stage.hidden=true}else{
 stage.append(gl.domElement);
 gl.outputEncoding=T.sRGBEncoding;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;
-const scene=new T.Scene();scene.fog=new T.Fog(0x0a0a0b,12,28);
+const scene=new T.Scene();scene.fog=new T.Fog(0x0a0a0b,12,28);const mist=()=>scene.fog.color.set(document.documentElement.dataset.theme==='light'?0xf0ece6:0x0a0a0b);mist();addEventListener('om-mode',()=>{mist();if(matchMedia('(prefers-reduced-motion:reduce)').matches)dispatchEvent(new Event('resize'))});
 const cam=new T.PerspectiveCamera(38,1,.1,80);
 scene.add(new T.HemisphereLight(0xffffff,0xb9cbe0,.78));
 const key=new T.DirectionalLight(0xfff6ea,.62);key.position.set(4.5,8,14);key.target.position.set(0,.8,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-5,near:1,far:26});key.shadow.bias=-.0006;key.shadow.normalBias=.03;key.shadow.radius=4;scene.add(key,key.target);
