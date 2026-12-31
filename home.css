@@ -130,3 +130,5 @@ html[lang=ne] .clk dd:not(.dy){font-size:clamp(1.5rem,2.6vw,2.2rem);letter-spaci
 @media(max-width:760px){.hero3 .me{--h:calc(min(88vw,43svh)*1.08);top:170px;bottom:auto}}
 .hl{pointer-events:none}.hl>*{pointer-events:auto}
 @media(min-width:761px) and (max-width:1000px){.hero3 .sig{bottom:25%}}
+/* open to work */
+.hl .open{display:flex;gap:9px;margin:10px 0 0;color:var(--gf5f2ee,#f5f2ee);font-weight:600}.hl .open i{flex:none;width:8px;height:8px;margin-top:.48em;border-radius:50%;background:#2fd08f}

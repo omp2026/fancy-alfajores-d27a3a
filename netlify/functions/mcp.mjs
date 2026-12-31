@@ -18,7 +18,7 @@ const tool = (name, title, description, run, inputSchema = none) => ({
 });
 const ids = PROJECTS.map((p) => p.id);
 const TOOLS = [
-  tool("get_profile", "Om's profile", "Who Om Prasad Poudel is: headline, location, education, work experience and CV link.", () => PROFILE),
+  tool("get_profile", "Om's profile", "Who Om Prasad Poudel is: headline, location, education, work experience, the roles he is open to and CV link.", () => PROFILE),
   tool("list_projects", "Om's projects", "Short list of the projects Om has built, with the id to pass to get_project.",
     () => PROJECTS.map(({ id, name, type, summary }) => ({ id, name, type, summary }))),
   tool("get_project", "One project", "Full details of one project: what it does, what it is built with and its links.",

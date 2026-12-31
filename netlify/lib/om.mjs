@@ -12,7 +12,8 @@ export const PROFILE = {
     "Master of Information Technology, specialising in Software Engineering, Kaplan Business School, Perth (studying now)",
     "Bachelor of Information Technology (completed)",
   ],
-  experience: ["Chef, Plaza Premium Lounge, Sydney", "Assistant in Nursing (AIN), Aeralife Botany, Sydney"],
+  experience: ["Chef, Plaza Premium Lounge, Sydney (June 2022 to November 2025)", "Assistant in Nursing (AIN), Aeralife Botany, Sydney (September 2025 to March 2026)"],
+  open_to: "Internships, IT jobs and junior developer roles in Perth",
   website: SITE,
   cv: `${SITE}/om_poudel_cv.pdf`,
 };
