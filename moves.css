@@ -1,93 +1,26 @@
-/* Page transitions: every section opens in its own way. moves.js says which one.
-   Browsers without page transitions, and visitors who ask for less motion, simply change page. */
+/* The page transition: one curved wave passes over the screen with the name of the next page.
+   Going back sends it the other way. Only transform and opacity move, so it stays smooth while a heavy page loads.
+   moves.js starts it. Browsers without page transitions, and visitors who ask for less motion, simply change page. */
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
-@property --mr{syntax:"<length-percentage>";inherits:true;initial-value:0px}
-#fx{position:fixed;inset:0;z-index:2147483647;pointer-events:none}#fx i{position:absolute;display:block}
-html[data-go]{--e:cubic-bezier(.5,.05,.3,1);--t:.62s}
-html[data-go]::view-transition{pointer-events:none;background:#0a0a0b}
-html[data-go][data-theme=light]::view-transition{background:#f6f3ee}
+#fx{position:fixed;inset:0;z-index:2147483647;pointer-events:none}
+#fx .wave{position:absolute;left:-15vw;right:-15vw;top:-20vh;bottom:-20vh;view-transition-name:fx-wave}
+#fx .wave:before,#fx .wave:after{content:"";position:absolute;left:0;right:0;border-radius:50%/20vh}
+#fx .wave:before{top:0;bottom:0;background:linear-gradient(100deg,#ff4b33,#ff7a3d 50%,#ff4b33)}
+#fx .wave:after{top:2.2vh;bottom:2.2vh;background:#151212}
+#fx .word{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:.15em .3em;white-space:nowrap;view-transition-name:fx-word;font:italic 400 clamp(3.4rem,11vw,9.5rem)/1.1 "Instrument Serif",Georgia,serif;letter-spacing:-.03em;color:#f5f2ee}
+#fx .word[lang=ne]{font-family:Mukta,"Noto Sans Devanagari",sans-serif;font-style:normal;font-weight:600;font-size:clamp(2.8rem,9vw,7.5rem);letter-spacing:0}
 html.went .reveal{opacity:1!important;transform:none!important;transition:none!important}
+html[data-go]{--t:1.1s;--d:1}html[data-go=back]{--d:-1}
+html[data-go]::view-transition{pointer-events:none;background:#151212}
 html[data-go]::view-transition-group(root){animation:none}
 html[data-go]::view-transition-image-pair(root){isolation:auto}
-html[data-go]::view-transition-old(root),html[data-go]::view-transition-new(root){mix-blend-mode:normal;animation:var(--t) var(--e) both mv-hold}
-html[data-go]::view-transition-new(fx-a),html[data-go]::view-transition-new(fx-b){animation:var(--t) var(--e) both mv-hold;mix-blend-mode:normal}
-@keyframes mv-hold{from,to{opacity:1}}
-@keyframes mv-back{to{transform:scale(.96);filter:brightness(.6)}}
-
-/* any other page: a soft push forward */
-html[data-go=page]{--t:.4s}
-html[data-go=page]::view-transition-old(root){animation-name:mv-back}
-html[data-go=page]::view-transition-new(root){animation-name:mv-rise}
-@keyframes mv-rise{from{opacity:0;transform:translateY(4vh)}}
-
-/* home and Nepal SOS: a ring spreads from the button that was pressed */
-html:is([data-go=home],[data-go=sos])::view-transition-old(root){animation-name:mv-back}
-html:is([data-go=home],[data-go=sos])::view-transition-new(root){animation-name:mv-ring;clip-path:circle(var(--mr) at var(--gx,50%) var(--gy,50%))}
-html:is([data-go=home],[data-go=sos])::view-transition-new(fx-a){animation-name:mv-ring;-webkit-mask:radial-gradient(circle at var(--gx,50%) var(--gy,50%),transparent calc(var(--mr) - 4vmax),#000 var(--mr),transparent calc(var(--mr) + 1px));mask:radial-gradient(circle at var(--gx,50%) var(--gy,50%),transparent calc(var(--mr) - 4vmax),#000 var(--mr),transparent calc(var(--mr) + 1px))}
-html[data-go=sos]::view-transition-new(fx-a){-webkit-mask:repeating-radial-gradient(circle at var(--gx,50%) var(--gy,50%),transparent 0 3vmax,#000 3vmax 4vmax),radial-gradient(circle at var(--gx,50%) var(--gy,50%),transparent calc(var(--mr) - 11vmax),#000 var(--mr),transparent calc(var(--mr) + 1px));-webkit-mask-composite:source-in;mask:repeating-radial-gradient(circle at var(--gx,50%) var(--gy,50%),transparent 0 3vmax,#000 3vmax 4vmax),radial-gradient(circle at var(--gx,50%) var(--gy,50%),transparent calc(var(--mr) - 11vmax),#000 var(--mr),transparent calc(var(--mr) + 1px));mask-composite:intersect}
-@keyframes mv-ring{from{--mr:0vmax}to{--mr:135vmax}}
-.fx-home{inset:0;background:linear-gradient(120deg,#ff4b33,#ffb347)}.fx-sos{inset:0;background:#ff2f3f}
-
-/* projects: the page opens like an app window */
-html[data-go=projects]::view-transition-old(root){animation-name:mv-back}
-html[data-go=projects]::view-transition-new(root){animation-name:mv-window;transform-origin:50% 50%}
-@keyframes mv-window{0%{opacity:0;transform:perspective(1200px) translateY(34vh) rotateX(30deg) scale(.6);clip-path:inset(0 round 36px)}18%{opacity:1}55%{transform:perspective(1200px) translateY(0) rotateX(5deg) scale(.84);clip-path:inset(0 round 40px)}100%{transform:perspective(1200px) translateY(0) rotateX(0) scale(1);clip-path:inset(0 round 0)}}
-
-/* movies: cinema curtains. Aangan Desk: hotel doors */
-html:is([data-go=movies],[data-go=aangan]){--t:.9s}
-html:is([data-go=movies],[data-go=aangan])::view-transition-new(root){animation-name:mv-after}
-@keyframes mv-after{0%,45%{opacity:0;transform:scale(1.05)}46%{opacity:1;transform:scale(1.05)}100%{transform:none}}
-html[data-go=movies]::view-transition-new(fx-a){animation-name:mv-cl;animation-timing-function:ease-in-out;transform-origin:0 0}
-html[data-go=movies]::view-transition-new(fx-b){animation-name:mv-cr;animation-timing-function:ease-in-out;transform-origin:100% 0}
-@keyframes mv-cl{0%{transform:translateX(-102%)}42%,46%{transform:none}100%{transform:translateX(-102%) skewX(5deg)}}
-@keyframes mv-cr{0%{transform:translateX(102%)}42%,46%{transform:none}100%{transform:translateX(102%) skewX(-5deg)}}
-.fx-cl,.fx-cr{top:0;bottom:0;width:50.5%;background:linear-gradient(#0000 82%,#0008),repeating-linear-gradient(90deg,#5d0712 0,#c3143a 2.6vw,#8d0d22 4vw,#5d0712 6vw);border-bottom:14px solid #e0a33e}.fx-cl{left:0}.fx-cr{right:0}
-html[data-go=aangan]::view-transition-new(fx-a){animation-name:mv-dl;animation-timing-function:ease-in-out;transform-origin:0 50%}
-html[data-go=aangan]::view-transition-new(fx-b){animation-name:mv-dr;animation-timing-function:ease-in-out;transform-origin:100% 50%}
-@keyframes mv-dl{0%{transform:perspective(1400px) translateX(-102%)}41%,46%{transform:perspective(1400px)}100%{transform:perspective(1400px) rotateY(96deg)}}
-@keyframes mv-dr{0%{transform:perspective(1400px) translateX(102%)}41%,46%{transform:perspective(1400px)}100%{transform:perspective(1400px) rotateY(-96deg)}}
-.fx-dl,.fx-dr{top:0;bottom:0;width:50.2%;background:linear-gradient(135deg,#0d6470,#073a43);box-shadow:inset 0 0 0 2vmin #0b4a55,inset 0 0 0 2.5vmin #e0a33e}.fx-dl{left:0}.fx-dr{right:0}
-.fx-dl:after,.fx-dr:after{content:"";position:absolute;top:44%;width:1.6vmin;height:12vmin;border-radius:9px;background:#e0a33e}.fx-dl:after{right:5vmin}.fx-dr:after{left:5vmin}
-
-/* books: the old page turns over */
-html[data-go=books]::view-transition-old(root){animation-name:mv-turn;transform-origin:0 50%;z-index:2;backface-visibility:hidden}
-html[data-go=books]::view-transition-new(root){animation-name:mv-under}
-@keyframes mv-turn{0%{transform:perspective(2200px)}100%{transform:perspective(2200px) rotateY(-100deg) skewY(-3deg);filter:brightness(.65)}}
-@keyframes mv-under{from{filter:brightness(.5);transform:translateX(2vw)}}
-
-/* interests: a star spins and opens */
-html[data-go=interests]{--t:.7s}
-html[data-go=interests]::view-transition-old(root){animation-name:mv-back}
-html[data-go=interests]::view-transition-new(root){animation-name:mv-star;animation-timing-function:ease-in}
-@keyframes mv-star{0%{clip-path:polygon(calc(50% + -0.0vmax) calc(50% + 0.0vmax),calc(50% + -0.0vmax) calc(50% + 0.0vmax),calc(50% + -0.0vmax) calc(50% + -0.0vmax),calc(50% + -0.0vmax) calc(50% + -0.0vmax),calc(50% + -0.0vmax) calc(50% + -0.0vmax),calc(50% + 0.0vmax) calc(50% + -0.0vmax),calc(50% + 0.0vmax) calc(50% + -0.0vmax),calc(50% + 0.0vmax) calc(50% + 0.0vmax),calc(50% + 0.0vmax) calc(50% + 0.0vmax),calc(50% + 0.0vmax) calc(50% + 0.0vmax))}18%{clip-path:polygon(calc(50% + -14.9vmax) calc(50% + 1.3vmax),calc(50% + -5.3vmax) calc(50% + -3.2vmax),calc(50% + -5.9vmax) calc(50% + -13.8vmax),calc(50% + 1.4vmax) calc(50% + -6.0vmax),calc(50% + 11.3vmax) calc(50% + -9.8vmax),calc(50% + 6.2vmax) calc(50% + -0.5vmax),calc(50% + 12.9vmax) calc(50% + 7.7vmax),calc(50% + 2.4vmax) calc(50% + 5.7vmax),calc(50% + -3.4vmax) calc(50% + 14.6vmax),calc(50% + -4.7vmax) calc(50% + 4.1vmax))}38%{clip-path:polygon(calc(50% + -14.1vmax) calc(50% + -14.1vmax),calc(50% + -1.3vmax) calc(50% + -8.3vmax),calc(50% + 9.1vmax) calc(50% + -17.8vmax),calc(50% + 7.5vmax) calc(50% + -3.8vmax),calc(50% + 19.8vmax) calc(50% + 3.1vmax),calc(50% + 5.9vmax) calc(50% + 5.9vmax),calc(50% + 3.1vmax) calc(50% + 19.8vmax),calc(50% + -3.8vmax) calc(50% + 7.5vmax),calc(50% + -17.8vmax) calc(50% + 9.1vmax),calc(50% + -8.3vmax) calc(50% + -1.3vmax))}60%{clip-path:polygon(calc(50% + -8.1vmax) calc(50% + -57.4vmax),calc(50% + 12.2vmax) calc(50% + -23.0vmax),calc(50% + 52.1vmax) calc(50% + -25.4vmax),calc(50% + 25.6vmax) calc(50% + 4.5vmax),calc(50% + 40.3vmax) calc(50% + 41.7vmax),calc(50% + 3.6vmax) calc(50% + 25.7vmax),calc(50% + -27.2vmax) calc(50% + 51.2vmax),calc(50% + -23.4vmax) calc(50% + 11.4vmax),calc(50% + -57.1vmax) calc(50% + -10.1vmax),calc(50% + -18.1vmax) calc(50% + -18.7vmax))}100%{clip-path:polygon(calc(50% + 0.0vmax) calc(50% + -230.0vmax),calc(50% + 65.8vmax) calc(50% + -90.6vmax),calc(50% + 218.7vmax) calc(50% + -71.1vmax),calc(50% + 106.5vmax) calc(50% + 34.6vmax),calc(50% + 135.2vmax) calc(50% + 186.1vmax),calc(50% + 0.0vmax) calc(50% + 112.0vmax),calc(50% + -135.2vmax) calc(50% + 186.1vmax),calc(50% + -106.5vmax) calc(50% + 34.6vmax),calc(50% + -218.7vmax) calc(50% + -71.1vmax),calc(50% + -65.8vmax) calc(50% + -90.6vmax))}}
-
-/* journey: a plane pulls the new page across the sky */
-html[data-go=journey]{--t:.8s;--e:cubic-bezier(.5,.05,.4,1)}
-html[data-go=journey]::view-transition-old(root){animation-name:mv-left}
-html[data-go=journey]::view-transition-new(root){animation-name:mv-sky}
-html[data-go=journey]::view-transition-new(fx-a){animation-name:mv-fly}
-@keyframes mv-left{to{transform:translateX(5vw);filter:brightness(.7)}}
-@keyframes mv-sky{from{clip-path:polygon(0 0,-30vw 0,-10vw 50%,-30vw 100%,0 100%)}to{clip-path:polygon(0 0,110vw 0,130vw 50%,110vw 100%,0 100%)}}
-@keyframes mv-fly{from{transform:translate(-22vw,10vh) rotate(-6deg)}50%{transform:translate(48vw,-3vh) rotate(4deg)}to{transform:translate(118vw,0) rotate(-3deg)}}
-.fx-plane{left:0;top:calc(50% - 9vmin);width:18vmin;height:18vmin;color:#fff;filter:drop-shadow(0 12px 18px #0009)}.fx-plane svg{width:100%;height:100%;transform:rotate(90deg)}
-
-/* about: tall blinds turn open */
-html[data-go=about]::view-transition-old(root){animation-name:mv-back}
-html[data-go=about]::view-transition-new(root){animation-name:mv-slat;-webkit-mask:repeating-linear-gradient(100deg,#000 0 var(--mr),transparent var(--mr) 13vw);mask:repeating-linear-gradient(100deg,#000 0 var(--mr),transparent var(--mr) 13vw)}
-@keyframes mv-slat{from{--mr:0vw;transform:scale(1.04)}to{--mr:13vw;transform:none}}
-
-/* contact: the old page is posted like a letter */
-html[data-go=contact]::view-transition-old(root){animation-name:mv-post;z-index:2}
-html[data-go=contact]::view-transition-new(root){animation-name:mv-near}
-@keyframes mv-post{0%{transform:none;clip-path:inset(0 round 0)}45%{transform:scale(.5) rotate(-4deg);clip-path:inset(0 round 50px)}60%{transform:translate(-7vw,5vh) scale(.46) rotate(-6deg);clip-path:inset(0 round 50px)}100%{transform:translate(95vw,-85vh) scale(.2) rotate(12deg);clip-path:inset(0 round 50px)}}
-@keyframes mv-near{from{transform:scale(.94);filter:brightness(.55)}}
-
-/* Nepal Nitro: a checkered flag races past */
-html[data-go=nitro]{--t:.55s}
-html[data-go=nitro]::view-transition-old(root){animation-name:mv-gone}
-html[data-go=nitro]::view-transition-new(root){animation-name:mv-race}
-html[data-go=nitro]::view-transition-new(fx-a){animation-name:mv-flag}
-@keyframes mv-gone{to{transform:translateX(-10vw);filter:brightness(.7)}}
-@keyframes mv-race{from{clip-path:polygon(130vw 0,230vw 0,210vw 100%,110vw 100%)}to{clip-path:polygon(-20vw 0,110vw 0,110vw 100%,-40vw 100%)}}
-@keyframes mv-flag{from{transform:translateX(113vw) skewX(-11deg)}to{transform:translateX(-37vw) skewX(-11deg)}}
-.fx-flag{left:0;top:-2%;width:14vw;height:104%;background:repeating-conic-gradient(#f5f2ee 0 25%,#111 0 50%) 0 0/4.667vw 4.667vw}
+html[data-go]::view-transition-old(root),html[data-go]::view-transition-new(root),html[data-go]::view-transition-new(fx-wave),html[data-go]::view-transition-new(fx-word){mix-blend-mode:normal;animation:var(--t) linear both}
+html[data-go]::view-transition-group(fx-wave){z-index:10}html[data-go]::view-transition-group(fx-word){z-index:11}
+html[data-go]::view-transition-old(root){animation-name:mv-old}
+html[data-go]::view-transition-new(root){animation-name:mv-new}
+html[data-go]::view-transition-new(fx-wave){animation-name:mv-wave}
+html[data-go]::view-transition-new(fx-word){animation-name:mv-word}
+@keyframes mv-wave{0%{transform:translateY(calc(var(--d)*122vh));animation-timing-function:cubic-bezier(.45,0,.15,1)}46%{transform:translateY(calc(var(--d)*1.5vh))}54%{transform:translateY(calc(var(--d)*-1.5vh));animation-timing-function:cubic-bezier(.75,0,.3,1)}91%,100%{transform:translateY(calc(var(--d)*-122vh))}}
+@keyframes mv-word{0%,12%{opacity:0;transform:translateY(calc(var(--d)*46vh));animation-timing-function:cubic-bezier(.2,.6,.15,1)}46%{opacity:1;transform:translateY(calc(var(--d)*1.2vh))}56%{opacity:1;transform:translateY(calc(var(--d)*-1.2vh));animation-timing-function:cubic-bezier(.7,0,.5,1)}82%,100%{opacity:0;transform:translateY(calc(var(--d)*-60vh))}}
+@keyframes mv-old{0%{transform:none;animation-timing-function:cubic-bezier(.45,0,.3,1)}49.9%{opacity:1;transform:translateY(calc(var(--d)*-14vh))}50%,100%{opacity:0;transform:translateY(calc(var(--d)*-14vh))}}
+@keyframes mv-new{0%,49.9%{opacity:0;transform:translateY(calc(var(--d)*16vh))}50%{opacity:1;transform:translateY(calc(var(--d)*16vh));animation-timing-function:cubic-bezier(.3,.1,.1,1)}100%{opacity:1;transform:none}}

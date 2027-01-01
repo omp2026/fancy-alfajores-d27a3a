@@ -1,30 +1,33 @@
-/* Page transitions. Each page says which opening it gets, and moves.css draws it. */
+/* The page transition: a curved wave carries the name of the next page. moves.css draws it. */
 {
-const KIND={'':'home',index:'home',projects:'projects',movies:'movies',books:'books',interests:'interests',journey:'journey',about:'about',contact:'contact','nepal-nitro':'nitro','aangan-desk':'aangan','nepal-sos':'sos','nepal-sos-demo':'sos'};
-const FX={home:['home'],sos:['sos'],movies:['cl','cr'],aangan:['dl','dr'],journey:['plane'],nitro:['flag']};
-const PLANE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z"/></svg>';
+const NAME={'':['Home','गृहपृष्ठ'],projects:['Projects','परियोजना'],movies:['Movies','चलचित्र'],books:['Books','पुस्तक'],interests:['Interests','रुचि'],journey:['Journey','यात्रा'],about:['About','मेरोबारे'],contact:['Contact','सम्पर्क'],'nepal-nitro':['Nepal Nitro','Nepal Nitro'],'aangan-desk':['Aangan Desk','Aangan Desk'],'nepal-sos':['Nepal SOS','Nepal SOS'],'nepal-sos-demo':['Nepal SOS','Nepal SOS']};
 const root=document.documentElement;
+const page=u=>u.split('/').pop().replace(/\.html$/,'').replace(/^index$/,'');
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* The welcome on the home page is for people who start there, not for those who come from another page. */
-const here=()=>KIND[location.pathname.split('/').pop().replace(/\.html$/,'')]||'page';
-if(here()!=='home')try{sessionStorage.om=1}catch(_){}
-/* Remember where the press was, so a ring can start there on the next page. */
-addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
-  let x=e.clientX,y=e.clientY;if(!x&&!y){const r=a.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/2}
-  try{sessionStorage.omAt=(x/innerWidth*100).toFixed(1)+'% '+(y/innerHeight*100).toFixed(1)+'%'}catch(_){}},true);
+if(page(location.pathname))try{sessionStorage.om=1}catch(_){}
+/* Fetch a page as soon as someone points at its link, so the wave starts without a wait. */
+const got=new Set();
+addEventListener('pointerover',e=>{const a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||a.origin!==location.origin||a.hasAttribute('download')||a.target||a.pathname===location.pathname||!(page(a.pathname) in NAME)||got.has(a.pathname))return;
+  got.add(a.pathname);const l=document.createElement('link');l.rel='prefetch';l.href=a.pathname;document.head.append(l)},{passive:true});
 /* The new page is about to show. */
 addEventListener('pagereveal',e=>{
   const vt=e.viewTransition;if(!vt)return;vt.ready.catch(()=>{});
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){vt.skipTransition();return}
-  const kind=here();
-  let at='';try{at=sessionStorage.omAt||'';delete sessionStorage.omAt}catch(_){}
-  const m=/^([\d.]+%) ([\d.]+%)$/.exec(at);if(m){root.style.setProperty('--gx',m[1]);root.style.setProperty('--gy',m[2])}
-  root.dataset.go=kind;root.classList.add('went'); // text is already in place, so nothing enters twice
-  let box;
-  if(FX[kind]){box=document.createElement('div');box.id='fx';box.setAttribute('aria-hidden','true');
-    FX[kind].forEach((n,i)=>{const p=document.createElement('i');p.className='fx-'+n;p.style.viewTransitionName=i?'fx-b':'fx-a';if(n==='plane')p.innerHTML=PLANE;box.append(p)});
-    root.append(box);
-    /* The curtains, doors and plane are gone before the end, so they can't show again. */
-    vt.ready.then(()=>{const ms=parseFloat(getComputedStyle(root).getPropertyValue('--t'))*1000||600;box.querySelectorAll('i').forEach(p=>p.animate([{opacity:1},{opacity:1,offset:.82},{opacity:0,offset:.94},{opacity:0}],{duration:ms,fill:'forwards'}))},()=>box.remove())}
-  const end=()=>{setTimeout(()=>root.classList.remove('went'),500);box&&box.remove();delete root.dataset.go;root.style.removeProperty('--gx');root.style.removeProperty('--gy')};
+  if(calm()){vt.skipTransition();return}
+  const act=window.navigation&&navigation.activation;
+  const back=act&&act.navigationType==='traverse'&&act.from&&act.entry&&act.entry.index<act.from.index;
+  let ne=false;try{ne=localStorage.omLang==='ne'}catch(_){}
+  const n=NAME[page(location.pathname)]||['Om Poudel','ओम पौडेल'],text=n[ne?1:0];
+  const box=document.createElement('div');box.id='fx';box.setAttribute('aria-hidden','true');
+  box.innerHTML='<div class="wave"></div><div class="word" translate="no"></div>';
+  const w=box.lastChild;w.textContent=text;if(/[\u0900-\u097f]/.test(text))w.lang='ne';
+  root.append(box);root.dataset.go=back?'back':'on';
+  root.classList.add('went'); // text is already in place, so nothing enters twice
+  /* The wave has left the screen by now. Hide the real one too, so it can't flash when the transition ends. */
+  vt.ready.then(()=>{const hide=box.animate([{opacity:1},{opacity:1,offset:.94},{opacity:0,offset:.96},{opacity:0}],{duration:1100,fill:'forwards'});
+    const wave=document.getAnimations().find(x=>x.animationName==='mv-wave');
+    if(wave)wave.ready.then(()=>{hide.startTime=wave.startTime}).catch(()=>{})},()=>box.remove());
+  const end=()=>{box.remove();delete root.dataset.go;setTimeout(()=>root.classList.remove('went'),500)};
   vt.finished.then(end,end)});
 }
