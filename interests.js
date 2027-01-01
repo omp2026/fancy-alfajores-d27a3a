@@ -6,7 +6,7 @@ const items=[
  {n:'Technology',t:'How things work, and how to build the next one.',c:'#38bdf8',l:['See my projects','projects.html']},
  {n:'Football',t:'Argentina supporter. Vamos!',c:'#7cc4f5'},
  {n:'Astronomy and space science',s:'Astronomy',t:'Planets, moons, stars and everything still unexplained.',c:'#a78bfa'},
- {n:'Vedic astrology',t:'Rashi, the nine grahas and the Janma Kundali birth chart.',c:'#f6c453'},
+ {n:'Vedic astrology',t:'Rashi, the nine grahas and the Janma Kundali. Also the idea behind Kundali Jodi, my kundali dating app demo.',c:'#f6c453',l:['See Kundali Jodi','kundali-jodi/']},
  {n:'Making games',t:'Including Nepal Nitro, my 3D street racing game.',c:'#34d399',l:['See Nepal Nitro','nepal-nitro.html']},
  {n:'Content creation',t:'Making videos for TikTok and YouTube.',c:'#fb7185'},
  {n:'Investing',t:'Markets, patience and the long term.',c:'#4ade80'},
