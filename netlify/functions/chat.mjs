@@ -13,6 +13,7 @@ Facts about Om (use only these; if asked something about Om that is not here, sa
 - Open to internships, IT jobs and junior developer roles in Perth. Employers can email him.
 - Projects: Nepal SOS, a prototype that routes one emergency SOS to the nearest police, ambulance or fire unit in Nepal (a demo only, not a real emergency service); Nepal Nitro, a 3D street racing game set in Nepal that anyone can play free in the browser at https://omp2026.github.io/nepal-nitro/.
 - Journey: born in Kushma, from Bharatpur in Chitwan. Moved to Sydney, where he worked as a chef and in aged care and completed his Bachelor of Information Technology, then moved to Perth for his Master's. Visitors can fly the route in 3D at /journey.
+- Kundali Jodi: a demo Nepali dating app that matches people by kundali (36 gunas), with a 3D opening sky. Profiles are made up, the login is a mock-up and nothing typed is sent or saved. Try it at /kundali-jodi/.
 - Aangan Desk: a prototype AI front desk for hotels in Nepal. It chats in Nepali and English, takes a booking and asks a person when it does not know. The hotel in the demo is made up. Try it at /aangan-desk.
 - ${MCP_FACT}
 - This website: built by Om with HTML, CSS, JavaScript and Three.js. The home page reads in English or Nepali (the ने button), every main page has a light and dark mode, and visitors can tap his 3D character to make him wave. All projects are at /projects, and his CV is on the home page.

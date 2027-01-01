@@ -1,0 +1,32 @@
+/* Made-up people for the demo.
+   name, sex, birth date (AD), time or null, birth place, lives in, work, about, wants: [min age, max age, min guna, same country, Mangal must match] */
+self.PEOPLE = [
+['Aarati','w','1999-02-11','05:40','Pokhara','AU','Registered nurse','Early shifts, long walks by the river, strong chiya.',[26,34,18,0,0]],
+['Bipana','w','2001-07-23','14:15','Bharatpur','AU','Accounting student','Weekend cook. Will argue about momo achar.',[24,31,18,0,0]],
+['Chandani','w','1997-11-04','22:05','Kathmandu','NP','Architect','Draws old Newari windows for fun.',[27,36,20,0,0]],
+['Deepa','w','2002-04-18','09:30','Butwal','AU','Early childhood educator','Close to my family, happiest outdoors.',[23,30,18,1,0]],
+['Elina','w','1998-08-30','03:20','Dharan','GB','Data analyst','Runs, reads, sings badly.',[26,35,15,0,0]],
+['Garima','w','2000-12-09','17:50','Biratnagar','US','Pharmacy graduate','Looking for someone kind and steady.',[25,33,21,0,1]],
+['Ishani','w','2003-01-26','11:10','Kushma','NP','Teacher','Village girl, city job, both hearts.',[22,30,18,0,0]],
+['Jyoti','w','1996-05-15','07:45','Nepalgunj','AU','Chef','I cook for a living and still cook at home.',[27,37,16,0,0]],
+['Kabita','w','2001-10-02',null,'Hetauda','NP','Bank officer','Festivals with the whole family, always.',[24,32,18,0,0]],
+['Lasata','w','1999-06-21','19:35','Bhaktapur','CA','Software engineer','Trekking, photography, juju dhau.',[25,34,18,0,0]],
+['Manisha','w','2002-09-13','01:55','Ilam','AU','Aged care worker','Patient listener. Tea from Ilam only.',[23,31,18,0,0]],
+['Nirmala','w','1998-03-07','12:25','Tansen','JP','Interpreter','Three languages, one big laugh.',[26,35,20,0,1]],
+['Ojaswi','w','2000-02-28','06:05','Janakpur','NP','Artist','Paints Mithila walls and canvases.',[24,33,18,0,0]],
+['Pratima','w','2003-08-17','16:40','Gorkha','AU','IT student','Football on Saturdays, temple on Sundays.',[22,29,18,0,0]],
+['Anish','m','1998-09-19','08:20','Pokhara','AU','Civil engineer','Builds bridges, misses Phewa Tal.',[22,30,18,0,0]],
+['Bibek','m','2000-01-14','23:10','Kathmandu','AU','IT support','Guitar, gaming, good dal bhat.',[21,28,18,0,0]],
+['Dipesh','m','1996-06-02','04:35','Bharatpur','NP','Hotel manager','Chitwan born. Early riser.',[23,31,18,0,0]],
+['Gaurav','m','1999-11-27','13:05','Dharan','GB','Physiotherapist','Momo taste tester, half-marathon runner.',[22,30,20,0,1]],
+['Hari','m','1997-04-09','18:30','Baglun','AU','Chef','Looking for a partner, not a helper.',[23,32,16,0,0]],
+['Kiran','m','2001-08-05','10:50','Butwal','NP','Teacher','Poetry, politics, pani puri.',[20,27,18,0,0]],
+['Milan','m','1995-12-22','02:15','Ilam','US','Researcher','Studies soil, grows tomatoes.',[24,33,18,0,0]],
+['Nabin','m','2000-07-11','20:45','Kushma','AU','Electrician','Quiet at first, funny later.',[20,28,18,1,0]],
+['Prakash','m','1998-02-03',null,'Jumla','NP','Doctor','Works in a rural hospital and loves it.',[23,31,18,0,0]],
+['Roshan','m','1999-05-29','15:25','Hetauda','CA','Product designer','Cycling, coffee, calling Aama daily.',[22,30,18,0,0]],
+['Suman','m','2002-03-16','06:55','Bhaktapur','AU','Nursing student','Dhime drummer at every jatra.',[20,27,18,0,0]],
+['Tilak','m','1996-10-08','21:30','Nepalgunj','JP','Automotive engineer','Saving for a house back home.',[23,32,15,0,0]],
+['Ujjwal','m','2001-01-31','09:15','Gorkha','NP','Journalist','Asks a lot of questions. Listens too.',[20,28,18,0,0]],
+['Yubraj','m','1997-07-24','11:40','Biratnagar','AU','Bus operator','Karaoke on Fridays.',[22,31,18,0,1]]
+];

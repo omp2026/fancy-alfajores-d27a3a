@@ -6,7 +6,7 @@ const I={home:'<path d="M3 11 12 4l9 7M6 9.500V20h12V9.500M10 20v-6h4v6"/>',work
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 /* icon, name, page, and the links under it if it opens */
 const L=[['home','Home','index.html'],
-['work','Projects','projects.html',[['All projects','projects.html'],['Nepal Nitro','nepal-nitro.html'],['Aangan Desk','aangan-desk.html'],['Nepal SOS','nepal-sos.html']]],
+['work','Projects','projects.html',[['All projects','projects.html'],['Kundali Jodi','kundali-jodi/'],['Nepal Nitro','nepal-nitro.html'],['Aangan Desk','aangan-desk.html'],['Nepal SOS','nepal-sos.html']]],
 ['film','Movies','movies.html',[['All movies','movies.html#movies'],['Series','movies.html#series'],['Marvel','movies.html#marvel'],['Fast & Furious','movies.html#fast-furious'],['The Conjuring','movies.html#the-conjuring']]],
 ['book','Books','books.html'],['star','Interests','interests.html'],['plane','Journey','journey.html'],
 ['me','About','about.html',[['About me','about.html'],['Education','about.html#education'],['Experience','about.html#experience'],['Gallery','about.html#gallery']]],
