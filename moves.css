@@ -5,6 +5,8 @@
 #fx{position:fixed;inset:0;z-index:2147483647;pointer-events:none}#fx i{position:absolute;display:block}
 html[data-go]{--e:cubic-bezier(.5,.05,.3,1);--t:.62s}
 html[data-go]::view-transition{pointer-events:none;background:#0a0a0b}
+html[data-go][data-theme=light]::view-transition{background:#f6f3ee}
+html.went .reveal{opacity:1!important;transform:none!important;transition:none!important}
 html[data-go]::view-transition-group(root){animation:none}
 html[data-go]::view-transition-image-pair(root){isolation:auto}
 html[data-go]::view-transition-old(root),html[data-go]::view-transition-new(root){mix-blend-mode:normal;animation:var(--t) var(--e) both mv-hold}
