@@ -9,4 +9,9 @@ f.addEventListener('submit',async e=>{e.preventDefault();const q=inp.value.trim(
 try{const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist.slice(-8)})});let d={};try{d=await r.json()}catch(_){}
 if(r.ok&&d.reply){w.textContent=d.reply;hist.push({role:'model',text:d.reply})}else{w.textContent=d.error||"The assistant isn't available here yet. You can email Om at contact@ompoudel.name.np.";hist.pop()}}
 catch(_){w.textContent="The assistant isn't available here yet. You can email Om at contact@ompoudel.name.np.";hist.pop()}
-w.classList.remove('wait');busy=false;inp.focus()});})();
+w.classList.remove('wait');busy=false;inp.focus()});
+/* Phones: tapping Send closes the keyboard and moves the button before the tap lands, so send on finger lift and keep the focus in the box. */
+const send=f.querySelector('button');
+send.addEventListener('mousedown',e=>e.preventDefault());
+send.addEventListener('touchend',e=>{if(!e.cancelable)return;e.preventDefault();f.requestSubmit()});
+})();
